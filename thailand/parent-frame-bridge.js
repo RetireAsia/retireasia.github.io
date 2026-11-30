@@ -10,12 +10,20 @@
     const frame = options && options.frame;
     const target = options && options.target;
     const host = options && options.host;
-    if (!frame || !target || !host || typeof host.addEventListener !== 'function') {
-      throw new TypeError('frame, target and event host are required');
+    if (
+      !frame ||
+      !frame.contentWindow ||
+      !target ||
+      !target.style ||
+      !host ||
+      typeof host.addEventListener !== 'function' ||
+      typeof host.removeEventListener !== 'function'
+    ) {
+      throw new TypeError('frame, styled target and event host are required');
     }
 
     function onMessage(event) {
-      if (event.source !== frame.contentWindow) return;
+      if (!event || event.source !== frame.contentWindow) return;
       const data = event.data;
       if (!data || data.type !== 'retireasia:thailand-frame-height') return;
       if (typeof data.height !== 'number' || !Number.isFinite(data.height)) return;
