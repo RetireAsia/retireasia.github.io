@@ -47,3 +47,12 @@ On 1 December 2026, these checks passed in the available local runtime. JavaScri
 6. Complete real-device browser acceptance and regulatory/native-language review.
 
 **Do not merge into the production branch or label as public-launch ready until all gates pass.**
+
+
+## TH25 additional validation — 1 December 2026
+
+- Added and executed a targeted local NSF regression suite with 10 assertions: age-band boundaries (30/31 and 50/51), annual matching cap of THB 1,800, THB 50 minimum member deposit and age-60 final contribution boundary.
+- All 10 assertions passed against the standalone candidate's `statutory.js`.
+- Current NSF 2025 financial-statement disclosure records the post-2023 ministerial rule: annual government match capped at THB 1,800 across the age bands, with annual member deposits up to THB 30,000. Older annual reports showing THB 600/960/1,200 are historical limits and should not be used as current assumptions.
+- References: https://www.nsf.or.th/sites/default/files/NSFAnnualReport2567.pdf and https://www.nsf.or.th/file/8901/download?token=o8gnRyjr
+- This test remains in the local candidate package until the source modules are imported into this branch; it is not a runnable test from this documentation-only branch yet.
