@@ -9,11 +9,12 @@ This matrix separates completed local evidence from remote integration and devic
 
 ## Latest verified CI evidence
 
-- Parent-frame bridge and its 8-case Node test were committed.
-- Push-triggered GitHub Actions run **46478942927** completed successfully.
-- Pull-request-triggered GitHub Actions run **46478952032** completed successfully.
-- Both runs passed checkout, Node.js setup, the parent-frame bridge test and JavaScript syntax check.
-- These CI runs validate only the bridge helper; they do not validate the missing Thailand calculator integration or device/offline behavior.
+- The parent-frame bridge was hardened to validate installation inputs, require a removable event listener, safely ignore absent events/data, reject non-finite heights, and enforce the 1,400–10,000 px bounds.
+- The expanded test suite now reports **15 assertions passed**.
+- Push-triggered run **46479452218** passed on commit `6b9fb50ca9c718ed9d7644b431acdff7b701730d`.
+- Pull-request-triggered run **46479460124** passed on the same commit.
+- Both runs passed checkout, Node.js setup, all 15 bridge assertions and JavaScript syntax validation.
+- These CI runs validate only the isolated bridge helper; they do not validate Thailand calculator integration or device/offline behavior.
 
 ## TH33 — Secure country-shell embedding
 
@@ -21,14 +22,16 @@ This matrix separates completed local evidence from remote integration and devic
 
 - [x] Standalone frame-height bridge exists at `thailand/frame-height.js`.
 - [x] Parent bridge exists at `thailand/parent-frame-bridge.js`.
-- [x] Parent bridge test exists and all 8 assertions pass in both GitHub Actions runs.
-- [x] Bridge syntax check passes in both GitHub Actions runs.
+- [x] Installation validates iframe, styled target and add/remove event listener functions.
+- [x] Unrelated windows, malformed messages, absent/non-numeric/non-finite heights are rejected.
+- [x] Height rounding and 1,400–10,000 px clamping are covered by 15 passing assertions.
+- [x] Push and PR GitHub Actions checks pass.
 - [ ] Add the Thailand iframe to the parent `index.html` on this branch.
 - [ ] Wire the parent bridge to the actual iframe and container.
 - [ ] Do not use `allow-same-origin` in the Thailand iframe sandbox.
 - [ ] Test the integrated parent page with the real Thailand frame.
 
-**Pass evidence:** current CI runs prove the isolated helper; integrated source diff and browser tests are still required.
+**Pass evidence:** CI proves the isolated helper; integrated source diff and browser tests are still required.
 
 ## TH34 — Offline asset completeness
 
@@ -50,8 +53,8 @@ This matrix separates completed local evidence from remote integration and devic
 - [x] Prior local candidate evidence: engine 12, eligibility 11, statutory 42, integration 5 and NSF 10 assertions (80 total).
 - [x] Prior local candidate evidence: XLSX generation and invalid-table rejection.
 - [x] Prior static checks: 113 unique IDs, 65 bilingual elements, JavaScript syntax checks.
-- [x] Isolated parent-frame bridge CI: 8 assertions and syntax check passed in push and PR runs.
-- [ ] Re-run tests against source committed on this branch, not an unavailable local archive.
+- [x] Isolated parent-frame bridge CI: 15 assertions and syntax check passed in push and PR runs.
+- [ ] Re-run full Thailand tests against source committed on this branch, not an unavailable local archive.
 - [ ] Verify country switching and exclusive panel visibility.
 - [ ] Verify storage-key isolation for MY, SG, ID and TH.
 - [ ] Verify CSV and XLSX downloads in actual browsers and open the files in spreadsheet software.
@@ -127,4 +130,4 @@ Never merge to `main`, publish a public Thailand launch, or describe the calcula
 
 ## Immediate dependency
 
-The previous local candidate ZIP is not present in the current working session or Library search results. The remote branch currently contains reports and the frame-height bridge, but not the complete Thailand calculator source or parent-shell insertion. Do not reconstruct or substitute the missing statutory source from assumptions. Resume source transfer once the exact validated candidate archive is available.
+The remote branch contains the readiness reports and bridge helpers, but not the complete Thailand calculator source or parent-shell insertion. The validated candidate archive must be located and transferred intact before statutory calculator integration proceeds. Do not reconstruct or substitute the missing statutory source from assumptions.
