@@ -7,19 +7,28 @@ Production `main`: unchanged
 
 This matrix separates completed local evidence from remote integration and device acceptance. A documented task is not treated as passed unless its acceptance evidence exists.
 
+## Latest verified CI evidence
+
+- Parent-frame bridge and its 8-case Node test were committed.
+- GitHub Actions run **46478942927** completed successfully on commit `132c7c7960c80e16d87b732a69226310a32b1ea5`.
+- The run passed checkout, Node.js setup, the parent-frame bridge test and JavaScript syntax check.
+- A separate pull-request-triggered run was still in progress at the time of this update.
+- This CI validates only the bridge helper; it does not validate the missing Thailand calculator integration or device/offline behavior.
+
 ## TH33 — Secure country-shell embedding
 
-**Status: design/bridge artifact prepared; full shell integration pending.**
+**Status: helper and isolated CI passed; full shell integration pending.**
 
 - [x] Standalone frame-height bridge exists at `thailand/frame-height.js`.
-- [x] Bridge emits a typed height message and clamps are specified for the parent.
+- [x] Parent bridge exists at `thailand/parent-frame-bridge.js`.
+- [x] Parent bridge test exists and all 8 assertions pass in GitHub Actions.
+- [x] Bridge syntax check passes in GitHub Actions.
 - [ ] Add the Thailand iframe to the parent `index.html` on this branch.
-- [ ] Parent handler must accept messages only when `event.source === thailandFrame.contentWindow`.
-- [ ] Validate exact message type and finite numeric height; clamp to 1,400–10,000 px.
+- [ ] Wire the parent bridge to the actual iframe and container.
 - [ ] Do not use `allow-same-origin` in the Thailand iframe sandbox.
-- [ ] Test that unrelated frames/windows cannot resize the Thailand container.
+- [ ] Test the integrated parent page with the real Thailand frame.
 
-**Pass evidence:** integrated source diff plus automated positive/negative message-source tests.
+**Pass evidence:** current CI run proves the isolated helper; integrated source diff and browser tests are still required.
 
 ## TH34 — Offline asset completeness
 
@@ -41,6 +50,7 @@ This matrix separates completed local evidence from remote integration and devic
 - [x] Prior local candidate evidence: engine 12, eligibility 11, statutory 42, integration 5 and NSF 10 assertions (80 total).
 - [x] Prior local candidate evidence: XLSX generation and invalid-table rejection.
 - [x] Prior static checks: 113 unique IDs, 65 bilingual elements, JavaScript syntax checks.
+- [x] Isolated parent-frame bridge CI: 8 assertions and syntax check passed.
 - [ ] Re-run tests against source committed on this branch, not an unavailable local archive.
 - [ ] Verify country switching and exclusive panel visibility.
 - [ ] Verify storage-key isolation for MY, SG, ID and TH.
@@ -55,6 +65,7 @@ This matrix separates completed local evidence from remote integration and devic
 
 - [x] Draft PR #1 exists and is explicitly marked draft.
 - [x] Production `main` has not been changed.
+- [x] Isolated bridge CI workflow committed.
 - [ ] Commit the complete Thailand source package and parent-shell patch as one coherent change.
 - [ ] Attach reproducible test commands and output.
 - [ ] Publish a preview URL and verify it does not affect production.
