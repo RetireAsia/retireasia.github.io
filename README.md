@@ -106,8 +106,10 @@ All six JavaScript test scripts and syntax checks passed. The three financial en
 ## Configured beta candidate
 Public Umami website ID configured. Analytics remains opt-in and beta-only. Live delivery has not been verified. No administrator credentials included.
 
-## V1.3.5.1 production deployment candidate
-Deploy to RetireAsia/retireasia.github.io main root. Analytics uses the same public website ID as beta, but reports / and permits only root and /index.html. Consent remains opt-in. Production service worker cache is scope-specific. Confirm live root analytics, calculators, expandable privacy details and offline operation after upload. Financial projections are illustrative.
+## V1.3.6 beta
+Optional hosted Brevo signup link above country selector. No embedded scripts, API keys, email storage or financial inputs sent by RetireAsia. Provider form, double opt-in delivery, list membership, unsubscribe and preferences require live acceptance. No production deployment.
 
-## V1.3.6 production
-Optional release updates via hosted Brevo double-opt-in form. No form loads until the link is clicked. No API keys or financial data shared with Brevo by the calculator. Production analytics and financial engines unchanged. User confirmed beta signup, test delivery and campaign unsubscribe. Production smoke test pending.
+V1.3.7 beta: standalone Singapore accessible savings drawdown, user-entered CPF LIFE income and separate reset/exports. No changes to CPF accumulation. Browser testing pending.
+
+## V1.3.7 production candidate
+User confirmed all 11 beta acceptance checks on 2026-11-30. Production cache namespace updated; existing country model beta labels retained as in V1.3.6. Production deployment and live smoke checks pending.
