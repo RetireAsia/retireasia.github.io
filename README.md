@@ -108,3 +108,6 @@ Public Umami website ID configured. Analytics remains opt-in and beta-only. Live
 
 ## V1.3.5.1 production deployment candidate
 Deploy to RetireAsia/retireasia.github.io main root. Analytics uses the same public website ID as beta, but reports / and permits only root and /index.html. Consent remains opt-in. Production service worker cache is scope-specific. Confirm live root analytics, calculators, expandable privacy details and offline operation after upload. Financial projections are illustrative.
+
+## V1.3.6 production
+Optional release updates via hosted Brevo double-opt-in form. No form loads until the link is clicked. No API keys or financial data shared with Brevo by the calculator. Production analytics and financial engines unchanged. User confirmed beta signup, test delivery and campaign unsubscribe. Production smoke test pending.

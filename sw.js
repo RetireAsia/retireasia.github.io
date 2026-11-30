@@ -1,6 +1,6 @@
 'use strict';
 const PREFIX='retireasia:'+self.registration.scope+':';
-const CACHE=PREFIX+'v1.3.5.1-production';
+const CACHE=PREFIX+'v1.3.6-production';
 const ASSETS=['./','./index.html','./style.css','./number-format.js','./excel-export.js','./analytics.js','./analytics-config.js','./model.js','./app.js','./countries.js','./cpf.js','./sg.js','./bpjs.js','./id.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const urls=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
