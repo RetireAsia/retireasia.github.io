@@ -1,0 +1,8 @@
+(function(root){'use strict';
+function parse(s){s=String(s).trim();if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?$/.test(s))return NaN;return Number(s.replace(/,/g,''));}
+function format(s){s=String(s).replace(/,/g,'');if(!/^\d+(?:\.\d*)?$/.test(s))return s;const [a,b]=s.split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b===undefined?'':'.'+b);}
+function read(e){if(e.dataset.grouped!=='1')return e.valueAsNumber;const n=parse(e.value);return Number.isFinite(n)&&n>=Number(e.dataset.min)&&n<=Number(e.dataset.max)?n:NaN;}
+function write(e,v){e.value=e.dataset.grouped==='1'?format(v):v;if(e.dataset.grouped==='1')e.setCustomValidity(Number.isFinite(read(e))?'':'Enter a valid amount within the permitted range.');}
+function attach(e){const v=e.value;e.dataset.grouped='1';e.dataset.min=e.min||'0';e.dataset.max=e.max||String(Number.MAX_SAFE_INTEGER);e.type='text';e.inputMode='decimal';e.value=format(v);function update(){const n=read(e);e.setCustomValidity(Number.isFinite(n)||(!e.required&&e.value==='')?'':'Enter a valid amount within the permitted range.');}e.addEventListener('input',()=>{const old=e.value,pos=e.selectionStart??old.length,right=old.slice(pos).replace(/,/g,'').length;const raw=old.replace(/,/g,'');if(/^\d+(?:\.\d*)?$/.test(raw)){e.value=format(raw);let p=e.value.length,count=0;while(p>0&&count<right){p--;if(e.value[p]!==',')count++;}e.setSelectionRange(p,p);}update();});e.addEventListener('blur',update);update();}
+function display(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+const api={parse,format,read,write,attach,display};if(typeof module!=='undefined')module.exports=api;else root.RetireNumbers=api;})(globalThis);

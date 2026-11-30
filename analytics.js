@@ -1,0 +1,14 @@
+(function(root){'use strict';
+const events=new Set(['visit','country_selected','calculator_started','calculation_completed','csv_download','xlsx_download']);
+const countries=new Set(['my','sg','id','th','ph','vn','none']);
+function source(ref){try{const h=new URL(ref).hostname.toLowerCase();if(/(^|\.)google\.[a-z.]+$/.test(h))return 'search';if(['facebook.com','instagram.com','linkedin.com','tiktok.com','x.com','twitter.com'].some(x=>h===x||h.endsWith('.'+x)))return 'social';if(h==='retireasia.github.io')return 'internal';return 'other';}catch{return 'direct';}}
+function payload(id,event,country='none',device='other',ref='direct'){if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)||!events.has(event)||!countries.has(country))return null;return {type:'event',payload:{website:id,hostname:'retireasia.github.io',url:'/',title:'RetireAsia',name:event==='visit'?undefined:event,data:{country,device:['mobile','desktop','other'].includes(device)?device:'other',source:['search','social','internal','other','direct'].includes(ref)?ref:'other'}}};}
+function allowed(consent,dnt,gpc,online){return consent==='yes'&&dnt!=='1'&&gpc!==true&&online!==false;}
+if(typeof module!=='undefined'){module.exports={source,payload,allowed};return;}
+const key='retireasia-analytics-consent-v1';let consent='no',visitSent=false;try{consent=localStorage.getItem(key)||'no'}catch{}const id=root.RetireAnalyticsConfig?.websiteId||'';const configured=!!payload(id,'visit');
+function track(event,country='none'){try{if(!allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)||!configured||location.hostname!=='retireasia.github.io'||!['/','/index.html'].includes(location.pathname))return;const data=payload(id,event,country,matchMedia('(pointer:coarse)').matches?'mobile':'desktop',source(document.referrer));if(!data)return;fetch('https://gateway.umami.is/api/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});}catch{}}
+function visit(){if(!visitSent&&configured&&allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)){visitSent=true;track('visit');}}
+root.RetireAnalytics=Object.freeze({track});
+const toggle=document.getElementById('analyticsConsent'),status=document.getElementById('analyticsStatus');function show(){toggle.checked=consent==='yes';toggle.disabled=!configured;status.textContent=!configured?'Usage analytics is not connected yet. No events are sent.':consent==='yes'?'Optional usage analytics enabled.':'Optional usage analytics disabled.';}toggle.onchange=()=>{consent=toggle.checked?'yes':'no';try{localStorage.setItem(key,consent)}catch{}show();visit();};show();visit();
+document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>track('country_selected',b.dataset.choice)));
+})(globalThis);
