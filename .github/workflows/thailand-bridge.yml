@@ -1,0 +1,35 @@
+name: Thailand V2 bridge checks
+
+on:
+  push:
+    branches:
+      - thailand-v2-beta-integration
+    paths:
+      - 'thailand/parent-frame-bridge.js'
+      - 'thailand/parent-frame-bridge.test.js'
+      - '.github/workflows/thailand-bridge.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'thailand/parent-frame-bridge.js'
+      - 'thailand/parent-frame-bridge.test.js'
+      - '.github/workflows/thailand-bridge.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  bridge-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run parent-frame bridge tests
+        run: node thailand/parent-frame-bridge.test.js
+      - name: Check bridge syntax
+        run: node --check thailand/parent-frame-bridge.js
