@@ -63,6 +63,15 @@ async function main(){
 
   const th=page.frameLocator('#thFrame');
   await th.locator('#title').waitFor();
+  const accessibility=await th.locator('body').evaluate(()=>{
+   const controls=[...document.querySelectorAll('input,select,button')];
+   const unlabeled=controls.filter(el=>!(el.labels&&[...el.labels].some(l=>l.textContent.trim()))&&!el.getAttribute('aria-label')&&!(el.tagName==='BUTTON'&&el.textContent.trim())).map(el=>el.id||el.tagName);
+   const linear=h=>{const v=h.match(/\\d+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;});return .2126*v[0]+.7152*v[1]+.0722*v[2];};
+   const ratios=[...document.querySelectorAll('button')].map(el=>{const s=getComputedStyle(el),a=linear(s.color),b=linear(s.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);});
+   return {unlabeled,buttonContrast:ratios};
+  });
+  assert.deepEqual(accessibility.unlabeled,[],'All form controls and buttons have accessible labels');
+  assert.ok(accessibility.buttonContrast.every(x=>x>=4.5),'All button text meets WCAG AA normal-text contrast');
   const frameState=await page.locator('#thFrame').evaluate(el=>({srcdoc:el.srcdoc.length,sandbox:el.getAttribute('sandbox')}));
   assert.ok(frameState.srcdoc>1000,'Thailand iframe is assembled as cached srcdoc');
   assert.equal(frameState.sandbox,'allow-scripts allow-downloads allow-forms','opaque-origin sandbox remains enforced');
