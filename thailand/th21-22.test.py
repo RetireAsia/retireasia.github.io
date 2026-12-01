@@ -12,6 +12,7 @@ assert soup.select_one('#s40government') is not None
 assert soup.select_one('#nsfother') is not None
 assert soup.select_one('#nsfgov') is not None
 assert soup.select_one('#nsfprivate') is not None
+assert soup.select_one('#nsfemployed') is not None
 bilingual=soup.select('#statutoryModules [data-en][data-th]')
 assert len(bilingual)>=30, f'Expected at least 30 bilingual statutory labels, found {len(bilingual)}'
 assert len(soup.select('#statutoryModules h2[data-en][data-th]'))>=6
@@ -28,6 +29,7 @@ assert 'otherPublicPensionMember:byId(\'s40otherpublic\').checked' in ui
 assert 'otherSpecifiedPublicPension:byId(\'nsfother\').checked' in ui
 assert 'governmentEmployee:byId(\'nsfgov\').checked' in ui
 assert 'privateSchoolWelfareFundMember:byId(\'nsfprivate\').checked' in ui
+assert 'formalEmployment:byId(\'nsfemployed\').checked' in ui
 assert 'publicOfficer:byId(\'s40government\').checked' in ui
 assert 'pension_unverified' in (root/'statutory.js').read_text(encoding='utf-8')
 assert 'Option 3 includes an old-age pension' in ui
