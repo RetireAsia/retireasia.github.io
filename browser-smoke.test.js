@@ -160,7 +160,7 @@ async function main(){
   const androidFrame=androidPage.frameLocator('#thFrame');
   await androidFrame.locator('#title').waitFor();
   await androidFrame.locator('#calc').click();
-  assert.match(await androidFrame.locator('#total').textContent(),/฿[\\d,]+/,'Thailand calculator renders in Pixel 7 emulation');
+  assert.match(await androidFrame.locator('#total').textContent(),/฿[0-9,]+/,'Thailand calculator renders in Pixel 7 emulation');
   const androidWidths=await androidFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(androidWidths.scroll<=androidWidths.client+2,'Thailand page has no horizontal overflow in Android device emulation');
   assert.deepEqual(androidErrors,[],'No uncaught errors in Android device emulation');
