@@ -18,10 +18,10 @@ assert 'publishedMonthlyPensionRangeTHB' not in statutory
 assert 'illustrativeOldAgePrincipalBeforeAnnualReturnsTHB' in statutory
 assert 'longContributionBonusTHB' in statutory
 assert 'monthlyAdditionalSavingsTHB' in statutory
-assert 's40nonthai' in ui and 's40extra' in ui
+assert 's40nonthai' in ui and 's40extra' in ui\nassert 'pension_unverified' in (root/'statutory.js').read_text(encoding='utf-8')\nassert 'Option 3 includes an old-age pension' in ui\nassert 'id="nsfother" type="checkbox"' in html and 'hidden' not in html[html.index('id="nsfother"')-20:html.index('id="nsfother"')+80]
 assert 'Annual returns are excluded' in ui
 app=(root/'app.js').read_text(encoding='utf-8')
-assert "tracker?.track?.(event,'th')" in app
+assert "postMessage({type:'retireasia:thailand-analytics',event},'*')" in app\nassert 'localStorage' not in app
 assert "trackEvent('csv_download')" in app and "trackEvent('xlsx_download')" in app
 assert "trackEvent('calculation_completed')" in app
 assert 'salary' not in app[app.index('function trackEvent'):app.index('function forecastRows')]
