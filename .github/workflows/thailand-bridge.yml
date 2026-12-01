@@ -39,20 +39,26 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Run existing country regression suites
+      - name: Malaysia regression
+        run: node test.js
+      - name: Singapore regression
         run: |
-          node analytics.test.js
-          node bpjs.test.js
           node cpf-independent.test.js
           node cpf.test.js
-          node number-format.test.js
-          node quality.test.js
           node sg-sustain.test.js
-      - name: Run Thailand calculation and security tests
+      - name: Indonesia regression
+        run: node bpjs.test.js
+      - name: Analytics and formatting regression
         run: |
-          node thailand/integration-smoke.test.js
-          node thailand/parent-frame-bridge.test.js
-      - name: Check all JavaScript syntax
+          node analytics.test.js
+          node number-format.test.js
+      - name: Four-country shell quality regression
+        run: node quality.test.js
+      - name: Thailand projection regression
+        run: node thailand/integration-smoke.test.js
+      - name: Thailand iframe security regression
+        run: node thailand/parent-frame-bridge.test.js
+      - name: All JavaScript syntax checks
         run: find . -name '*.js' -not -path './.git/*' -print0 | xargs -0 -n1 node --check
-      - name: Run Thailand HTML and bilingual static checks
+      - name: Thailand HTML and bilingual static checks
         run: python thailand/th21-22.test.py
