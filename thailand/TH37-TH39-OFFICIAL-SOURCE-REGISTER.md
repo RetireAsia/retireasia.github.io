@@ -31,8 +31,8 @@ Scope: engineering/source review, not legal advice or statutory certification.
 - Malaysia, Singapore and Indonesia retain their own financial-input storage keys. Thailand does not create a financial-input storage key.
 
 ### Remaining external acceptance
-- Headless Chromium acceptance also exercises the country cards, embedded calculator, mobile-width layout and offline reload. Automated browser checks are not a substitute for real iOS Safari and Android Chrome device sessions.
-- Live visual checks, focus/keyboard navigation, form validation, mobile layout and service-worker update behavior still require browser/device acceptance.
+- Headless Chromium acceptance exercises country cards, embedded calculator, Thai/English result switching, form calculations, CSV/XLSX downloads, mobile-width layout and offline reload.
+- Manual visual/accessibility review, keyboard-only navigation, actual iOS Safari and Android Chrome device sessions, and service-worker update/recovery behavior remain outstanding.
 
 ## TH39 — official-source register and implementation decisions
 
@@ -70,9 +70,9 @@ Scope: engineering/source review, not legal advice or statutory certification.
 ### 3. Section 40
 
 **Official sources**
-- SSO Tak Section 40 registration and contribution page (page footer version V.2026.09; page text dated 23 August 2024): https://www.sso.go.th/wpr/tak/service/กองทุนประกันสังคม_detail_detail_11_125_698/247_247
-- Ministry of Labour, Section 40 benefit updates, posted 18 January 2026: https://www.mol.go.th/en/news/over-500000-section-40-insured-persons-rejoice-following-labour-ministers-drive-to-enhance-social-security-benefits-aligned-with-current-economic-conditions-sickness-benefit-increased-from-50-to-200-baht-per-visit-maximum-disability-benefit-increased-from-1000-to-3000-baht
-- SSO Section 40 benefit explainer: https://www.sso.go.th/wpr/main/video/วิดีโอประชาสัมพันธ์_detail_video-detail_1_24_0/117_117
+- SSO Tak Section 40 registration and contribution page (page footer version V.2026.09; page text dated 23 August 2024): https://www.sso.go.th/wpr/tak/service/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1_detail_detail_11_125_698/247_247
+- SSO Section 40 old-age benefit conditions (page text dated 23 August 2024): https://www.sso.go.th/wpr/main/service/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1_detail_detail_1_125_698/249_249
+- Ministry of Labour, Section 40 benefit update, posted 18 January 2026: https://www.mol.go.th/en/news/over-500000-section-40-insured-persons-rejoice-following-labour-ministers-drive-to-enhance-social-security-benefits-aligned-with-current-economic-conditions-outpatient-medical-compensation-increased-from-50-to-200-baht-visit-maximum-income-compensation-for-disability-cases-raised-from-1000-to-3000-baht
 
 **Source-derived position**
 - SSO describes monthly member contributions of THB 70 / 100 / 300 for Options 1 / 2 / 3, and additional savings for Options 2 and 3 up to THB 1,000 per month.
@@ -92,16 +92,17 @@ Scope: engineering/source review, not legal advice or statutory certification.
 **Official sources**
 - NSF Annual Report 2567, eligibility and contribution pages 20–22: https://www.nsf.or.th/sites/default/files/NSFAnnualReport2567.pdf
 - NSF official information page (published material describing the current THB 30,000/year ceiling and THB 1,800/year matching cap): https://www.nsf.or.th/th/node/7012
+- NSF official statement confirming Section 40 Option 1 may join while Options 2 and 3 are excluded: https://www.nsf.or.th/th/node/5688
 
 **Source-derived position**
-- The NSF Annual Report 2567 states Thai nationality, ages 15–60, eligible informal/self-employed status, and exclusions including Social Security old-age insurance, civil-service membership, GPF and provident-fund membership.
+- The NSF Annual Report 2567 states Thai nationality, ages 15–60, eligible informal/self-employed status, and exclusions including Social Security old-age insurance, civil-service membership, GPF, provident-fund membership, private-school welfare-fund membership and other prescribed pension schemes.
 - It describes member savings from THB 50 per contribution up to THB 30,000 per year.
 - Government matching is 50% for ages 15–30, 80% for ages over 30–50 and 100% for ages over 50–60, capped at THB 1,800 per year.
 
 **Implementation decision**
 - The prior “unresolved NSF cap/matching” note is superseded by this official-source review. The model's annual member deposit ceiling, age-band matching and THB 1,800 annual matching cap are now supported by the NSF Annual Report.
 - The model is still an annualised accumulation illustration, not an official NSF annuity quote. It does not model transaction timing, the official investment unit price, annuity conversion or all special eligibility categories.
-- Eligibility screening now exposes fields for currently serving government employees, private-school welfare-fund members, GPF members, provident-fund members, SSO old-age insurance and other specified public-pension membership. Section 40 Options 2 and 3 are screened out; Option 1 is not automatically excluded. Confirm borderline categories directly with NSF.
+- Eligibility screening now exposes fields for formal employment/regular employer, currently serving government employees, private-school welfare-fund members, GPF members, provident-fund members, SSO old-age insurance and other specified public-pension membership. Section 40 Options 2 and 3 are screened out; Option 1 is not automatically excluded. Confirm borderline categories directly with NSF.
 
 ### 5. Provident Fund (PVD)
 
