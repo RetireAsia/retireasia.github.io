@@ -1,6 +1,6 @@
 'use strict';
 const PREFIX='retireasia:'+self.registration.scope+':';
-const CACHE=PREFIX+'v2.0-thailand-beta-th52';
+const CACHE=PREFIX+'v2.0-thailand-beta-th60';
 const ASSETS=['./','./index.html','./style.css','./number-format.js','./excel-export.js','./analytics.js','./analytics-config.js','./model.js','./app.js','./countries.js','./cpf.js','./sg.js','./sg-sustain.js','./bpjs.js','./id.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./thailand/index.html','./thailand/engine.js','./thailand/eligibility.js','./thailand/statutory.js','./thailand/app.js','./thailand/statutory-ui.js','./thailand/excel-export.js','./thailand/frame-height.js','./thailand/parent-frame-bridge.js','./thailand/iframe-loader.js'];
 const urls=new Set(ASSETS.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
