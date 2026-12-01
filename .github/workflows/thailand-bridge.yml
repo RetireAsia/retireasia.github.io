@@ -80,3 +80,11 @@ jobs:
         run: python thailand/th21-22.test.py
       - name: Integrated Chromium browser acceptance
         run: node browser-smoke.test.js
+      - name: Package isolated Thailand beta preview (no deployment)
+        run: tar --exclude='.git' --exclude='node_modules' -czf /tmp/retireasia-thailand-v2-beta-preview.tar.gz .
+      - name: Upload isolated Thailand beta preview package
+        uses: actions/upload-artifact@v4
+        with:
+          name: thailand-v2-beta-preview
+          path: /tmp/retireasia-thailand-v2-beta-preview.tar.gz
+          retention-days: 14
