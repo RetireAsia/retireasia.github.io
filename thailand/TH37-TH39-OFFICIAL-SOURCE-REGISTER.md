@@ -69,23 +69,28 @@ Scope: engineering/source review, not legal advice or statutory certification.
 
 ### 3. Section 40
 
-**Official sources**
-- SSO Tak Section 40 registration and contribution page (page footer version V.2026.09; page text dated 23 August 2024): https://www.sso.go.th/wpr/tak/service/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1_detail_detail_11_125_698/247_247
-- SSO Section 40 old-age benefit conditions (page text dated 23 August 2024): https://www.sso.go.th/wpr/main/service/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1_detail_detail_1_125_698/249_249
-- Ministry of Labour, Section 40 benefit update, posted 18 January 2026: https://www.mol.go.th/en/news/over-500000-section-40-insured-persons-rejoice-following-labour-ministers-drive-to-enhance-social-security-benefits-aligned-with-current-economic-conditions-outpatient-medical-compensation-increased-from-50-to-200-baht-visit-maximum-income-compensation-for-disability-cases-raised-from-1000-to-3000-baht
+**Official sources reviewed**
+- SSO-hosted Royal Decree B.E. 2561 (2018), the current base decree for Section 40: https://www.sso.go.th/wpr/download/download_by_pool_file/9995
+- Royal Gazette, Royal Decree (No. 5) B.E. 2568 (2025), published 31 December 2025, effective the following day: https://ratchakitcha.soc.go.th/documents/95473.pdf
+- Ministry of Labour announcement dated 18 January 2026: https://www.mol.go.th/en/news/over-500000-section-40-insured-persons-rejoice-following-labour-ministers-drive-to-enhance-social-security-benefits-aligned-with-current-economic-conditions-outpatient-medical-compensation-increased-from-50-to-200-baht-visit-maximum-income-compensation-for-disability-cases-raised-from-1000-to-3000-baht
+- SSO Section 40 enrolment/contribution page (for options, contributions and additional savings): https://www.sso.go.th/wpr/tak/service/กองทุนประกันสังคม_detail_detail_11_125_698/247_247
 
-**Source-derived position**
-- SSO describes monthly member contributions of THB 70 / 100 / 300 for Options 1 / 2 / 3, and additional savings for Options 2 and 3 up to THB 1,000 per month.
-- SSO's published eligibility page describes qualifying Thai and specified non-Thai identity categories, ages 15–65, and exclusions including Section 33/39, GPF, other specified public/state-enterprise pension schemes and currently serving public officers covered by pension law. It explicitly notes that retired civil servants who are no longer members/covered may apply.
-- The Ministry of Labour's 18 January 2026 update states that Royal Decree No. 5 B.E. 2568 (2025) took effect in October 2025 and describes Option 2 as adding an old-age lump-sum gratuity and Option 3 as adding an old-age pension.
-- The SSO benefit page dated 23 August 2024 still displays the earlier Option 3 lump-sum treatment (THB 150 per contribution month and a THB 10,000 threshold bonus). It predates the 2025 decree. The current Ministry source establishes that Option 3 is now a pension, but the formula/amount needed for a reliable projection is not supplied in the reviewed source set.
+**Primary-law text reviewed**
+- The 2018 base decree defines the Section 40 options: Article 6 (THB 70), Article 7 (THB 100, including old-age), and Article 8 (THB 300, including old-age and child allowance).
+- Article 19 describes the Option 2 old-age benefit as a one-time gratuity calculated from THB 50 per contribution month plus annual returns announced by SSO; additional voluntary savings may be paid up to THB 1,000/month.
+- Article 20 describes the Option 3 old-age benefit as a one-time gratuity calculated from THB 150 per contribution month plus annual returns announced by SSO; additional voluntary savings may be paid up to THB 1,000/month. It also specifies an additional THB 10,000 where at least 180 contribution months have been paid.
+- The 2025 Royal Decree No. 5 changes Articles 12, 13, 15, 16, 18 and 21 of the 2018 decree in the text reviewed. It does not amend Articles 19 or 20. Its Article 21 amendment revises distribution of the old-age gratuity when an insured person dies before age 60 or before receiving old-age benefits.
+- The Ministry of Labour's 18 January 2026 announcement nevertheless describes Option 3 as an old-age pension, while the 2018 Article 20 text (not amended by Decree No. 5) describes a gratuity. This is a material conflict between an official Ministry summary and the operative text surfaced from the Royal Gazette/SSO law library.
 
 **Implementation decision**
 - Option 1: no old-age benefit is calculated.
-- Option 2: show an illustrative THB 50 per eligible contribution month plus entered additional savings, excluding annual SSO-declared returns.
-- Option 3: show contributions only. Do not calculate a pension amount until SSO publishes or confirms the operative post-2025 formula and entitlement conditions.
-- Additional savings are accepted only for Options 2 and 3.
-- The eligibility screen is preliminary; it is not an SSO determination. The current-public-officer exclusion is a separate input from GPF/other pension membership, so retired former officers are not automatically excluded by that field.
+- Option 2: keep the existing illustrative THB 50 per contribution month plus user-entered additional savings, before SSO-declared annual returns. The actual claim amount remains subject to SSO records and annual return announcements.
+- Option 3: do not calculate an amount yet. Although Article 20 of the 2018 decree provides a gratuity formula and THB 10,000 additional amount after 180 months, the Ministry's 2026 announcement calls this a pension. Do not silently choose one treatment. Obtain written SSO confirmation of the current operative benefit, formula, contribution-credit treatment, eligibility and transition before implementing the estimate.
+- Eligibility remains preliminary and is not an SSO determination. Additional savings are accepted only for Options 2 and 3, subject to the published limit and confirmation of current rules.
+
+**Open official clarification**
+- Ask SSO to confirm whether Article 20 of the 2018 decree remains operative as written after the 2025 amendment, or whether a later regulation/notification creates a pension for Option 3; request the exact legal instrument, Gazette citation, formula, age/claim conditions, return treatment and treatment of additional savings.
+- SSO contact channels shown on its official contact page: 1506; info@sso1506.com; saraban@sso.go.th. Contact page: https://www.sso.go.th/wpr/main/general/ข้อมูลการติดต่อ_singleview_contacts-view_1_69_0
 
 ### 4. National Savings Fund (NSF)
 
