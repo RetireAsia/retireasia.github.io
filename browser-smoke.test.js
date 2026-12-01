@@ -57,6 +57,15 @@ async function main(){
   await th.locator('#lang').click();
   const thaiTitle=await th.locator('#title').textContent();
   assert.match(thaiTitle,/ประเทศไทย/,'Thai language toggle updates the page title');
+  assert.equal(await th.locator('#s33calc').textContent(),'ประมาณการบำนาญตามหลักเกณฑ์เดิม','Section 33 action is translated');
+  assert.equal(await th.locator('#s39calc').textContent(),'ตรวจสอบแบบจำลองมาตรา 39','Section 39 action is translated');
+  assert.equal(await th.locator('#s40calc').textContent(),'ตรวจสอบแบบจำลองมาตรา 40','Section 40 action is translated');
+  assert.equal(await th.locator('#nsfcalc').textContent(),'ประมาณการแบบจำลอง กอช.','NSF action is translated');
+  assert.equal(await th.locator('#pvdcalc').textContent(),'ประมาณการเงินสะสมในกองทุน','PVD action is translated');
+  assert.equal(await th.locator('#drawcalc').textContent(),'ประมาณการถอนเงินหลังเกษียณ','Drawdown action is translated');
+  assert.match(await th.locator('#s33ended').locator('..').textContent(),/สิ้นสุดสถานะผู้ประกันตนแล้ว/,'Section 33 checkbox label is translated');
+  assert.equal(await th.locator('#nsfs40 option[value="2"]').textContent(),'ทางเลือก 2','NSF Section 40 option is translated');
+  assert.equal(await th.locator('#breakdown tr:first-child td:first-child').textContent(),'เสาหลักที่ 1','Projection breakdown is translated');
   const s33th=await th.locator('#s33out').textContent();
   assert.match(s33th,/ประมาณการบำนาญ|ยังมีอายุไม่ถึง/,'Existing statutory results are refreshed into Thai');
 
