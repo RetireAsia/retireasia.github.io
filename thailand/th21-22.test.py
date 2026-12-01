@@ -33,7 +33,7 @@ assert 'formalEmployment:byId(\'nsfemployed\').checked' in ui
 assert 'publicOfficer:byId(\'s40government\').checked' in ui
 assert 'pension_unmodelled' in (root/'statutory.js').read_text(encoding='utf-8')
 assert 'No Option 3 amount is calculated pending written SSO clarification.' in ui
-assert 'Article 20 of the 2018 Royal Decree' in ui
+assert 'The 2018 Royal Decree Article 20' in ui
 assert 'id="nsfother" type="checkbox"' in html and 'hidden' not in html[html.index('id="nsfother"')-20:html.index('id="nsfother"')+80]
 assert 'before SSO-declared annual returns' in ui
 assert 'RetireAsiaThailandRefreshStatutoryOutputs' in ui
