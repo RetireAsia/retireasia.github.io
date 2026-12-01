@@ -46,6 +46,7 @@ Scope: engineering/source review, not legal advice or statutory certification.
 **Source-derived position**
 - The Government announcement says Cabinet approved the *principle of a draft ministerial regulation* on 14 July 2026; the announced commencement is 180 days after Royal Gazette publication.
 - The SSO TOR continues to describe system development against a *draft* CARE regulation. It specifies System FAE as the average of reference earnings over the 60 months before entitlement, includes both Section 33 and Section 39 periods, and requires comparison of old and CARE formulas and transition treatment.
+- A further official-source search on 1 December 2026 did not locate a final CARE ministerial regulation in the Royal Gazette or a final operative CARE rule on the SSO law pages. The 14 July 2026 Government announcement remains evidence of Cabinet approval in principle for a draft, not evidence of final Gazette publication. This search result does not prove that no later instrument exists; obtain the Gazette citation or written SSO confirmation before implementation.
 - The old FAE scenario is 20% after 180 contribution months plus 1.5 percentage points for each completed 12-month period above 180, based on the average insured wage over the final 60 months.
 
 **Implementation decision**
@@ -90,7 +91,7 @@ Scope: engineering/source review, not legal advice or statutory certification.
 
 **Open official clarification**
 - Ask SSO to confirm whether Article 20 of the 2018 decree remains operative as written after the 2025 amendment, or whether a later regulation/notification creates a pension for Option 3; request the exact legal instrument, Gazette citation, formula, age/claim conditions, return treatment and treatment of additional savings.
-- SSO contact channels shown on its official contact page: 1506; info@sso1506.com; saraban@sso.go.th. Contact page: https://www.sso.go.th/wpr/main/general/ข้อมูลการติดต่อ_singleview_contacts-view_1_69_0
+- SSO contact channels shown on its official contact page: 1506; info@sso1506.com; saraban@sso.go.th. Contact page: https://www.sso.go.th/wpr/main/general/%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B9%88%E0%B8%AD_singleview_contacts-view_1_69_0
 
 ### 4. National Savings Fund (NSF)
 
