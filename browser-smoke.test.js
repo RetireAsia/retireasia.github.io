@@ -42,6 +42,10 @@ async function main(){
 
   const th=page.frameLocator('#thFrame');
   await th.locator('#title').waitFor();
+  const frameState=await page.locator('#thFrame').evaluate(el=>({srcdoc:el.srcdoc.length,sandbox:el.getAttribute('sandbox')}));
+  assert.ok(frameState.srcdoc>1000,'Thailand iframe is assembled as cached srcdoc');
+  assert.equal(frameState.sandbox,'allow-scripts allow-downloads allow-forms','opaque-origin sandbox remains enforced');
+  assert.equal(await th.locator('script[src]').count(),0,'Thailand scripts are inlined, no iframe network script requests');
   await th.locator('#calc').click();
   const total=await th.locator('#total').textContent();
   assert.match(total,/฿[\d,]+/,'Thailand three-pillar calculator renders a total');
@@ -93,7 +97,7 @@ async function main(){
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>k.includes('v2.0-thailand-beta-th33')),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>k.includes('v2.0-thailand-beta-th40')),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
