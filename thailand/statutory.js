@@ -25,25 +25,26 @@
   const extra=num(monthlyAdditionalSavingsTHB,'Monthly additional savings',0,1000);
   if(option===1&&extra>0)throw new RangeError('Additional old-age savings are available only under Section 40 Options 2 and 3');
   const oldAgeTreatment={1:'none',2:'gratuity',3:'pension_unmodelled'}[option];
-  // The Ministry of Labour's 18 Jan 2026 summary describes Option 3 as
-  // including an old-age pension. An SSO information page still describes
-  // the legacy THB150/month contribution-credit gratuity and THB10,000
-  // threshold bonus. Until SSO publishes a reconciled operative formula,
-  // this engine deliberately does not calculate an Option 3 benefit.
+  // Official summaries are not fully aligned: the Ministry of Labour's
+  // 18 Jan 2026 update calls Option 3 an old-age pension, while an SSO
+  // announcement reported 28 Jun 2026 describes Options 2 and 3 receiving
+  // savings plus returns at age 60 after insured status ends. The exact
+  // post-amendment Option 3 legal formula remains unconfirmed here. Do not
+  // calculate an amount until SSO clarifies the operative rule in writing.
   const oldAgeRatePerContributionMonthTHB=option===2?50:0;
   const oldAgePrincipalTHB=option===2?m*(oldAgeRatePerContributionMonthTHB+extra):null;
   const oldAge=option===1
     ? 'Option 1 has no old-age benefit.'
     : option===2
       ? 'Option 2 illustrative old-age lump-sum principal: THB 50 per eligible contribution month plus entered additional savings. Announced annual returns are excluded.'
-      : 'Option 3 is described as including an old-age pension in the Ministry of Labour update, while an SSO page retains a lump-sum description. No Option 3 benefit amount is calculated until the operative formula is confirmed with SSO.';
+      : 'The Ministry of Labour update dated 18 January 2026 describes Option 3 as including an old-age pension. An SSO announcement reported 28 June 2026 describes Options 2 and 3 as receiving savings plus returns at age 60 after insured status ends. The post-amendment Option 3 legal formula is not sufficiently clear to calculate an amount; obtain written SSO confirmation.';
   return {
     option,monthlyContributionTHB:monthly,months:m,totalMemberContributionsTHB:monthly*m,
     monthlyAdditionalSavingsTHB:extra,oldAgeTreatment,oldAgeRatePerContributionMonthTHB,
     oldAgePrincipalTHB,illustrativeOldAgePrincipalBeforeAnnualReturnsTHB:oldAgePrincipalTHB,
     longContributionBonusTHB:null,oldAgeTreatmentNote:oldAge,
     benefitAmountCalculated:option===2,annualReturnIncluded:false,
-    disclaimer:'Contribution and old-age scenario only. Option 2 principal excludes annual returns declared by SSO. Option 3 old-age treatment is not estimated because currently surfaced official summaries differ. Confirm operative terms, eligibility, claim timing and contribution records with SSO.'
+    disclaimer:'Contribution and old-age scenario only. Option 2 principal excludes annual returns declared by SSO. Option 3 benefit amount remains unmodelled because official Ministry and SSO descriptions differ on pension versus savings-plus-returns treatment. Confirm the operative post-amendment formula, eligibility, claim timing and contribution records with SSO.'
   };
  }
  function nsfProjection({currentAge,annualMemberDeposit,years,annualReturn=0}){
