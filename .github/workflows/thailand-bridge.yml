@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - thailand-v2-beta-integration
+      - thailand-v2-production-candidate
     paths:
       - 'index.html'
       - 'countries.js'

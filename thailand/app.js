@@ -3,8 +3,8 @@ const $ = id => document.getElementById(id);
 let thai = false;
 const copy = {
   en: {
-    title:'RetireAsia Thailand', subtitle:'Three-pillar retirement wealth planner · Preview only',
-    warning:'Internal preview only. Separate Section 33/39, Section 40, NSF and Provident Fund scenarios are included; CARE follows an SSO draft technical specification and requires official RE data. These are not official benefit quotations. Inputs stay in this browser page; no analytics or network requests are made.',
+    title:'RetireAsia Thailand', subtitle:'Three-pillar retirement wealth planner · Public beta',
+    warning:'Separate Section 33/39, Section 40, NSF and Provident Fund scenarios are included. CARE is an illustrative estimate based on an SSO draft technical specification and requires official RE data; it is not a confirmed entitlement. Results are not official benefit quotations. Independent Thai statutory and native-language reviews are pending. Financial inputs remain in your browser. Optional usage analytics on the main website require consent and do not include financial inputs.',
     profile:'Retirement profile', ageLabel:'Current age', retireLabel:'Retirement age', inflLabel:'Annual inflation (%)',
     p1:'Pillar 1 — Employment / Provident Fund savings', p2:'Pillar 2 — Personal cash and bank savings', p3:'Pillar 3 — Investment portfolio',
     bal:'Current balance (THB)', add:'Annual addition (THB)', p3bal:'Current portfolio value (THB)', p3add:'Annual investment (THB)', ret:'Assumed annual net return (%)', growth:'Annual increase in additions (%)',
@@ -15,8 +15,8 @@ const copy = {
     totalLabel:'Combined retirement wealth', csvExport:'Export forecast CSV', excelExport:'Export Excel (.xlsx)'
   },
   th: {
-    title:'RetireAsia ประเทศไทย', subtitle:'เครื่องมือวางแผนความมั่งคั่งเพื่อวัยเกษียณ · รุ่นทดลอง',
-    warning:'รุ่นทดลองภายในเท่านั้น มีแบบจำลองแยกสำหรับมาตรา 33/39, มาตรา 40, กอช. และกองทุนสำรองเลี้ยงชีพ ส่วน CARE อ้างอิงข้อกำหนดทางเทคนิคฉบับร่างของ สปส. และต้องใช้ข้อมูล RE อย่างเป็นทางการ ผลลัพธ์ไม่ใช่การรับรองสิทธิประโยชน์ ข้อมูลอยู่ในหน้าเบราว์เซอร์นี้ ไม่มีการส่งข้อมูลวิเคราะห์หรือคำขอเครือข่าย',
+    title:'RetireAsia ประเทศไทย', subtitle:'เครื่องมือวางแผนความมั่งคั่งเพื่อวัยเกษียณ · รุ่นเบต้าสาธารณะ',
+    warning:'มีแบบจำลองแยกสำหรับมาตรา 33/39 มาตรา 40 กอช. และกองทุนสำรองเลี้ยงชีพ CARE เป็นเพียงการประมาณการตามข้อกำหนดทางเทคนิคฉบับร่างของ สปส. และต้องใช้ข้อมูล RE อย่างเป็นทางการ ไม่ใช่การยืนยันสิทธิประโยชน์ ผลลัพธ์ไม่ใช่การรับรองสิทธิประโยชน์อย่างเป็นทางการ การตรวจสอบกฎหมายและภาษาไทยโดยผู้เชี่ยวชาญอิสระยังไม่เสร็จสิ้น ข้อมูลทางการเงินอยู่ในเบราว์เซอร์ของคุณ การวิเคราะห์การใช้งานบนเว็บไซต์หลักเป็นทางเลือก ต้องได้รับความยินยอม และไม่รวมข้อมูลทางการเงิน',
     profile:'ข้อมูลการเกษียณ', ageLabel:'อายุปัจจุบัน', retireLabel:'อายุเกษียณ', inflLabel:'เงินเฟ้อต่อปี (%)',
     p1:'เสาหลักที่ 1 — เงินออมจากการทำงาน / กองทุนสำรองเลี้ยงชีพ', p2:'เสาหลักที่ 2 — เงินสดและเงินฝากส่วนบุคคล', p3:'เสาหลักที่ 3 — พอร์ตการลงทุน',
     bal:'ยอดเงินปัจจุบัน (บาท)', add:'เงินออมเพิ่มต่อปี (บาท)', p3bal:'มูลค่าพอร์ตปัจจุบัน (บาท)', p3add:'เงินลงทุนเพิ่มต่อปี (บาท)', ret:'ผลตอบแทนสุทธิต่อปีที่สมมติ (%)', growth:'อัตราเพิ่มเงินออมต่อปี (%)',
