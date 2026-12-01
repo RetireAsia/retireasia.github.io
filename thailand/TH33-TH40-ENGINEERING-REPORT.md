@@ -68,3 +68,15 @@ Outstanding specialist gates:
 6. Manual inspection of XLSX output in Excel/Numbers and approved preview URL verification.
 
 See `TH33-TH40-ACCEPTANCE-MATRIX.md` and `TH37-TH39-OFFICIAL-SOURCE-REGISTER.md` for the detailed release gates and sources.
+
+
+## TH41–TH46 follow-up engineering attempts (1 December 2026)
+
+- Internal Thai UI QA found untranslated action buttons, some labels/options and projection breakdown headings. These were localized and browser assertions were added. Native Thai review remains outstanding.
+- Primary button green changed to `#047857`; computed white-text contrast is approximately 5.48:1. Browser acceptance now checks all button contrast ratios and accessible names for form controls/buttons.
+- Section 40 Option 3 caveat now cites the 2018 Royal Decree Article 20 and Ministry of Labour's 18 January 2026 statement. It explicitly withholds an amount pending SSO written clarification.
+- Browser acceptance now inspects the generated XLSX ZIP package, central-directory count and required Open XML parts. This is not a substitute for opening the workbook in Excel or Numbers.
+- CI packages the isolated candidate as a 14-day Actions artifact named `thailand-v2-beta-preview` after successful browser acceptance. It does not deploy to GitHub Pages and does not create a public preview URL.
+- Formal SSO and CARE inquiry drafts, real-device test matrix, spreadsheet manual QA checklist and release-gate statuses are in `TH41-TH46-RELEASE-GATE-ATTEMPTS.md`.
+
+No native reviewer, SSO/Ministry response, physical device session, Excel/Numbers application session or hosted preview has been obtained. Public release remains NO-GO.
