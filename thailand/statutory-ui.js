@@ -29,7 +29,7 @@ run('s40calc', () => {
     thaiCitizen:byId('s40thai').checked, eligibleNonThaiIdentity:byId('s40nonthai').checked,
     age:Number(byId('s40age').value), section33Or39Insured:byId('s40other').checked, gpfMember:byId('s40gpf').checked
   });
-  byId('s40out').textContent = 'Preliminary eligibility: ' + (e.eligibleForFurtherReview?'no screening exclusion entered':e.reasons.join(' ')) + '. Total scheme contributions: ' + baht(r.totalMemberContributionsTHB) + '. Illustrative old-age principal before annual returns: ' + baht(r.illustrativeOldAgePrincipalBeforeAnnualReturnsTHB) + '. Confirm current entitlement and returns with SSO.';
+  byId('s40out').textContent = 'Preliminary eligibility: ' + (e.eligibleForFurtherReview?'no screening exclusion entered':e.reasons.join(' ')) + '. Total scheme contributions: ' + baht(r.totalMemberContributionsTHB) + '. Illustrative old-age principal before annual returns: ' + baht(r.illustrativeOldAgePrincipalBeforeAnnualReturnsTHB) + '. Annual returns are excluded; confirm current entitlement and returns with SSO.';
 });
 run('nsfcalc', () => {
   const r = RetireAsiaThailandStatutory.nsfProjection({
