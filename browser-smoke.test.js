@@ -46,7 +46,8 @@ async function main(){
   const total=await th.locator('#total').textContent();
   assert.match(total,/฿[\d,]+/,'Thailand three-pillar calculator renders a total');
 
-  await th.locator('#s33ended').check();\n  await th.locator('#s33calc').click();
+  await th.locator('#s33ended').check();
+  await th.locator('#s33calc').click();
   const s33en=await th.locator('#s33out').textContent();
   assert.match(s33en,/Estimated legacy-rule pension|Age 55 has not been reached/,'Section 33 output is available');
   await th.locator('#lang').click();
@@ -94,7 +95,8 @@ async function main(){
   const cacheNames=await page.evaluate(()=>caches.keys());
   assert.ok(cacheNames.some(k=>k.includes('v2.0-thailand-beta-th33')),'Versioned Thailand service-worker cache is installed');
 
-  const mobile=await context.newPage();\n  await mobile.setViewportSize({width:390,height:844});
+  const mobile=await context.newPage();
+  await mobile.setViewportSize({width:390,height:844});
   await mobile.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
   await mobile.selectOption('#country','th');
   const mobileFrame=mobile.frameLocator('#thFrame');
