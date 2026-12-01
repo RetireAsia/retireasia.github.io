@@ -56,6 +56,8 @@ jobs:
         run: node quality.test.js
       - name: MY / SG / ID / TH country routing regression
         run: node country-routing.test.js
+      - name: Offline precache manifest regression
+        run: node offline-manifest.test.js
       - name: Thailand projection regression
         run: node thailand/integration-smoke.test.js
       - name: Thailand iframe security regression
