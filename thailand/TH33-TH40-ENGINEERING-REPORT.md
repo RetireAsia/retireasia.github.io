@@ -1,43 +1,70 @@
-# RetireAsia Thailand V2.0 — TH33 to TH40 engineering report
+# Thailand V2.0 — TH33–TH40 engineering report
 
-Date: 1 December 2026. Scope: isolated development candidate only; production `main` unchanged.
+Date: 1 December 2026  
+Branch: `thailand-v2-beta-integration`  
+Scope: engineering candidate and automated verification; not a public release.
 
-## TH33 — Secure country-shell embedding
-- Thailand iframe sandbox excludes `allow-same-origin`, providing an opaque origin and reducing access to the parent shell.
-- Only scripts, forms and downloads are permitted.
-- Added a frame-height bridge and parent message handler. The parent must accept height messages only from the exact Thailand iframe WindowProxy, validate message type and numeric value, and clamp height to 1,400–10,000 px.
+## Engineering delivered
 
-## TH34 — Offline asset completeness
-- Added the iframe-height bridge to the proposed service-worker precache list.
-- Confirmed all script files referenced by Thailand HTML exist and are included in the local Thailand asset cache list.
-- Live browser cache installation and offline reload are not yet tested.
+### Application integration
+- Three-pillar retirement wealth projection: employment/retirement savings, personal cash/bank savings and investment portfolio.
+- Annual projection table, purchasing-power estimate and combined retirement wealth.
+- English/Thai UI, CSV forecast export and XLSX forecast export.
+- Thailand statutory scenario panels for Section 33, Section 39, Section 40, National Savings Fund, provident fund and retirement drawdown.
+- Parent country selector integration for Thailand.
+- Section 40 Option 3 is explicitly not estimated because the current post-2025 pension formula is not established by the reviewed sources.
 
-## TH35 — Regression
-- Engine 12, eligibility 11, statutory 42, integration 5, NSF boundary 10 assertions passed (80 total).
-- XLSX generation and invalid-table rejection passed.
-- Static HTML/localisation checks passed: 113 unique IDs, 65 bilingual elements.
-- Syntax checks passed for Thailand scripts, parent router and service worker.
-- Shell routing, iframe message isolation, height clamping and asset precache checks are covered by the local `shell-integration.test.js`.
+### Security, privacy and offline architecture
+- Sandboxed iframe has no `allow-same-origin`.
+- Parent-side loader fetches only allowlisted same-origin Thailand HTML/JS assets and inlines them into iframe `srcdoc`.
+- The iframe remains opaque-origin; parent message handling validates the exact frame WindowProxy.
+- Height messages are clamped and analytics events are allowlisted.
+- Analytics payload is limited to fixed event name plus fixed country code; no user financial fields are forwarded.
+- Thailand financial inputs are session-only.
+- Service-worker cache is versioned `v2.0-thailand-beta-th40` and includes 28 existing assets.
 
-## TH36 — Beta handoff
-- Candidate package includes source, shell router, service worker, iframe insertion, resize bridge and tests.
-- Developer-review candidate only, not public launch.
+### Eligibility and statutory corrections
+- Section 40 screen distinguishes current public officer status from GPF/other public pension membership.
+- NSF screen includes formal employment/regular employer, government employee, private-school welfare fund, GPF, provident fund, SSO old-age insurance and other specified public-pension fields.
+- NSF age bands, annual deposit limit and matching cap are grounded in the NSF Annual Report 2567.
+- PVD employee/employer rates are treated as user assumptions rather than universal statutory rates.
+- CARE remains clearly identified as draft pending Royal Gazette verification.
 
-## TH37 — Persistence and analytics
-- Standalone calculator does not persist inputs to localStorage and emits no analytics network requests.
-- Do not add persistence/tracking implicitly. Future persistence should be local-only by default; anonymous analytics must reuse the parent consent-controlled API and never send wages, balances, projections or holdings.
+## Automated verification
 
-## TH38 — Cross-country regression
-- Checklist covers MY → TH → SG → ID → TH and exclusive panel visibility.
-- Live integrated browser interaction remains unverified.
+The integrated GitHub Actions workflow has 18 steps. The latest successful workflow run is linked from the branch's Actions tab. Tests cover:
+- Existing Malaysia, Singapore and Indonesia regressions
+- Analytics and numeric formatting
+- Parent shell quality
+- Country routing (21 assertions)
+- Offline manifest (28 unique assets)
+- Thailand calculation/statutory smoke tests (32 assertions)
+- Thailand parent bridge/privacy tests (20 assertions)
+- All JavaScript syntax
+- Thailand HTML/static bilingual checks
+- Headless Chromium browser acceptance, including offline reload
 
-## TH39 — Statutory/localisation gates
-- CARE is a draft scenario, not confirmed law.
-- Section 39/40, NSF and PVD outputs are illustrative, not official eligibility determinations.
-- Native Thai and current statutory review remain required.
+Chromium browser acceptance has passed for:
+- Country card routing across MY/SG/ID/TH/PH/VN
+- Thailand calculations and statutory scenarios
+- English/Thai result refresh
+- CSV/XLSX downloads
+- 390px mobile viewport
+- Offline reload of the parent and embedded Thailand calculator
 
-## TH40 — Release decision
-**Internal candidate only. Not deployed or public-launch ready.** Remaining: commit all source assets and parent-shell patches to the development branch, verify GitHub Pages preview, test current iOS Safari and Android Chrome, verify downloads/offline reload, and complete native Thai/statutory review. Production remains unchanged.
+## Release posture
 
-## Critical deployment note
-The branch's root `countries.js` and `sw.js` have intentionally been kept identical to production until all Thailand assets and the parent `index.html` insertion can be committed together. This avoids publishing a branch preview whose service worker pre-caches files that are not present.
+- Candidate branch: ready for controlled specialist/device review.
+- PR #1: draft, not merged.
+- Production `main`: unchanged.
+- No public preview or public release is claimed.
+
+Outstanding specialist gates:
+1. Native Thai language review.
+2. SSO confirmation of the operative Section 40 Option 3 pension formula.
+3. Thai legal review of CARE Royal Gazette publication and transition rules.
+4. Actual iOS Safari and Android Chrome testing.
+5. Manual accessibility/keyboard and privacy review.
+6. Manual inspection of XLSX output in Excel/Numbers and approved preview URL verification.
+
+See `TH33-TH40-ACCEPTANCE-MATRIX.md` and `TH37-TH39-OFFICIAL-SOURCE-REGISTER.md` for the detailed release gates and sources.
