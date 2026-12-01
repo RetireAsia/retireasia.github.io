@@ -1,0 +1,119 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const http=require('node:http');
+const path=require('node:path');
+const {chromium}=require('playwright');
+const root=__dirname;
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
+
+async function main(){
+ const server=http.createServer((req,res)=>{
+  try{
+   const url=new URL(req.url,'http://127.0.0.1:4173');
+   let file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
+   if(!file.startsWith(root)) {res.writeHead(403);res.end();return;}
+   if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+   if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end('Not found');return;}
+   res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});
+   fs.createReadStream(file).pipe(res);
+  }catch(e){res.writeHead(500);res.end('Server error');}
+ });
+ await new Promise(resolve=>server.listen(4173,'127.0.0.1',resolve));
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true});
+  const context=await browser.newContext({acceptDownloads:true,viewport:{width:1365,height:900}});
+  const page=await context.newPage();
+  const pageErrors=[];
+  page.on('pageerror',e=>pageErrors.push(e.message));
+  await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#country');
+
+  async function assertSinglePanel(value,expected){
+   await page.selectOption('#country',value);
+   const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
+   assert.deepEqual(visible,[expected],`one correct panel for ${value}`);
+  }
+  await assertSinglePanel('my','calculator');
+  await assertSinglePanel('sg','sgCalculator');
+  await assertSinglePanel('id','idCalculator');
+  await assertSinglePanel('th','thCalculator');
+
+  const th=page.frameLocator('#thFrame');
+  await th.locator('#title').waitFor();
+  await th.locator('#calc').click();
+  const total=await th.locator('#total').textContent();
+  assert.match(total,/฿[\d,]+/,'Thailand three-pillar calculator renders a total');
+
+  await th.locator('#s33calc').click();
+  const s33en=await th.locator('#s33out').textContent();
+  assert.match(s33en,/Estimated legacy-rule pension|Age 55 has not been reached/,'Section 33 output is available');
+  await th.locator('#lang').click();
+  const thaiTitle=await th.locator('#title').textContent();
+  assert.match(thaiTitle,/ประเทศไทย/,'Thai language toggle updates the page title');
+  const s33th=await th.locator('#s33out').textContent();
+  assert.match(s33th,/ประมาณการบำนาญ|ยังมีอายุไม่ถึง/,'Existing statutory results are refreshed into Thai');
+
+  await th.locator('#s40option').selectOption('3');
+  await th.locator('#s40calc').click();
+  const s40=await th.locator('#s40out').textContent();
+  assert.match(s40,/ไม่คำนวณสิทธิทางเลือก 3|does not calculate an Option 3 benefit/,'Option 3 does not invent an old-age benefit amount');
+
+  await th.locator('#nsfcalc').click();
+  assert.match(await th.locator('#nsfout').textContent(),/มูลค่าบัญชีที่คาดการณ์|projected account value/,'NSF scenario calculates');
+  await th.locator('#pvdcalc').click();
+  assert.match(await th.locator('#pvdout').textContent(),/ยอดสะสมกองทุน|gross fund accumulation/,'Provident fund scenario calculates');
+  await th.locator('#drawcalc').click();
+  assert.ok((await th.locator('#drawout').textContent()).length>0,'drawdown scenario calculates');
+
+  await th.locator('#lang').click();
+  const s33back=await th.locator('#s33out').textContent();
+  assert.match(s33back,/Estimated legacy-rule pension|Age 55 has not been reached/,'Statutory result switches back to English');
+
+  const csvPromise=page.waitForEvent('download');
+  await th.locator('#thCsv').click();
+  const csv=await csvPromise;
+  assert.equal(csv.suggestedFilename(),'RetireAsia-Thailand-forecast.csv');
+  assert.ok(fs.statSync(await csv.path()).size>100,'CSV browser download is non-empty');
+
+  const xlsxPromise=page.waitForEvent('download');
+  await th.locator('#thExcel').click();
+  const xlsx=await xlsxPromise;
+  assert.equal(xlsx.suggestedFilename(),'RetireAsia-Thailand-forecast.xlsx');
+  assert.ok(fs.statSync(await xlsx.path()).size>1000,'XLSX browser download is non-empty');
+
+  await assertSinglePanel('sg','sgCalculator');
+  await assertSinglePanel('id','idCalculator');
+  await assertSinglePanel('th','thCalculator');
+  await assertSinglePanel('ph','pending');
+  await assertSinglePanel('vn','pending');
+
+  await page.selectOption('#country','th');
+  await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
+  const cacheNames=await page.evaluate(()=>caches.keys());
+  assert.ok(cacheNames.some(k=>k.includes('v2.0-thailand-beta-th33')),'Versioned Thailand service-worker cache is installed');
+
+  const mobile=await context.newPage({viewport:{width:390,height:844}});
+  await mobile.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+  await mobile.selectOption('#country','th');
+  const mobileFrame=mobile.frameLocator('#thFrame');
+  await mobileFrame.locator('#title').waitFor();
+  const widths=await mobileFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
+  assert.ok(widths.scroll<=widths.client+2,'Thailand page has no horizontal overflow at mobile width');
+
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForSelector('#country');
+  await page.frameLocator('#thFrame').locator('#title').waitFor();
+  assert.match(await page.frameLocator('#thFrame').locator('#title').textContent(),/Thailand|ประเทศไทย/,'Thailand calculator reloads offline from service-worker cache');
+  assert.deepEqual(pageErrors,[],'No uncaught browser page errors');
+  console.log('TH34/TH35/TH38 browser smoke: country routing, Thai/English outputs, Option 3 caveat, NSF/PVD/drawdown, CSV/XLSX, mobile layout and offline reload passed.');
+  await mobile.close();
+  await context.close();
+ }finally{
+  if(browser)await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});
