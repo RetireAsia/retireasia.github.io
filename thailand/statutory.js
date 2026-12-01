@@ -69,8 +69,8 @@
  }
  function providentFundProjection({openingBalance=0,monthlySalary,employeeRatePercent,employerRatePercent,years,annualReturn=0,contributionGrowth=0}){
   const salary=num(monthlySalary,'Monthly salary',0,1e8);
-  const er=num(employeeRatePercent,'Employee rate',2,15);
-  const rr=num(employerRatePercent,'Employer rate',2,15);
+  const er=num(employeeRatePercent,'Employee rate',0,100);
+  const rr=num(employerRatePercent,'Employer rate',0,100);
   const n=num(years,'Projection years',0,60);if(!Number.isInteger(n))throw new RangeError('Years must be a whole number');
   const ret=num(annualReturn,'Annual return',-100,100);const growth=num(contributionGrowth,'Salary growth',-100,1000);
   let balance=num(openingBalance,'Opening provident fund balance',0,1e12),wage=salary;const rows=[];
