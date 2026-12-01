@@ -5,7 +5,7 @@ const http=require('node:http');
 const path=require('node:path');
 const {chromium,devices}=require('playwright');
 const root=__dirname;
-const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
+const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
 function inspectStoredXlsx(file){
  const b=fs.readFileSync(file),entries={};let off=0,count=0;
  while(off+30<=b.length&&b.readUInt32LE(off)===0x04034b50){
@@ -55,7 +55,7 @@ async function main(){
 
   async function assertSinglePanel(value,expected){
    await page.locator('[data-choice="'+value+'"]').click();
-   const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
+   const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#phCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
    assert.deepEqual(visible,[expected],`one correct panel for ${value}`);
   }
   await assertSinglePanel('my','calculator');
@@ -135,13 +135,36 @@ async function main(){
   await assertSinglePanel('sg','sgCalculator');
   await assertSinglePanel('id','idCalculator');
   await assertSinglePanel('th','thCalculator');
-  await assertSinglePanel('ph','pending');
+  await assertSinglePanel('ph','phCalculator');
+  const ph=page.frameLocator('#phFrame');
+  await ph.locator('[name=salary]').waitFor();
+  await ph.locator('#calc').click();
+  assert.match(await ph.locator('#out').textContent(),/Personal wealth/);
+  await ph.locator('#lang').selectOption('fil');
+  await ph.locator('#calc').click();
+  assert.match(await ph.locator('#out').textContent(),/Personal na yaman/);
+  await ph.locator('#longevity button').click();
+  assert.ok((await ph.locator('#longevity-out').textContent()).length>0);
+  const phDownload=page.waitForEvent('download');
+  await ph.locator('#export').click();
+  fs.copyFileSync(await (await phDownload).path(),'/tmp/retireasia-ph-forecast.xlsx');
+  await ph.locator('#lang').selectOption('en');
+  await ph.locator('[name=salary]').fill('45000');
+  await ph.locator('[name=salary]').blur();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await ph.locator('[name=salary]').waitFor();
+  assert.equal(await ph.locator('[name=salary]').inputValue(),'45,000');
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await ph.locator('#calc').click();
+  assert.match(await ph.locator('#out').textContent(),/Personal wealth/);
+  await context.setOffline(false);
   await assertSinglePanel('vn','pending');
 
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>/v2\.0-thailand-(?:beta-)?th\d+/.test(k)),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>/v1\.3\.9-ph-integration/.test(k)),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
