@@ -9,7 +9,7 @@ Decision: **NO-GO for public release; retain as an internal beta candidate.**
 
 The integrated development branch contains the Thailand three-pillar calculator, statutory scenario modules, bilingual interface, exports, parent-shell routing, opaque-origin iframe bridge and versioned offline asset manifest.
 
-The latest verified push workflow, run **46561882203**, and pull-request workflow, run **46561885820**, both passed all 18 substantive steps, including:
+The latest verified push workflow, run **46562081984**, and pull-request workflow, run **46562089040**, both passed all 18 substantive steps on the current candidate, including:
 - Malaysia, Singapore and Indonesia regression.
 - Thailand calculation/statutory smoke tests and iframe security tests.
 - Country-routing and offline-manifest tests.
