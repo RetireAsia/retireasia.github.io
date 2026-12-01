@@ -1,11 +1,11 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const path=require('node:path');
+const path=require('node:path');\nconst vm=require('node:vm');
 const sw=fs.readFileSync(path.join(__dirname,'sw.js'),'utf8');
 const match=sw.match(/const ASSETS=(\[[\s\S]*?\]);/);
 assert.ok(match,'Service worker ASSETS list is present');
-const assets=JSON.parse(match[1]);
+const assets=vm.runInNewContext(match[1]);
 assert.equal(assets.length,new Set(assets).size,'No duplicate precache entries');
 for(const asset of assets){
   const local=path.resolve(__dirname,asset.replace(/^\.\//,''));
