@@ -77,13 +77,13 @@ Scope: engineering/source review, not legal advice or statutory certification.
 **Source-derived position**
 - SSO describes monthly member contributions of THB 70 / 100 / 300 for Options 1 / 2 / 3, and additional savings for Options 2 and 3 up to THB 1,000 per month.
 - SSO's published eligibility page describes qualifying Thai and specified non-Thai identity categories, ages 15–65, and exclusions including Section 33/39, GPF, other specified public/state-enterprise pension schemes and currently serving public officers covered by pension law. It explicitly notes that retired civil servants who are no longer members/covered may apply.
-- The Ministry of Labour's 18 January 2026 update describes Option 2 as adding an old-age lump-sum gratuity and Option 3 as adding an old-age pension.
-- An SSO information page/video still describes an Option 3 lump-sum treatment (THB 150 per contribution month and a THB 10,000 threshold bonus). The currently surfaced official summaries are not aligned on Option 3's old-age treatment.
+- The Ministry of Labour's 18 January 2026 update states that Royal Decree No. 5 B.E. 2568 (2025) took effect in October 2025 and describes Option 2 as adding an old-age lump-sum gratuity and Option 3 as adding an old-age pension.
+- The SSO benefit page dated 23 August 2024 still displays the earlier Option 3 lump-sum treatment (THB 150 per contribution month and a THB 10,000 threshold bonus). It predates the 2025 decree. The current Ministry source establishes that Option 3 is now a pension, but the formula/amount needed for a reliable projection is not supplied in the reviewed source set.
 
 **Implementation decision**
 - Option 1: no old-age benefit is calculated.
 - Option 2: show an illustrative THB 50 per eligible contribution month plus entered additional savings, excluding annual SSO-declared returns.
-- Option 3: show contributions only. Do not calculate a pension or gratuity amount until SSO confirms the operative formula and entitlement conditions.
+- Option 3: show contributions only. Do not calculate a pension amount until SSO publishes or confirms the operative post-2025 formula and entitlement conditions.
 - Additional savings are accepted only for Options 2 and 3.
 - The eligibility screen is preliminary; it is not an SSO determination. The current-public-officer exclusion is a separate input from GPF/other pension membership, so retired former officers are not automatically excluded by that field.
 
@@ -114,7 +114,7 @@ Scope: engineering/source review, not legal advice or statutory certification.
 
 Not completed by automated tests or source research:
 - Native Thai reviewer sign-off for all labels, warnings, validation text and statutory terminology.
-- SSO/NSF written confirmation of unresolved Section 40 Option 3 old-age formula.
+- SSO written confirmation of the operative post-2025 Section 40 Option 3 pension formula.
 - Legal review of the effective CARE regulation and transition.
 - Confirmation that all official rules remain current immediately before public release.
 
