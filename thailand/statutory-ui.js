@@ -27,7 +27,7 @@ run('s40calc', () => {
   const r = RetireAsiaThailandStatutory.section40ContributionRecord({option,months:byId('s40months').value,monthlyAdditionalSavingsTHB:byId('s40extra').value});
   const e = RetireAsiaThailandStatutory.section40Eligibility({
     thaiCitizen:byId('s40thai').checked, eligibleNonThaiIdentity:byId('s40nonthai').checked,
-    age:Number(byId('s40age').value), section33Or39Insured:byId('s40other').checked, gpfMember:byId('s40gpf').checked
+    age:Number(byId('s40age').value), section33Or39Insured:byId('s40other').checked, gpfMember:byId('s40gpf').checked, otherPublicPensionMember:byId('s40otherpublic').checked
   });
   const oldAgeText = option === 1
     ? 'Option 1 has no old-age benefit.'
