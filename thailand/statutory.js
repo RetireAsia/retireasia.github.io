@@ -157,11 +157,12 @@
   if(!Number.isInteger(m))throw new RangeError('Section 39 contribution months must be a whole number');
   return {monthlyContributionTHB:432,months:m,totalContributionsTHB:432*m,disclaimer:'Contribution illustration only; confirm current SSO payment rate and eligibility.'};
  }
- function section40Eligibility({thaiCitizen,eligibleNonThaiIdentity=false,age,section33Or39Insured,gpfMember,otherPublicPensionMember=false}){
+ function section40Eligibility({thaiCitizen,eligibleNonThaiIdentity=false,age,section33Or39Insured,gpfMember,otherPublicPensionMember=false,publicOfficer=false}){
   const reasons=[];
   if(thaiCitizen!==true&&eligibleNonThaiIdentity!==true)reasons.push('Applicant must be Thai or meet one of the SSO qualifying non-Thai identity categories.');
   if(!Number.isInteger(age)||age<15||age>65)reasons.push('Published SSO material gives an age range of 15–65; confirm current enrolment conditions.');
   if(section33Or39Insured===true)reasons.push('Cannot simultaneously be insured under Section 33 or 39.');
+  if(publicOfficer===true)reasons.push('A serving public officer covered by the specified government pension laws is excluded from Section 40 enrolment.');
   if(gpfMember===true||otherPublicPensionMember===true)reasons.push('Membership in specified government or state-enterprise pension schemes is an exclusion in published SSO eligibility guidance.');
   return {eligibleForFurtherReview:reasons.length===0,reasons,disclaimer:'Preliminary screening only. Confirm current eligibility directly with SSO.'};
  }
