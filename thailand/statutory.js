@@ -22,7 +22,7 @@
   if(!Number.isInteger(m))throw new RangeError('Contribution months must be a whole number');
   const monthly={1:70,2:100,3:300}[option];
   if(!monthly)throw new RangeError('Section 40 option must be 1, 2 or 3');
-  const extra=num(monthlyAdditionalSavingsTHB,'Monthly additional savings',0,1000);
+  const extra=num(monthlyAdditionalSavingsTHB,'Monthly additional savings',0,1000);\n  if(option===1&&extra>0)throw new RangeError('Additional old-age savings are available only under Section 40 Options 2 and 3');
   const oldAgeTreatment={1:'none',2:'gratuity',3:'pension_unverified'}[option];
   // The Ministry of Labour's 18 Jan 2026 summary describes Option 3 as
   // including an old-age pension. An SSO information page still describes
