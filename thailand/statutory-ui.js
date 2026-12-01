@@ -29,7 +29,12 @@ run('s40calc', () => {
     thaiCitizen:byId('s40thai').checked, eligibleNonThaiIdentity:byId('s40nonthai').checked,
     age:Number(byId('s40age').value), section33Or39Insured:byId('s40other').checked, gpfMember:byId('s40gpf').checked
   });
-  byId('s40out').textContent = 'Preliminary eligibility: ' + (e.eligibleForFurtherReview?'no screening exclusion entered':e.reasons.join(' ')) + '. Total scheme contributions: ' + baht(r.totalMemberContributionsTHB) + '. Illustrative old-age principal before annual returns: ' + baht(r.illustrativeOldAgePrincipalBeforeAnnualReturnsTHB) + '. Annual returns are excluded; confirm current entitlement and returns with SSO.';
+  const oldAgeText = option === 1
+    ? 'Option 1 has no old-age benefit.'
+    : option === 2
+      ? 'Illustrative Option 2 old-age gratuity principal before SSO-declared annual returns: ' + baht(r.illustrativeOldAgePrincipalBeforeAnnualReturnsTHB) + '.'
+      : 'Option 3 includes an old-age pension in the Ministry of Labour update, while an SSO information page still describes a lump-sum benefit. This preview does not calculate an Option 3 benefit until SSO confirms the operative formula.';
+  byId('s40out').textContent = 'Preliminary eligibility: ' + (e.eligibleForFurtherReview?'no screening exclusion entered':e.reasons.join(' ')) + '. Member contributions entered: ' + baht(r.totalMemberContributionsTHB) + '. ' + oldAgeText + ' Additional savings entered: ' + baht(r.monthlyAdditionalSavingsTHB) + ' per month. Confirm current entitlement and returns with SSO.';
 });
 run('nsfcalc', () => {
   const r = RetireAsiaThailandStatutory.nsfProjection({
