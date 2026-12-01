@@ -22,6 +22,9 @@ on:
       - 'countries.js'
       - 'sw.js'
       - 'quality.test.js'
+      - 'country-routing.test.js'
+      - 'offline-manifest.test.js'
+      - 'browser-smoke.test.js'
       - 'thailand/**'
       - '.github/workflows/thailand-bridge.yml'
 
