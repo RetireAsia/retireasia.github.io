@@ -4,7 +4,7 @@ from openpyxl import load_workbook
 path = Path("/tmp/retireasia-thailand-forecast.xlsx")
 assert path.is_file(), "Browser acceptance did not provide the XLSX fixture"
 
-book = load_workbook(path, read_only=True, data_only=False)
+book = load_workbook(path, read_only=False, data_only=False)
 assert book.sheetnames == ["Forecast"], f"Unexpected sheets: {book.sheetnames}"
 sheet = book["Forecast"]
 rows = list(sheet.iter_rows(values_only=True))
