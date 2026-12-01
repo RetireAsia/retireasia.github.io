@@ -5,7 +5,7 @@ const G = require('./eligibility.js');
 const S = require('./statutory.js');
 
 const p = E.projectPillar({openingBalance:100,annualContribution:10,annualReturn:10,years:2});
-assert.equal(p.finalBalance,141);
+assert.equal(p.finalBalance,142);
 assert.equal(p.totalContributions,20);
 assert.equal(E.parseAmount('1,234','amount'),1234);
 assert.throws(()=>E.projectPillar({openingBalance:-1,annualContribution:0,annualReturn:0,years:1}),RangeError);
