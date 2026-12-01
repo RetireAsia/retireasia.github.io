@@ -6,6 +6,27 @@ const path=require('node:path');
 const {chromium}=require('playwright');
 const root=__dirname;
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
+function inspectStoredXlsx(file){
+ const b=fs.readFileSync(file),entries={};let off=0,count=0;
+ while(off+30<=b.length&&b.readUInt32LE(off)===0x04034b50){
+  const method=b.readUInt16LE(off+8),compressed=b.readUInt32LE(off+18),uncompressed=b.readUInt32LE(off+22),nameLen=b.readUInt16LE(off+26),extraLen=b.readUInt16LE(off+28);
+  assert.equal(method,0,'XLSX XML parts use ZIP store method');
+  assert.equal(compressed,uncompressed,'XLSX stored part sizes match');
+  const name=b.subarray(off+30,off+30+nameLen).toString('utf8'),start=off+30+nameLen+extraLen,end=start+compressed;
+  assert.ok(end<=b.length,'XLSX local entry remains inside archive');
+  entries[name]=b.subarray(start,end).toString('utf8');off=end;count++;
+ }
+ assert.ok(count>=5,'XLSX has expected package entries');
+ assert.equal(b.readUInt32LE(off),0x02014b50,'XLSX central directory follows local entries');
+ const eocd=b.lastIndexOf(Buffer.from([0x50,0x4b,0x05,0x06]));
+ assert.ok(eocd>=0,'XLSX has end-of-central-directory record');
+ assert.equal(b.readUInt16LE(eocd+10),count,'XLSX central directory entry count matches');
+ for(const name of ['[Content_Types].xml','xl/workbook.xml','xl/worksheets/sheet1.xml','xl/styles.xml'])assert.ok(entries[name],`XLSX includes ${name}`);
+ assert.match(entries['xl/workbook.xml'],/<sheet name="Forecast"/,'XLSX workbook declares Forecast sheet');
+ assert.match(entries['xl/worksheets/sheet1.xml'],/<sheetData>/,'XLSX worksheet contains rows');
+ assert.match(entries['xl/worksheets/sheet1.xml'],/<autoFilter/,'XLSX worksheet includes filter range');
+ return {entryCount:count,bytes:b.length};
+}
 
 async function main(){
  const server=http.createServer((req,res)=>{
@@ -96,6 +117,8 @@ async function main(){
   const xlsx=await xlsxPromise;
   assert.equal(xlsx.suggestedFilename(),'RetireAsia-Thailand-forecast.xlsx');
   assert.ok(fs.statSync(await xlsx.path()).size>1000,'XLSX browser download is non-empty');
+  const xlsxCheck=inspectStoredXlsx(await xlsx.path());
+  assert.ok(xlsxCheck.entryCount>=5,'XLSX archive structure and workbook XML are readable');
 
   await assertSinglePanel('sg','sgCalculator');
   await assertSinglePanel('id','idCalculator');
