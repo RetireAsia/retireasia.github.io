@@ -30,7 +30,7 @@ assert.equal(S.section40ContributionRecord({option:1,months:12}).monthlyContribu
 assert.equal(S.section40ContributionRecord({option:2,months:12}).monthlyContributionTHB,100);
 assert.equal(S.section40ContributionRecord({option:2,months:12}).illustrativeOldAgePrincipalBeforeAnnualReturnsTHB,600);
 const s40opt3=S.section40ContributionRecord({option:3,months:180});
-assert.equal(s40opt3.oldAgeTreatment,'pension_unverified');
+assert.equal(s40opt3.oldAgeTreatment,'pension_unmodelled');
 assert.equal(s40opt3.benefitAmountCalculated,false);
 assert.equal(s40opt3.illustrativeOldAgePrincipalBeforeAnnualReturnsTHB,null);
 assert.equal(S.section40Eligibility({thaiCitizen:true,age:40,section33Or39Insured:false,gpfMember:false,otherPublicPensionMember:true}).eligibleForFurtherReview,false);
