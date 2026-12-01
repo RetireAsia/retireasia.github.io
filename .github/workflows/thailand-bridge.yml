@@ -54,6 +54,8 @@ jobs:
           node number-format.test.js
       - name: Four-country shell quality regression
         run: node quality.test.js
+      - name: MY / SG / ID / TH country routing regression
+        run: node country-routing.test.js
       - name: Thailand projection regression
         run: node thailand/integration-smoke.test.js
       - name: Thailand iframe security regression
