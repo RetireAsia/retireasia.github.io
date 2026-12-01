@@ -6,6 +6,7 @@
     if(profile.thaiCitizen!==true) reasons.push('NSF membership requires Thai nationality.');
     if(!Number.isInteger(profile.age)||profile.age<15||profile.age>60) reasons.push('NSF membership age range is 15–60.');
     if(profile.ssoOldAgeInsured===true) reasons.push('NSF eligibility excludes a person insured under Social Security who contributes for old-age benefits.');
+    if(profile.formalEmployment===true) reasons.push('NSF membership is intended for eligible informal or self-employed people without a regular employer; formal employment requires confirmation with NSF.');
     if(profile.section40Option===2||profile.section40Option===3) reasons.push('NSF FAQ states Section 40 Options 2 and 3 are excluded because they include old-age benefits; Option 1 may remain eligible.');
     if(profile.providentFundMember===true) reasons.push('NSF eligibility excludes a provident-fund member.');
     if(profile.gpfMember===true) reasons.push('NSF eligibility excludes a Government Pension Fund member.');
