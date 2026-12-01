@@ -24,11 +24,11 @@ assert.equal(S.section33Pension({contributionMonths:180,averageLast60MonthWage:1
 assert.equal(S.section33Pension({contributionMonths:179,averageLast60MonthWage:15000,age:55,insuredStatusEnded:true}).eligible,false);
 assert.equal(S.section40ContributionRecord({option:1,months:12}).monthlyContributionTHB,70);
 assert.equal(S.section40ContributionRecord({option:2,months:12}).monthlyContributionTHB,100);
-assert.equal(S.section40ContributionRecord({option:3,months:180}).longContributionBonusTHB,10000);
+assert.equal(S.section40ContributionRecord({option:2,months:12}).illustrativeOldAgePrincipalBeforeAnnualReturnsTHB,600);\nconst s40opt3=S.section40ContributionRecord({option:3,months:180});\nassert.equal(s40opt3.oldAgeTreatment,'pension_unverified');\nassert.equal(s40opt3.benefitAmountCalculated,false);\nassert.equal(s40opt3.illustrativeOldAgePrincipalBeforeAnnualReturnsTHB,null);\nassert.throws(()=>S.section40ContributionRecord({option:1,months:12,monthlyAdditionalSavingsTHB:1}),RangeError);
 assert.equal(S.nsfProjection({currentAge:30,annualMemberDeposit:1000,years:1,annualReturn:0}).totalGovernmentMatchingTHB,500);
 assert.equal(S.averageLast60Wages(Array(60).fill(10000)),10000);
 assert.throws(()=>S.averageLast60Wages([10000]),RangeError);
-assert.equal(S.providentFundProjection({monthlySalary:30000,employeeRatePercent:5,employerRatePercent:5,years:1,annualReturn:0}).totalEmployeeContributionsTHB,18000);
+assert.equal(S.providentFundProjection({monthlySalary:30000,employeeRatePercent:5,employerRatePercent:5,years:1,annualReturn:0}).totalEmployeeContributionsTHB,18000);\nassert.equal(S.providentFundProjection({monthlySalary:30000,employeeRatePercent:1,employerRatePercent:0,years:1,annualReturn:0}).totalEmployeeContributionsTHB,3600);
 assert.equal(S.retirementDrawdown({openingBalance:1000,monthlyExpense:100,monthlyPension:0,annualReturn:0,annualInflation:0,maxYears:1}).depletedAtMonth,10);
 assert.throws(()=>S.section40ContributionRecord({option:4,months:12}),RangeError);
-console.log('Thailand integration smoke tests passed: 20 assertions');
+console.log('Thailand integration smoke tests passed: 25 assertions');
