@@ -102,7 +102,7 @@ async function main(){
   await th.locator('#s40option').selectOption('3');
   await th.locator('#s40calc').click();
   const s40=await th.locator('#s40out').textContent();
-  assert.match(s40,/ไม่คำนวณบำนาญทางเลือก 3|no Option 3 benefit amount is calculated/,'Option 3 does not invent an old-age benefit amount');
+  assert.match(s40,/ยังไม่คำนวณจำนวนเงินทางเลือก 3|No Option 3 amount is calculated pending written SSO clarification/,'Option 3 does not invent an old-age benefit amount');
 
   await th.locator('#nsfcalc').click();
   assert.match(await th.locator('#nsfout').textContent(),/มูลค่าบัญชีที่คาดการณ์|projected account value/,'NSF scenario calculates');
