@@ -9,6 +9,8 @@
     if(profile.section40Option===2||profile.section40Option===3) reasons.push('NSF FAQ states Section 40 Options 2 and 3 are excluded because they include old-age benefits; Option 1 may remain eligible.');
     if(profile.providentFundMember===true) reasons.push('NSF eligibility excludes a provident-fund member.');
     if(profile.gpfMember===true) reasons.push('NSF eligibility excludes a Government Pension Fund member.');
+    if(profile.governmentEmployee===true) reasons.push('NSF eligibility excludes a person currently serving in a government position covered by a public pension law.');
+    if(profile.privateSchoolWelfareFundMember===true) reasons.push('NSF eligibility excludes a member of the private-school welfare fund.');
     if(profile.otherSpecifiedPublicPension===true) reasons.push('Other specified public-sector pension membership may exclude NSF eligibility.');
     return {eligibleForFurtherReview:reasons.length===0,reasons,disclaimer:'Preliminary screening only. Confirm all exclusions and current rules with the National Savings Fund.'};
   }
