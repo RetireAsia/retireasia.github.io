@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const http=require('node:http');
 const path=require('node:path');
-const {chromium}=require('playwright');
+const {chromium,devices}=require('playwright');
 const root=__dirname;
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
 function inspectStoredXlsx(file){
@@ -149,6 +149,22 @@ async function main(){
   await mobileFrame.locator('#title').waitFor();
   const widths=await mobileFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(widths.scroll<=widths.client+2,'Thailand page has no horizontal overflow at mobile width');
+
+  // Android Chrome-style device emulation. This is a CI simulation, not a physical handset sign-off.
+  const androidContext=await browser.newContext({...devices['Pixel 7'],acceptDownloads:true});
+  const androidPage=await androidContext.newPage();
+  const androidErrors=[];
+  androidPage.on('pageerror',e=>androidErrors.push(e.message));
+  await androidPage.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+  await androidPage.locator('[data-choice="th"]').click();
+  const androidFrame=androidPage.frameLocator('#thFrame');
+  await androidFrame.locator('#title').waitFor();
+  await androidFrame.locator('#calc').click();
+  assert.match(await androidFrame.locator('#total').textContent(),/฿[\\d,]+/,'Thailand calculator renders in Pixel 7 emulation');
+  const androidWidths=await androidFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
+  assert.ok(androidWidths.scroll<=androidWidths.client+2,'Thailand page has no horizontal overflow in Android device emulation');
+  assert.deepEqual(androidErrors,[],'No uncaught errors in Android device emulation');
+  await androidContext.close();
 
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
