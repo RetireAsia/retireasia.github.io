@@ -1,70 +1,64 @@
 'use strict';
-const byId = id => document.getElementById(id);
-const baht = n => '฿' + Math.round(n).toLocaleString('en-US');
-const say = (id, english, thai) => { byId(id).textContent = document.documentElement.lang === 'th' ? thai : english; };
-const run = (id, fn) => byId(id).addEventListener('click', () => { try { fn(); } catch (error) { byId(id.replace('calc','out')).textContent = error.message; } });
-
-run('s33calc', () => {
-  const r = RetireAsiaThailandStatutory.section33Pension({
-    contributionMonths: byId('s33months').value, averageLast60MonthWage: byId('s33wage').value,
-    age: byId('s33age').value, insuredStatusEnded: byId('s33ended').checked
-  });
-  byId('s33out').textContent = r.eligible
-    ? 'Estimated legacy-rule pension: ' + baht(r.monthlyPensionTHB) + ' / month (' + r.ratePercent + '% of average insured wage). ' + r.reason
-    : r.reason;
+const byId=id=>document.getElementById(id);
+const baht=n=>'฿'+Math.round(n).toLocaleString('en-US');
+const isThai=()=>document.documentElement.lang==='th';
+const msg=(en,th)=>isThai()?th:en;
+const translations={
+ 'Age 55 has not been reached.':'ยังมีอายุไม่ถึง 55 ปี',
+ 'Insured status must end before pension commencement under the current-rule model.':'ตามแบบจำลองหลักเกณฑ์ปัจจุบัน ต้องสิ้นสุดสถานะผู้ประกันตนก่อนเริ่มรับบำนาญ',
+ 'Fewer than 180 contribution months: monthly pension eligibility is not met. A separate old-age gratuity may apply; this engine does not calculate it.':'ส่งเงินสมทบน้อยกว่า 180 เดือน จึงไม่เข้าเงื่อนไขบำนาญรายเดือน อาจมีสิทธิได้รับบำเหน็จชราภาพแยกต่างหาก ซึ่งเครื่องมือนี้ยังไม่คำนวณ',
+ 'Meets the modeled age, contribution-month and ceased-insured-status conditions.':'ผ่านเงื่อนไขอายุ จำนวนเดือนส่งเงินสมทบ และการสิ้นสุดสถานะผู้ประกันตนตามแบบจำลองนี้',
+ 'Section 39 requires at least 12 months previously insured under Section 33.':'มาตรา 39 กำหนดให้เคยเป็นผู้ประกันตนมาตรา 33 และส่งเงินสมทบไม่น้อยกว่า 12 เดือน',
+ 'Section 39 application must be made within six months after leaving employment.':'ต้องยื่นสมัครมาตรา 39 ภายใน 6 เดือนหลังออกจากงาน',
+ 'Confirm that the applicant is not receiving Social Security disability benefit.':'โปรดยืนยันว่าผู้สมัครไม่ได้รับประโยชน์ทดแทนกรณีทุพพลภาพจากประกันสังคม',
+ 'Applicant must be Thai or meet one of the SSO qualifying non-Thai identity categories.':'ผู้สมัครต้องมีสัญชาติไทยหรือมีเอกสารประจำตัวคนต่างด้าวตามประเภทที่สำนักงานประกันสังคมกำหนด',
+ 'Published SSO material gives an age range of 15–65; confirm current enrolment conditions.':'ข้อมูลสำนักงานประกันสังคมระบุอายุ 15–65 ปี โปรดยืนยันเงื่อนไขการสมัครล่าสุด',
+ 'Cannot simultaneously be insured under Section 33 or 39.':'ไม่สามารถเป็นผู้ประกันตนมาตรา 33 หรือมาตรา 39 พร้อมกันได้',
+ 'Membership in specified government or state-enterprise pension schemes is an exclusion in published SSO eligibility guidance.':'การเป็นสมาชิกระบบบำนาญภาครัฐหรือรัฐวิสาหกิจบางประเภทเป็นข้อยกเว้นตามแนวทางคุณสมบัติของสำนักงานประกันสังคม',
+ 'NSF membership requires Thai nationality.':'การเป็นสมาชิก กอช. ต้องมีสัญชาติไทย',
+ 'NSF membership age range is 15–60.':'อายุผู้สมัครสมาชิก กอช. ต้องอยู่ระหว่าง 15–60 ปี',
+ 'NSF eligibility excludes a person insured under Social Security who contributes for old-age benefits.':'ผู้ที่เป็นผู้ประกันตนประกันสังคมและส่งเงินสมทบกรณีชราภาพไม่มีสิทธิสมัคร กอช.',
+ 'NSF FAQ states Section 40 Options 2 and 3 are excluded because they include old-age benefits; Option 1 may remain eligible.':'ข้อมูล กอช. ระบุว่าผู้ประกันตนมาตรา 40 ทางเลือก 2 และ 3 ซึ่งมีสิทธิชราภาพไม่เข้าเกณฑ์ ส่วนทางเลือก 1 อาจยังสมัครได้',
+ 'NSF eligibility excludes a provident-fund member.':'สมาชิกกองทุนสำรองเลี้ยงชีพไม่มีสิทธิสมัคร กอช.',
+ 'NSF eligibility excludes a Government Pension Fund member.':'สมาชิกกองทุนบำเหน็จบำนาญข้าราชการไม่มีสิทธิสมัคร กอช.',
+ 'Other specified public-sector pension membership may exclude NSF eligibility.':'การเป็นสมาชิกระบบบำนาญภาครัฐประเภทอื่นอาจเป็นข้อยกเว้นของ กอช.',
+ 'Contribution months must be a whole number':'จำนวนเดือนที่ส่งเงินสมทบต้องเป็นจำนวนเต็ม',
+ 'Section 40 option must be 1, 2 or 3':'ทางเลือกมาตรา 40 ต้องเป็น 1, 2 หรือ 3',
+ 'Additional old-age savings are available only under Section 40 Options 2 and 3':'เงินออมชราภาพเพิ่มเติมใช้ได้เฉพาะมาตรา 40 ทางเลือก 2 และ 3'
+};
+const localize=x=>isThai()?(translations[x]||x):x;
+const localizeList=xs=>xs.map(localize).join(' ');
+function run(id,fn){byId(id).addEventListener('click',()=>{try{fn()}catch(error){byId(id.replace('calc','out')).textContent=localize(error.message)}});}
+run('s33calc',()=>{
+ const r=RetireAsiaThailandStatutory.section33Pension({contributionMonths:byId('s33months').value,averageLast60MonthWage:byId('s33wage').value,age:byId('s33age').value,insuredStatusEnded:byId('s33ended').checked});
+ byId('s33out').textContent=r.eligible?msg('Estimated legacy-rule pension: ','ประมาณการบำนาญตามหลักเกณฑ์เดิม: ')+baht(r.monthlyPensionTHB)+msg(' / month ('+r.ratePercent+'% of average insured wage). ',' ต่อเดือน ('+r.ratePercent+'% ของค่าจ้างผู้ประกันตนเฉลี่ย) ')+localize(r.reason):localize(r.reason);
 });
-run('s39calc', () => {
-  const r = RetireAsiaThailandStatutory.section39ContributionRecord({months:byId('s39months').value});
-  const e = RetireAsiaThailandEligibility.section39Screen({
-    previousSection33Months:Number(byId('s39prior').value),
-    monthsSinceLeavingSection33:Number(byId('s39since').value),
-    receivingSSODisabilityBenefit:byId('s39disability').checked
-  });
-  byId('s39out').textContent = 'Illustrative contributions: ' + baht(r.totalContributionsTHB) + ' (' + baht(r.monthlyContributionTHB) + ' per month). Preliminary eligibility: ' + (e.eligibleForFurtherReview?'no screening exclusion entered':e.reasons.join(' ')) + '. Confirm directly with SSO.';
+run('s39calc',()=>{
+ const r=RetireAsiaThailandStatutory.section39ContributionRecord({months:byId('s39months').value});
+ const e=RetireAsiaThailandEligibility.section39Screen({previousSection33Months:Number(byId('s39prior').value),monthsSinceLeavingSection33:Number(byId('s39since').value),receivingSSODisabilityBenefit:byId('s39disability').checked});
+ byId('s39out').textContent=msg('Illustrative contributions: ','เงินสมทบโดยประมาณ: ')+baht(r.totalContributionsTHB)+msg(' ('+baht(r.monthlyContributionTHB)+' per month). Preliminary eligibility: ',' ('+baht(r.monthlyContributionTHB)+' ต่อเดือน) การคัดกรองสิทธิเบื้องต้น: ')+(e.eligibleForFurtherReview?msg('no screening exclusion entered','ไม่พบข้อยกเว้นจากข้อมูลที่กรอก'):localizeList(e.reasons))+msg('. Confirm directly with SSO.',' โปรดยืนยันกับสำนักงานประกันสังคมโดยตรง');
 });
-run('s40calc', () => {
-  const option = Number(byId('s40option').value);
-  const r = RetireAsiaThailandStatutory.section40ContributionRecord({option,months:byId('s40months').value,monthlyAdditionalSavingsTHB:byId('s40extra').value});
-  const e = RetireAsiaThailandStatutory.section40Eligibility({
-    thaiCitizen:byId('s40thai').checked, eligibleNonThaiIdentity:byId('s40nonthai').checked,
-    age:Number(byId('s40age').value), section33Or39Insured:byId('s40other').checked, gpfMember:byId('s40gpf').checked, otherPublicPensionMember:byId('s40otherpublic').checked
-  });
-  const oldAgeText = option === 1
-    ? 'Option 1 has no old-age benefit.'
-    : option === 2
-      ? 'Illustrative Option 2 old-age gratuity principal before SSO-declared annual returns: ' + baht(r.illustrativeOldAgePrincipalBeforeAnnualReturnsTHB) + '.'
-      : 'Option 3 includes an old-age pension in the Ministry of Labour update, while an SSO information page still describes a lump-sum benefit. This preview does not calculate an Option 3 benefit until SSO confirms the operative formula.';
-  byId('s40out').textContent = 'Preliminary eligibility: ' + (e.eligibleForFurtherReview?'no screening exclusion entered':e.reasons.join(' ')) + '. Member contributions entered: ' + baht(r.totalMemberContributionsTHB) + '. ' + oldAgeText + ' Additional savings entered: ' + baht(r.monthlyAdditionalSavingsTHB) + ' per month. Confirm current entitlement and returns with SSO.';
+run('s40calc',()=>{
+ const option=Number(byId('s40option').value);
+ const r=RetireAsiaThailandStatutory.section40ContributionRecord({option,months:byId('s40months').value,monthlyAdditionalSavingsTHB:byId('s40extra').value});
+ const e=RetireAsiaThailandStatutory.section40Eligibility({thaiCitizen:byId('s40thai').checked,eligibleNonThaiIdentity:byId('s40nonthai').checked,age:Number(byId('s40age').value),section33Or39Insured:byId('s40other').checked,gpfMember:byId('s40gpf').checked,otherPublicPensionMember:byId('s40otherpublic').checked});
+ const oldAgeText=option===1?msg('Option 1 has no old-age benefit.','ทางเลือก 1 ไม่มีสิทธิประโยชน์ชราภาพ'):option===2?msg('Illustrative Option 2 old-age gratuity principal before SSO-declared annual returns: ','เงินบำเหน็จชราภาพทางเลือก 2 โดยประมาณก่อนรวมผลตอบแทนรายปีที่สำนักงานประกันสังคมประกาศ: ')+baht(r.illustrativeOldAgePrincipalBeforeAnnualReturnsTHB)+'.':msg('Option 3 includes an old-age pension in the Ministry of Labour update, while an SSO information page still describes a lump-sum benefit. This preview does not calculate an Option 3 benefit until SSO confirms the operative formula.','ข้อมูลกระทรวงแรงงานระบุว่าทางเลือก 3 มีบำนาญชราภาพ แต่ข้อมูลสำนักงานประกันสังคมอีกหน้าหนึ่งยังอธิบายเป็นเงินบำเหน็จ เครื่องมือนี้จึงยังไม่คำนวณสิทธิทางเลือก 3 จนกว่าจะได้รับการยืนยันสูตรที่ใช้จริงจากสำนักงานประกันสังคม');
+ byId('s40out').textContent=msg('Preliminary eligibility: ','การคัดกรองสิทธิเบื้องต้น: ')+(e.eligibleForFurtherReview?msg('no screening exclusion entered','ไม่พบข้อยกเว้นจากข้อมูลที่กรอก'):localizeList(e.reasons))+msg('. Member contributions entered: ',' เงินสมทบสมาชิกที่กรอก: ')+baht(r.totalMemberContributionsTHB)+'. '+oldAgeText+msg(' Additional savings entered: ',' เงินออมเพิ่มเติมที่กรอก: ')+baht(r.monthlyAdditionalSavingsTHB)+msg(' per month. Confirm current entitlement and returns with SSO.',' ต่อเดือน โปรดยืนยันสิทธิและผลตอบแทนปัจจุบันกับสำนักงานประกันสังคม');
 });
-run('nsfcalc', () => {
-  const r = RetireAsiaThailandStatutory.nsfProjection({
-    currentAge:byId('nsfage').value, annualMemberDeposit:byId('nsfdeposit').value,
-    years:byId('nsfyears').value, annualReturn:byId('nsfreturn').value
-  });
-  const e = RetireAsiaThailandEligibility.screenNSF({
-    thaiCitizen:byId('nsfthai').checked, age:Number(byId('nsfage').value),
-    ssoOldAgeInsured:byId('nsfsso').checked, section40Option:Number(byId('nsfs40').value),
-    providentFundMember:byId('nsfpvd').checked, gpfMember:byId('nsfgpf').checked
-  });
-  byId('nsfout').textContent = 'Preliminary eligibility: ' + (e.eligibleForFurtherReview?'no screening exclusion entered':e.reasons.join(' ')) + '. Member deposits: ' + baht(r.totalMemberDepositsTHB) + '; government match scenario: ' + baht(r.totalGovernmentMatchingTHB) + '; projected account value: ' + baht(r.finalBalanceTHB) + '. Do not add this if the same NSF account is already included in another balance.';
+run('nsfcalc',()=>{
+ const r=RetireAsiaThailandStatutory.nsfProjection({currentAge:byId('nsfage').value,annualMemberDeposit:byId('nsfdeposit').value,years:byId('nsfyears').value,annualReturn:byId('nsfreturn').value});
+ const e=RetireAsiaThailandEligibility.screenNSF({thaiCitizen:byId('nsfthai').checked,age:Number(byId('nsfage').value),ssoOldAgeInsured:byId('nsfsso').checked,section40Option:Number(byId('nsfs40').value),providentFundMember:byId('nsfpvd').checked,gpfMember:byId('nsfgpf').checked,otherSpecifiedPublicPension:byId('nsfother').checked});
+ byId('nsfout').textContent=msg('Preliminary eligibility: ','การคัดกรองสิทธิเบื้องต้น: ')+(e.eligibleForFurtherReview?msg('no screening exclusion entered','ไม่พบข้อยกเว้นจากข้อมูลที่กรอก'):localizeList(e.reasons))+msg('. Member deposits: ',' เงินฝากสมาชิก: ')+baht(r.totalMemberDepositsTHB)+msg('; government match scenario: ','; เงินสมทบจากรัฐตามสถานการณ์: ')+baht(r.totalGovernmentMatchingTHB)+msg('; projected account value: ','; มูลค่าบัญชีที่คาดการณ์: ')+baht(r.finalBalanceTHB)+msg('. This projection is informational and must not be added if the same NSF account is already included in another balance.',' เป็นการประมาณการเพื่อข้อมูล และห้ามนำไปรวมซ้ำหากยอด กอช. นี้รวมอยู่ในสินทรัพย์อื่นแล้ว');
 });
-run('pvdcalc', () => {
-  const r = RetireAsiaThailandStatutory.providentFundProjection({
-    openingBalance:byId('pvdbalance').value, monthlySalary:byId('pvdsalary').value,
-    employeeRatePercent:byId('pvdemployee').value, employerRatePercent:byId('pvdemployer').value,
-    years:byId('pvdyears').value, annualReturn:byId('pvdreturn').value,
-    contributionGrowth:byId('pvdgrowth').value
-  });
-  byId('pvdout').textContent = 'Illustrative gross fund accumulation: ' + baht(r.finalGrossAccumulationTHB) + '. Employee contributions: ' + baht(r.totalEmployeeContributionsTHB) + '; employer contributions: ' + baht(r.totalEmployerContributionsTHB) + '. Actual employer vesting depends on fund rules. Enter this fund only once in Pillar 1.';
+run('pvdcalc',()=>{
+ const r=RetireAsiaThailandStatutory.providentFundProjection({openingBalance:byId('pvdbalance').value,monthlySalary:byId('pvdsalary').value,employeeRatePercent:byId('pvdemployee').value,employerRatePercent:byId('pvdemployer').value,years:byId('pvdyears').value,annualReturn:byId('pvdreturn').value,contributionGrowth:byId('pvdgrowth').value});
+ byId('pvdout').textContent=msg('Illustrative gross fund accumulation: ','ยอดสะสมกองทุนรวมโดยประมาณ: ')+baht(r.finalGrossAccumulationTHB)+msg('. Employee contributions: ',' เงินสมทบลูกจ้าง: ')+baht(r.totalEmployeeContributionsTHB)+msg('; employer contributions: ','; เงินสมทบนายจ้าง: ')+baht(r.totalEmployerContributionsTHB)+msg('. Actual employer vesting depends on fund rules. Enter this fund only once in Pillar 1.',' การได้รับสิทธิในเงินสมทบนายจ้างจริงขึ้นอยู่กับข้อบังคับกองทุน โปรดบันทึกยอดกองทุนนี้เพียงครั้งเดียวในเสาหลักที่ 1');
 });
-run('drawcalc', () => {
-  const r = RetireAsiaThailandStatutory.retirementDrawdown({
-    openingBalance:byId('drawbalance').value, monthlyExpense:byId('drawexpense').value,
-    monthlyPension:byId('drawpension').value, annualReturn:byId('drawreturn').value,
-    annualInflation:byId('drawinflation').value, annualPensionGrowth:byId('drawpensiongrowth').value,
-    maxYears:byId('drawyears').value
-  });
-  byId('drawout').textContent = r.depletedAtMonth
-    ? 'Funds are projected to deplete after ' + r.depletedAtMonth + ' months (' + (r.depletedAtMonth/12).toFixed(1) + ' years) under these assumptions.'
-    : 'Funds remain after ' + r.yearsSimulated.toFixed(1) + ' years: ' + baht(r.finalBalanceTHB) + '.';
+run('drawcalc',()=>{
+ const r=RetireAsiaThailandStatutory.retirementDrawdown({openingBalance:byId('drawbalance').value,monthlyExpense:byId('drawexpense').value,monthlyPension:byId('drawpension').value,annualReturn:byId('drawreturn').value,annualInflation:byId('drawinflation').value,annualPensionGrowth:byId('drawpensiongrowth').value,maxYears:byId('drawyears').value});
+ byId('drawout').textContent=r.depletedAtMonth?msg('Funds are projected to deplete after ','คาดว่าเงินจะหมดภายใน ')+r.depletedAtMonth+msg(' months (',' เดือน (')+(r.depletedAtMonth/12).toFixed(1)+msg(' years) under these assumptions.',' ปี) ภายใต้สมมติฐานนี้'):msg('Funds remain after ','หลังจาก ')+r.yearsSimulated.toFixed(1)+msg(' years: ',' ปี คาดว่าจะยังมีเงินเหลือ ')+baht(r.finalBalanceTHB)+'.';
 });
+window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{
+ const pairs=[['s33out','s33calc'],['s39out','s39calc'],['s40out','s40calc'],['nsfout','nsfcalc'],['pvdout','pvdcalc'],['drawout','drawcalc']];
+ for(const [out,button] of pairs)if(byId(out).textContent.trim())byId(button).click();
+};
