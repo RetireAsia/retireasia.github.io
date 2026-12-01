@@ -9,9 +9,12 @@ function selectCountry(){
   document.getElementById('calculator').hidden=!active;
   document.getElementById('sgCalculator').hidden=country.value!=='sg';
   document.getElementById('idCalculator').hidden=country.value!=='id';
+  const philippines=country.value==='ph';
+  document.getElementById('phCalculator').hidden=!philippines;
+  if(philippines){const frame=document.getElementById('phFrame');if(frame.getAttribute('src')==='about:blank')frame.src='./philippines/index.html';}
   const thailand=country.value==='th';
   document.getElementById('thCalculator').hidden=!thailand;
-  document.getElementById('pending').hidden=active||country.value==='sg'||country.value==='id'||thailand;
+  document.getElementById('pending').hidden=active||country.value==='sg'||country.value==='id'||thailand||philippines;
   const thailandError=document.getElementById('thLoadError');
   if(thailand){
     if(thailandError)thailandError.hidden=true;
@@ -26,4 +29,4 @@ function selectCountry(){
 }
 try{const saved=localStorage.getItem('retireasia-country');if([...country.options].some(o=>o.value===saved))country.value=saved}catch(e){}
 country.onchange=selectCountry;selectCountry();
-document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{country.value=b.dataset.choice;selectCountry();const target=document.getElementById(country.value==='my'?'calculator':country.value==='sg'?'sgCalculator':country.value==='id'?'idCalculator':country.value==='th'?'thCalculator':'pending');target.scrollIntoView({behavior:'smooth',block:'start'})}));
+document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{country.value=b.dataset.choice;selectCountry();const target=document.getElementById(country.value==='my'?'calculator':country.value==='sg'?'sgCalculator':country.value==='id'?'idCalculator':country.value==='th'?'thCalculator':country.value==='ph'?'phCalculator':'pending');target.scrollIntoView({behavior:'smooth',block:'start'})}));
