@@ -31,7 +31,7 @@
       for(const script of scripts){
         const url=new URL(script.getAttribute('src'),pageUrl);
         const filename=url.pathname.split('/').pop();
-        if(url.origin!==host.location.origin||!url.pathname.startsWith('/thailand/')||!ALLOWED_SCRIPTS.has(filename)){
+        if(url.origin!==host.location.origin||url.pathname!==new URL(filename,pageUrl).pathname||!ALLOWED_SCRIPTS.has(filename)){
           throw new Error('Thailand page requested a non-allowlisted script');
         }
         const asset=await host.fetch(url.href,{cache:'no-cache'});

@@ -32,7 +32,7 @@ let latestProjection = null;
 function trackEvent(event){try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'retireasia:thailand-analytics',event},'*');}catch(e){}}
 function forecastRows(){ if(!latestProjection) return []; return latestProjection.annual.map(r=>[r.age,r.employment,r.cash,r.investments,r.combined,r.todayValue]); }
 function csvCell(v){const s=String(v??'');return '"'+s.replace(/"/g,'""')+'"';}
-function exportCSV(){const headers=['Age','Pillar 1 employment / provident scenario (THB)','Pillar 2 cash and bank (THB)','Pillar 3 investments (THB)','Combined wealth (THB)','Combined wealth in today’s money (THB)'];const rows=forecastRows();const csv='\uFEFF'+[headers,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='RetireAsia-Thailand-forecast.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);trackEvent('csv_download');}
+function exportCSV(){const headers=['Age','Pillar 1 employment / provident scenario (THB)','Pillar 2 cash and bank (THB)','Pillar 3 investments (THB)','Combined wealth (THB)','Combined wealth in today’s money (THB)'];const rows=forecastRows().map(r=>r.map((v,i)=>i===0?v:v.toFixed(2)));const csv='\uFEFF'+[headers,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='RetireAsia-Thailand-forecast.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);trackEvent('csv_download');}
 function exportExcel(){const headers=['Age','Pillar 1 employment / provident scenario (THB)','Pillar 2 cash and bank (THB)','Pillar 3 investments (THB)','Combined wealth (THB)','Combined wealth in today’s money (THB)'];RetireExcel.download('RetireAsia-Thailand-forecast.xlsx',headers,forecastRows(),[0]);trackEvent('xlsx_download');}
 function render() {
   try {
@@ -53,10 +53,12 @@ function render() {
     const totalLabel = thai ? 'รวมทั้งหมด' : 'Total';
     $('breakdown').innerHTML = data.pillars.map((p,i) => `<tr><td>${pillarLabels[i]}</td><td>${money(p.finalBalance)}</td></tr>`).join('') + `<tr><th>${totalLabel}</th><th>${money(data.total)}</th></tr>`;
     const totals = data.pillars.map(p=>p.finalBalance);
-    ['bar1','bar2','bar3'].forEach((id,i)=>$(id).style.width=(data.total?totals[i]/data.total*100:0)+'%');
+    $('projectionBars').hidden=false;
+    ['bar1','bar2','bar3'].forEach((id,i)=>{const share=data.total?totals[i]/data.total*100:0;$(id).style.width=share+'%';$('barLabel'+(i+1)).textContent=pillarLabels[i];$('barValue'+(i+1)).textContent=share.toFixed(1)+'%';});
     $('forecast').innerHTML = data.annual.map(row=>`<tr><td>${row.age}</td><td>${money(row.employment)}</td><td>${money(row.cash)}</td><td>${money(row.investments)}</td><th>${money(row.combined)}</th></tr>`).join('');
   } catch (e) {
     latestProjection = null;
+    $('projectionBars').hidden=true;
     $('thCsv').disabled = true; $('thExcel').disabled = true;
     $('error').textContent = copy[thai?'th':'en'].invalid;
     $('total').textContent = '—'; $('real').textContent = ''; $('breakdown').innerHTML = ''; $('forecast').innerHTML = '';
