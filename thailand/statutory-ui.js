@@ -23,6 +23,7 @@ const translations={
  'NSF eligibility excludes a Government Pension Fund member.':'สมาชิกกองทุนบำเหน็จบำนาญข้าราชการไม่มีสิทธิสมัคร กอช.',
  'Other specified public-sector pension membership may exclude NSF eligibility.':'การเป็นสมาชิกระบบบำนาญภาครัฐประเภทอื่นอาจเป็นข้อยกเว้นของ กอช.',
  'NSF eligibility excludes a person currently serving in a government position covered by a public pension law.':'ผู้ที่ปฏิบัติงานในตำแหน่งราชการซึ่งอยู่ภายใต้กฎหมายบำนาญภาครัฐไม่มีสิทธิสมัคร กอช.',
+ 'NSF membership is intended for eligible informal or self-employed people without a regular employer; formal employment requires confirmation with NSF.':'กอช. มุ่งให้สิทธิแก่ผู้ประกอบอาชีพอิสระหรือแรงงานนอกระบบที่ไม่มีนายจ้างประจำ ผู้ที่ทำงานในระบบควรยืนยันสิทธิกับ กอช.',
  'NSF eligibility excludes a member of the private-school welfare fund.':'สมาชิกกองทุนสงเคราะห์ตามกฎหมายโรงเรียนเอกชนไม่มีสิทธิสมัคร กอช.',
  'A serving public officer covered by the specified government pension laws is excluded from Section 40 enrolment.':'เจ้าหน้าที่รัฐที่ยังปฏิบัติงานและอยู่ภายใต้กฎหมายบำเหน็จบำนาญที่กำหนดไม่มีสิทธิสมัครมาตรา 40.',
  'Contribution months must be a whole number':'จำนวนเดือนที่ส่งเงินสมทบต้องเป็นจำนวนเต็ม',
@@ -50,7 +51,7 @@ run('s40calc',()=>{
 });
 run('nsfcalc',()=>{
  const r=RetireAsiaThailandStatutory.nsfProjection({currentAge:byId('nsfage').value,annualMemberDeposit:byId('nsfdeposit').value,years:byId('nsfyears').value,annualReturn:byId('nsfreturn').value});
- const e=RetireAsiaThailandEligibility.screenNSF({thaiCitizen:byId('nsfthai').checked,age:Number(byId('nsfage').value),ssoOldAgeInsured:byId('nsfsso').checked,section40Option:Number(byId('nsfs40').value),providentFundMember:byId('nsfpvd').checked,gpfMember:byId('nsfgpf').checked,otherSpecifiedPublicPension:byId('nsfother').checked,governmentEmployee:byId('nsfgov').checked,privateSchoolWelfareFundMember:byId('nsfprivate').checked});
+ const e=RetireAsiaThailandEligibility.screenNSF({thaiCitizen:byId('nsfthai').checked,age:Number(byId('nsfage').value),ssoOldAgeInsured:byId('nsfsso').checked,section40Option:Number(byId('nsfs40').value),providentFundMember:byId('nsfpvd').checked,gpfMember:byId('nsfgpf').checked,otherSpecifiedPublicPension:byId('nsfother').checked,governmentEmployee:byId('nsfgov').checked,privateSchoolWelfareFundMember:byId('nsfprivate').checked,formalEmployment:byId('nsfemployed').checked});
  byId('nsfout').textContent=msg('Preliminary eligibility: ','การคัดกรองสิทธิเบื้องต้น: ')+(e.eligibleForFurtherReview?msg('no screening exclusion entered','ไม่พบข้อยกเว้นจากข้อมูลที่กรอก'):localizeList(e.reasons))+msg('. Member deposits: ',' เงินฝากสมาชิก: ')+baht(r.totalMemberDepositsTHB)+msg('; government match scenario: ','; เงินสมทบจากรัฐตามสถานการณ์: ')+baht(r.totalGovernmentMatchingTHB)+msg('; projected account value: ','; มูลค่าบัญชีที่คาดการณ์: ')+baht(r.finalBalanceTHB)+msg('. This projection is informational and must not be added if the same NSF account is already included in another balance.',' เป็นการประมาณการเพื่อข้อมูล และห้ามนำไปรวมซ้ำหากยอด กอช. นี้รวมอยู่ในสินทรัพย์อื่นแล้ว');
 });
 run('pvdcalc',()=>{
