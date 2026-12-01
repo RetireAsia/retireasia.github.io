@@ -34,6 +34,9 @@ b.send(b.foreign);b.send(b.trusted,'salary_123456789');assert.equal(b.calls.leng
 b.send();assert.equal(b.calls.length,2,'consented approved event');
 const request=b.calls[1];assert.equal(request.url,'https://gateway.umami.is/api/send');assert.equal(request.opts.credentials,'omit');assert.equal(request.opts.referrerPolicy,'no-referrer');
 const posted=JSON.parse(request.opts.body);assert.equal(posted.payload.name,'calculation_completed');assert.deepEqual(posted.payload.data,{country:'th',device:'mobile',source:'search'});
-assert.ok(!/123456789|987654321|private@example|private-financial-input/.test(request.opts.body),'financial input, identity and referrer query never forwarded');
+assert.deepEqual(posted,{type:'event',payload:{website:id,hostname:'retireasia.github.io',url:'/',title:'RetireAsia',name:'calculation_completed',data:{country:'th',device:'mobile',source:'search'}}},'exact permitted telemetry schema only');
+assert.ok(!/987654321|private@example|private-financial-input/.test(request.opts.body),'financial input, identity and referrer query never forwarded');
+// The fixture website UUID itself contains 123456789; inspect payload excluding that fixed identifier.
+const {website,...eventPayload}=posted.payload;assert.ok(!JSON.stringify(eventPayload).includes('123456789'),'salary not forwarded');
 b.toggle.checked=false;b.toggle.onchange();b.send();assert.equal(b.calls.length,2,'revocation stops subsequent requests');b.cleanup();
 console.log('TH56 browser-mode bridge-to-network privacy regression passed');
