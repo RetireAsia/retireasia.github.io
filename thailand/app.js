@@ -49,7 +49,9 @@ function render() {
     $('error').textContent = '';
     $('total').textContent = money(data.total);
     $('real').textContent = copy[thai?'th':'en'].real + ': ' + money(data.todayValue);
-    $('breakdown').innerHTML = data.pillars.map((p,i) => `<tr><td>${['Pillar 1','Pillar 2','Pillar 3'][i]}</td><td>${money(p.finalBalance)}</td></tr>`).join('') + `<tr><th>Total</th><th>${money(data.total)}</th></tr>`;
+    const pillarLabels = thai ? ['เสาหลักที่ 1','เสาหลักที่ 2','เสาหลักที่ 3'] : ['Pillar 1','Pillar 2','Pillar 3'];
+    const totalLabel = thai ? 'รวมทั้งหมด' : 'Total';
+    $('breakdown').innerHTML = data.pillars.map((p,i) => `<tr><td>${pillarLabels[i]}</td><td>${money(p.finalBalance)}</td></tr>`).join('') + `<tr><th>${totalLabel}</th><th>${money(data.total)}</th></tr>`;
     const totals = data.pillars.map(p=>p.finalBalance);
     ['bar1','bar2','bar3'].forEach((id,i)=>$(id).style.width=(data.total?totals[i]/data.total*100:0)+'%');
     $('forecast').innerHTML = data.annual.map(row=>`<tr><td>${row.age}</td><td>${money(row.employment)}</td><td>${money(row.cash)}</td><td>${money(row.investments)}</td><th>${money(row.combined)}</th></tr>`).join('');
@@ -63,8 +65,17 @@ function render() {
 function applyStatutoryLanguage() {
   document.querySelectorAll('#statutoryModules [data-en][data-th]').forEach(el => {
     const value = thai ? el.getAttribute('data-th') : el.getAttribute('data-en');
-    if (el.tagName === 'OPTION') el.textContent = value; else el.textContent = value;
+    el.textContent = value;
   });
+  const actions = {
+    s33calc:['Estimate legacy pension','ประมาณการบำนาญตามหลักเกณฑ์เดิม'],
+    s39calc:['Check Section 39 scenario','ตรวจสอบแบบจำลองมาตรา 39'],
+    s40calc:['Check Section 40 scenario','ตรวจสอบแบบจำลองมาตรา 40'],
+    nsfcalc:['Estimate NSF scenario','ประมาณการแบบจำลอง กอช.'],
+    pvdcalc:['Estimate fund accumulation','ประมาณการเงินสะสมในกองทุน'],
+    drawcalc:['Estimate drawdown','ประมาณการถอนเงินหลังเกษียณ']
+  };
+  Object.entries(actions).forEach(([id,labels])=>{ if($(id)) $(id).textContent=labels[thai?1:0]; });
 }
 function setLanguage() {
   thai = !thai;
