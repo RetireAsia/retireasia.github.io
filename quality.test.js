@@ -8,7 +8,7 @@ const required=['idLanguageToggle','idInputs','idForm','idReset','idExport','idS
 for(const id of required) assert.match(html,new RegExp('id="'+id+'"'),`Missing HTML control: ${id}`);
 for(const file of ['model.js','app.js','cpf.js','sg.js','bpjs.js','id.js','countries.js']) assert.ok(fs.existsSync(__dirname+'/'+file),`Missing script ${file}`);
 assert.match(sw,/v1\.3\.7-production/,'Service worker cache version not bumped');
-for(const file of ['index.html','style.css','model.js','app.js','cpf.js','sg.js','bpjs.js','id.js','countries.js','manifest.webmanifest','icon-192.png','icon-512.png']) assert.ok(sw.includes(file),`Offline cache missing ${file}`);
+for(const file of ['index.html','style.css','model.js','app.js','cpf.js','sg.js','bpjs.js','id.js','countries.js','manifest.webmanifest','icon-192.png','icon-512.png','thailand/index.html','thailand/engine.js','thailand/eligibility.js','thailand/statutory.js','thailand/app.js','thailand/statutory-ui.js','thailand/excel-export.js','thailand/frame-height.js','thailand/parent-frame-bridge.js']) assert.ok(sw.includes(file),`Offline cache missing ${file}`);
 assert.match(css,/@media\(max-width:480px\)/,'Mobile breakpoint missing');
 assert.match(css,/\.scroll\{overflow-x:auto\}/,'Forecast table horizontal scrolling missing');
 assert.match(idjs,/retireasia-id-v1/,'Indonesia storage namespace missing');
@@ -28,3 +28,10 @@ console.log("All literal Indonesia DOM IDs verified.");
 assert.ok(html.indexOf('id="analyticsConsent"')<html.indexOf('Choose your country'));assert.match(html,/<details class="analytics-details"><summary>Details<\/summary>/);assert.equal([...html.matchAll(/id="analyticsConsent"/g)].length,1);assert.doesNotMatch(html,/<input[^>]*id="analyticsConsent"[^>]*checked/);console.log('Compact consent placement and default checks passed.');
 
 assert.match(html,/class="subscribe-link" href="https:\/\/0fc0cb05\.sibforms\.com\/serve\/[^" ]+" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"/);assert.ok(html.indexOf("subscribe-strip")<html.indexOf("Choose your country"));assert.doesNotMatch(html,/<(?:iframe|script)[^>]+sibforms/i);console.log("Subscription link isolation and placement passed.");
+
+const thSection=html.match(/<section id="thCalculator"[\\s\\S]*?<\\/section>/);
+assert.ok(thSection,'Thailand iframe panel missing');
+assert.match(thSection[0],/sandbox="allow-scripts allow-downloads allow-forms"/,'Thailand iframe must not allow same-origin');
+assert.ok(html.includes('thailand/parent-frame-bridge.js'),'Parent frame bridge script missing');
+assert.ok(html.indexOf('thailand/parent-frame-bridge.js')<html.indexOf('countries.js'),'Bridge must load before country routing');
+console.log('Thailand shell, sandbox and bridge order checks passed.');
