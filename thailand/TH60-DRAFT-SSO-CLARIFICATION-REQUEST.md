@@ -55,17 +55,16 @@ Thank you for your assistance. A written response, or referral to the responsibl
 
 Yours faithfully,
 
-[Name]  
-[Project / organisation, if applicable]  
-[Email]  
-[Telephone]  
-[Date]
+RetireAsia  
+Email: yewkhuay@gmail.com  
+Telephone: +60 12-280 8240  
+Date: [insert dispatch date]
 
 ---
 
 ## Dispatch notes
 - This is a draft only. It has not been emailed, submitted or otherwise sent.
-- The project owner should insert their own name and contact details and approve the final wording before dispatch.
+- Sender details supplied by the project owner: RetireAsia; yewkhuay@gmail.com; +60 12-280 8240. The project owner must still approve the final wording and insert the dispatch date before sending.
 - Send to the official SSO contact addresses shown on the SSO website: info@sso1506.com and/or saraban@sso.go.th. Confirm receipt and request a reference number.
 - If sent by email, attach or link the source register and ask SSO to reply with exact Gazette citations and article numbers.
 - Keep the reply and any attachments as evidence in the Thailand release-gate register.
