@@ -1,26 +1,32 @@
-name: Thailand V2 bridge checks
+name: Thailand V2 integrated beta checks
 
 on:
   push:
     branches:
       - thailand-v2-beta-integration
     paths:
-      - 'thailand/parent-frame-bridge.js'
-      - 'thailand/parent-frame-bridge.test.js'
+      - 'index.html'
+      - 'countries.js'
+      - 'sw.js'
+      - 'quality.test.js'
+      - 'thailand/**'
       - '.github/workflows/thailand-bridge.yml'
   pull_request:
     branches:
       - main
     paths:
-      - 'thailand/parent-frame-bridge.js'
-      - 'thailand/parent-frame-bridge.test.js'
+      - 'index.html'
+      - 'countries.js'
+      - 'sw.js'
+      - 'quality.test.js'
+      - 'thailand/**'
       - '.github/workflows/thailand-bridge.yml'
 
 permissions:
   contents: read
 
 jobs:
-  bridge-test:
+  integrated-beta:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -29,7 +35,24 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run parent-frame bridge tests
-        run: node thailand/parent-frame-bridge.test.js
-      - name: Check bridge syntax
-        run: node --check thailand/parent-frame-bridge.js
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Run existing country regression suites
+        run: |
+          node analytics.test.js
+          node bpjs.test.js
+          node cpf-independent.test.js
+          node cpf.test.js
+          node number-format.test.js
+          node quality.test.js
+          node sg-sustain.test.js
+      - name: Run Thailand calculation and security tests
+        run: |
+          node thailand/integration-smoke.test.js
+          node thailand/parent-frame-bridge.test.js
+      - name: Check all JavaScript syntax
+        run: find . -name '*.js' -not -path './.git/*' -print0 | xargs -0 -n1 node --check
+      - name: Run Thailand HTML and bilingual static checks
+        run: python thailand/th21-22.test.py
