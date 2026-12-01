@@ -39,4 +39,4 @@ assert.equal(S.providentFundProjection({monthlySalary:30000,employeeRatePercent:
 assert.equal(S.providentFundProjection({monthlySalary:30000,employeeRatePercent:1,employerRatePercent:0,years:1,annualReturn:0}).totalEmployeeContributionsTHB,3600);
 assert.equal(S.retirementDrawdown({openingBalance:1000,monthlyExpense:100,monthlyPension:0,annualReturn:0,annualInflation:0,maxYears:1}).depletedAtMonth,10);
 assert.throws(()=>S.section40ContributionRecord({option:4,months:12}),RangeError);
-console.log('Thailand integration smoke tests passed: 27 assertions');
+console.log('Thailand integration smoke tests passed: 28 assertions');
