@@ -23,11 +23,27 @@
   const monthly={1:70,2:100,3:300}[option];
   if(!monthly)throw new RangeError('Section 40 option must be 1, 2 or 3');
   const extra=num(monthlyAdditionalSavingsTHB,'Monthly additional savings',0,1000);
-  const oldAgeRate={1:0,2:50,3:150}[option];
-  const oldAgePrincipalTHB=option===1?0:m*(oldAgeRate+extra);
-  const longContributionBonusTHB=option===3&&m>=180?10000:0;
-  const oldAge=option===1?'No old-age benefit in this option':option===2?'Old-age lump-sum gratuity: THB 50 per eligible contribution month plus additional savings and announced annual returns':'Old-age lump-sum gratuity: THB 150 per eligible contribution month plus additional savings and announced annual returns; an additional THB 10,000 is described after 180 contribution months';
-  return {option,monthlyContributionTHB:monthly,months:m,totalMemberContributionsTHB:monthly*m,monthlyAdditionalSavingsTHB:extra,oldAgeRatePerContributionMonthTHB:oldAgeRate,oldAgePrincipalTHB,longContributionBonusTHB,illustrativeOldAgePrincipalBeforeAnnualReturnsTHB:oldAgePrincipalTHB+longContributionBonusTHB,oldAgeTreatment:oldAge,benefitAmountCalculated:option!==1,annualReturnIncluded:false,disclaimer:'Illustrative old-age gratuity principal only, based on published SSO schedule. Annual returns announced by SSO, claim eligibility, timing, and exact treatment of additional savings must be confirmed with SSO. This is not a monthly pension quote.'};
+  const oldAgeTreatment={1:'none',2:'gratuity',3:'pension_unverified'}[option];
+  // The Ministry of Labour's 18 Jan 2026 summary describes Option 3 as
+  // including an old-age pension. An SSO information page still describes
+  // the legacy THB150/month contribution-credit gratuity and THB10,000
+  // threshold bonus. Until SSO publishes a reconciled operative formula,
+  // this engine deliberately does not calculate an Option 3 benefit.
+  const oldAgeRatePerContributionMonthTHB=option===2?50:0;
+  const oldAgePrincipalTHB=option===2?m*(oldAgeRatePerContributionMonthTHB+extra):null;
+  const oldAge=option===1
+    ? 'Option 1 has no old-age benefit.'
+    : option===2
+      ? 'Option 2 illustrative old-age lump-sum principal: THB 50 per eligible contribution month plus entered additional savings. Announced annual returns are excluded.'
+      : 'Option 3 is described as including an old-age pension in the Ministry of Labour update, while an SSO page retains a lump-sum description. No Option 3 benefit amount is calculated until the operative formula is confirmed with SSO.';
+  return {
+    option,monthlyContributionTHB:monthly,months:m,totalMemberContributionsTHB:monthly*m,
+    monthlyAdditionalSavingsTHB:extra,oldAgeTreatment,oldAgeRatePerContributionMonthTHB,
+    oldAgePrincipalTHB,illustrativeOldAgePrincipalBeforeAnnualReturnsTHB:oldAgePrincipalTHB,
+    longContributionBonusTHB:null,oldAgeTreatmentNote:oldAge,
+    benefitAmountCalculated:option===2,annualReturnIncluded:false,
+    disclaimer:'Contribution and old-age scenario only. Option 2 principal excludes annual returns declared by SSO. Option 3 old-age treatment is not estimated because currently surfaced official summaries differ. Confirm operative terms, eligibility, claim timing and contribution records with SSO.'
+  };
  }
  function nsfProjection({currentAge,annualMemberDeposit,years,annualReturn=0}){
   const age=num(currentAge,'Current age',15,60);
@@ -64,7 +80,7 @@
    rows.push({year:y,monthlySalaryTHB:wage,employeeContributionTHB:employee,employerContributionTHB:employer,investmentGrowthTHB:gain,closingBalanceTHB:balance});
    wage*=1+growth/100;
   }
-  return {openingBalanceTHB:num(openingBalance,'Opening provident fund balance',0,1e12),finalGrossAccumulationTHB:balance,totalEmployeeContributionsTHB:rows.reduce((s,r)=>s+r.employeeContributionTHB,0),totalEmployerContributionsTHB:rows.reduce((s,r)=>s+r.employerContributionTHB,0),rows,disclaimer:'Gross scenario only. Assumes both contribution rates are within the statutory 2%–15% range. Actual fund rules may differ and employer-contribution vesting, fees, taxes, salary definitions and investment returns are not modeled.'};
+  return {openingBalanceTHB:num(openingBalance,'Opening provident fund balance',0,1e12),finalGrossAccumulationTHB:balance,totalEmployeeContributionsTHB:rows.reduce((s,r)=>s+r.employeeContributionTHB,0),totalEmployerContributionsTHB:rows.reduce((s,r)=>s+r.employerContributionTHB,0),rows,disclaimer:'Gross employer-plan scenario only. Contribution rates are user-entered assumptions, not universal statutory rates. Actual fund rules, contribution ceilings, employer-contribution vesting, fees, taxes, salary definitions and investment returns are not modeled.'};
  }
  function averageLast60Wages(monthlyWages){
   if(!Array.isArray(monthlyWages)||monthlyWages.length!==60)throw new RangeError('Exactly 60 monthly insured-wage values are required');
