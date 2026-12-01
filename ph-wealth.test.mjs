@@ -1,0 +1,16 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {projectAsset as p,projectWealth as w} from './ph-wealth.mjs';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6);
+test('zero return',()=>near(p({balance:100,monthly:10,years:2}).value,340));
+test('annual compounding',()=>near(p({balance:100,annualReturn:10,years:2}).value,121));
+test('negative return',()=>near(p({balance:100,annualReturn:-10,years:1}).value,90));
+test('contribution growth',()=>near(p({monthly:100,annualIncrease:10,years:2}).value,2520));
+test('zero tenure',()=>near(p({balance:100,years:0}).value,100));
+test('partial year',()=>near(p({monthly:100,years:.5}).value,600));
+test('forecast length',()=>assert.equal(p({years:2}).forecast.length,3));
+test('invalid balance',()=>assert.throws(()=>p({balance:-1})));
+test('invalid return',()=>assert.throws(()=>p({annualReturn:-100})));
+test('invalid numeric',()=>assert.throws(()=>p({monthly:NaN})));
+test('net wealth',()=>near(w([{id:'a',type:'cash',balance:100},{id:'b',type:'pera',balance:200}],1,50).net,250));
+test('duplicate rejection',()=>assert.throws(()=>w([{id:'a',type:'cash'},{id:'a',type:'cash'}],1)));
+test('statutory exclusion',()=>assert.throws(()=>w([{id:'a',type:'mp2'}],1)));
+test('invalid debt',()=>assert.throws(()=>w([],1,-1)));

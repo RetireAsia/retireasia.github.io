@@ -1,0 +1,356 @@
+TAP version 13
+# Subtest: all local module dependencies exist
+ok 1 - all local module dependencies exist
+  ---
+  duration_ms: 2.447646
+  type: 'test'
+  ...
+# Subtest: all cache assets exist
+ok 2 - all cache assets exist
+  ---
+  duration_ms: 0.278039
+  type: 'test'
+  ...
+# Subtest: analytics payload excludes supplied financial data
+ok 3 - analytics payload excludes supplied financial data
+  ---
+  duration_ms: 0.762121
+  type: 'test'
+  ...
+# Subtest: no remote transmission in runtime modules
+ok 4 - no remote transmission in runtime modules
+  ---
+  duration_ms: 0.448167
+  type: 'test'
+  ...
+# Subtest: formatted input
+ok 5 - formatted input
+  ---
+  duration_ms: 1.29785
+  type: 'test'
+  ...
+# Subtest: bad grouping
+ok 6 - bad grouping
+  ---
+  duration_ms: 0.513746
+  type: 'test'
+  ...
+# Subtest: blank
+ok 7 - blank
+  ---
+  duration_ms: 2.243778
+  type: 'test'
+  ...
+# Subtest: format
+ok 8 - format
+  ---
+  duration_ms: 18.460403
+  type: 'test'
+  ...
+# Subtest: annual aggregation
+ok 9 - annual aggregation
+  ---
+  duration_ms: 0.74176
+  type: 'test'
+  ...
+# Subtest: allowlist
+ok 10 - allowlist
+  ---
+  duration_ms: 0.263168
+  type: 'test'
+  ...
+# Subtest: reject unknown event
+ok 11 - reject unknown event
+  ---
+  duration_ms: 0.249516
+  type: 'test'
+  ...
+# Subtest: SSS pension integrated
+ok 12 - SSS pension integrated
+  ---
+  duration_ms: 4.048282
+  type: 'test'
+  ...
+# Subtest: statutory balances integrated
+ok 13 - statutory balances integrated
+  ---
+  duration_ms: 2.041983
+  type: 'test'
+  ...
+# Subtest: SSS ineligible
+ok 14 - SSS ineligible
+  ---
+  duration_ms: 0.172541
+  type: 'test'
+  ...
+# Subtest: manual fallback
+ok 15 - manual fallback
+  ---
+  duration_ms: 0.416048
+  type: 'test'
+  ...
+# Subtest: GSIS deferred
+ok 16 - GSIS deferred
+  ---
+  duration_ms: 1.465262
+  type: 'test'
+  ...
+# Subtest: 12 full months
+ok 17 - 12 full months
+  ---
+  duration_ms: 2.453604
+  type: 'test'
+  ...
+# Subtest: partial month
+ok 18 - partial month
+  ---
+  duration_ms: 1.197929
+  type: 'test'
+  ...
+# Subtest: pension offsets expenses
+ok 19 - pension offsets expenses
+  ---
+  duration_ms: 0.468527
+  type: 'test'
+  ...
+# Subtest: fully funded by pension
+ok 20 - fully funded by pension
+  ---
+  duration_ms: 0.591904
+  type: 'test'
+  ...
+# Subtest: zero capital
+ok 21 - zero capital
+  ---
+  duration_ms: 0.320704
+  type: 'test'
+  ...
+# Subtest: inflation reduces duration
+ok 22 - inflation reduces duration
+  ---
+  duration_ms: 0.908151
+  type: 'test'
+  ...
+# Subtest: invalid capital
+ok 23 - invalid capital
+  ---
+  duration_ms: 0.233312
+  type: 'test'
+  ...
+# 14/14 passed
+# Subtest: ph-gsis.test.mjs
+ok 5 - ph-gsis.test.mjs
+  ---
+  duration_ms: 52.102448
+  type: 'test'
+  ...
+# PASS 1
+# PASS 2
+# PASS 3
+# PASS 4
+# PASS 5
+# PASS 6
+# PASS 7
+# PASS 8
+# PASS 9
+# PASS 10
+# PASS 11
+# PASS 12
+# PASS 13
+# PASS 14
+# 14/14 passed
+# Subtest: ph-pagibig.test.mjs
+ok 6 - ph-pagibig.test.mjs
+  ---
+  duration_ms: 39.443264
+  type: 'test'
+  ...
+# Subtest: fixed withdrawal
+ok 26 - fixed withdrawal
+  ---
+  duration_ms: 5.075573
+  type: 'test'
+  ...
+# Subtest: shortfall after exhaustion
+ok 27 - shortfall after exhaustion
+  ---
+  duration_ms: 0.969644
+  type: 'test'
+  ...
+# Subtest: pension covers expenses
+ok 28 - pension covers expenses
+  ---
+  duration_ms: 0.669221
+  type: 'test'
+  ...
+# Subtest: surplus saved
+ok 29 - surplus saved
+  ---
+  duration_ms: 0.205411
+  type: 'test'
+  ...
+# Subtest: deferred GSIS
+ok 30 - deferred GSIS
+  ---
+  duration_ms: 0.803403
+  type: 'test'
+  ...
+# Subtest: lump sum once
+ok 31 - lump sum once
+  ---
+  duration_ms: 0.432193
+  type: 'test'
+  ...
+# Subtest: annual bonus
+ok 32 - annual bonus
+  ---
+  duration_ms: 0.363439
+  type: 'test'
+  ...
+# Subtest: inflation
+ok 33 - inflation
+  ---
+  duration_ms: 0.407585
+  type: 'test'
+  ...
+# Subtest: positive return
+ok 34 - positive return
+  ---
+  duration_ms: 1.14576
+  type: 'test'
+  ...
+# Subtest: negative return
+ok 35 - negative return
+  ---
+  duration_ms: 0.566706
+  type: 'test'
+  ...
+# Subtest: income end
+ok 36 - income end
+  ---
+  duration_ms: 0.349418
+  type: 'test'
+  ...
+# Subtest: income growth
+ok 37 - income growth
+  ---
+  duration_ms: 0.188004
+  type: 'test'
+  ...
+# Subtest: invalid inputs
+ok 38 - invalid inputs
+  ---
+  duration_ms: 0.287815
+  type: 'test'
+  ...
+# Subtest: invalid income
+ok 39 - invalid income
+  ---
+  duration_ms: 0.172651
+  type: 'test'
+  ...
+# Subtest: no negative balance
+ok 40 - no negative balance
+  ---
+  duration_ms: 0.157087
+  type: 'test'
+  ...
+# Subtest: recovery after shortfall
+ok 41 - recovery after shortfall
+  ---
+  duration_ms: 0.144278
+  type: 'test'
+  ...
+# Subtest: zero return
+ok 42 - zero return
+  ---
+  duration_ms: 2.27218
+  type: 'test'
+  ...
+# Subtest: annual compounding
+ok 43 - annual compounding
+  ---
+  duration_ms: 0.281144
+  type: 'test'
+  ...
+# Subtest: negative return
+ok 44 - negative return
+  ---
+  duration_ms: 0.178639
+  type: 'test'
+  ...
+# Subtest: contribution growth
+ok 45 - contribution growth
+  ---
+  duration_ms: 0.181795
+  type: 'test'
+  ...
+# Subtest: zero tenure
+ok 46 - zero tenure
+  ---
+  duration_ms: 0.188845
+  type: 'test'
+  ...
+# Subtest: partial year
+ok 47 - partial year
+  ---
+  duration_ms: 0.177508
+  type: 'test'
+  ...
+# Subtest: forecast length
+ok 48 - forecast length
+  ---
+  duration_ms: 0.167973
+  type: 'test'
+  ...
+# Subtest: invalid balance
+ok 49 - invalid balance
+  ---
+  duration_ms: 0.201565
+  type: 'test'
+  ...
+# Subtest: invalid return
+ok 50 - invalid return
+  ---
+  duration_ms: 0.255636
+  type: 'test'
+  ...
+# Subtest: invalid numeric
+ok 51 - invalid numeric
+  ---
+  duration_ms: 0.379834
+  type: 'test'
+  ...
+# Subtest: net wealth
+ok 52 - net wealth
+  ---
+  duration_ms: 0.247223
+  type: 'test'
+  ...
+# Subtest: duplicate rejection
+ok 53 - duplicate rejection
+  ---
+  duration_ms: 0.123477
+  type: 'test'
+  ...
+# Subtest: statutory exclusion
+ok 54 - statutory exclusion
+  ---
+  duration_ms: 0.08598
+  type: 'test'
+  ...
+# Subtest: invalid debt
+ok 55 - invalid debt
+  ---
+  duration_ms: 0.075003
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 218.431935

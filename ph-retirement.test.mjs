@@ -1,0 +1,18 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {projectRetirement as p} from './ph-retirement.mjs';
+const eq=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} != ${b}`);
+test('fixed withdrawal',()=>eq(p({capital:12000,expense:1000,months:12}).balance,0));
+test('shortfall after exhaustion',()=>eq(p({capital:12000,expense:1000,months:13}).firstShortfall,61));
+test('pension covers expenses',()=>eq(p({expense:1000,incomes:[{amount:1000}],months:12}).totalShortfall,0));
+test('surplus saved',()=>eq(p({expense:1000,incomes:[{amount:1500}],months:12}).balance,6000));
+test('deferred GSIS',()=>{let x=p({months:61,incomes:[{amount:1000,start:60}]});eq(x.rows[59].income,0);eq(x.rows[60].income,1000)});
+test('lump sum once',()=>eq(p({months:12,incomes:[{amount:60000,frequency:'once'}]}).balance,60000));
+test('annual bonus',()=>eq(p({months:24,incomes:[{amount:1000,frequency:'annual',start:11}]}).balance,2000));
+test('inflation',()=>eq(p({expense:1000,inflation:.05,months:13}).rows[12].spending,1050));
+test('positive return',()=>eq(p({capital:10000,annualReturn:.05,months:12}).balance,10500));
+test('negative return',()=>eq(p({capital:10000,annualReturn:-.1,months:12}).balance,9000));
+test('income end',()=>eq(p({months:12,incomes:[{amount:1000,end:3}]}).balance,3000));
+test('income growth',()=>eq(p({months:13,incomes:[{amount:1000,growth:.1}]}).rows[12].income,1100));
+test('invalid inputs',()=>assert.throws(()=>p({capital:-1}))); 
+test('invalid income',()=>assert.throws(()=>p({incomes:[{amount:NaN}]})));
+test('no negative balance',()=>{let x=p({expense:1000,months:12});eq(x.balance,0);eq(x.totalShortfall,12000)});
+test('recovery after shortfall',()=>{let x=p({expense:1000,months:2,incomes:[{amount:2000,start:1}]});eq(x.balance,1000);eq(x.totalShortfall,1000)});
