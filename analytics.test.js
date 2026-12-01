@@ -1,2 +1,12 @@
 const assert=require('node:assert/strict'),a=require('./analytics');const id='12345678-1234-1234-1234-123456789abc';
-assert.equal(a.payload('', 'visit'),null);assert.equal(a.payload(id,'salary_100000'),null);assert.equal(a.payload(id,'visit','100000'),null);assert.equal(a.source('https://www.facebook.com/private?salary=1000'),'social');assert.equal(a.source('https://private.example/secret?email=abc'),'other');assert.equal(a.source(''),'direct');const p=a.payload(id,'calculation_completed','id','100000','secret');assert.deepEqual(p.payload.data,{country:'id',device:'other',source:'other'});assert.equal(p.payload.url,'/');assert.equal(a.allowed('no','0',false,true),false);assert.equal(a.allowed('yes','1',false,true),false);assert.equal(a.allowed('yes','0',true,true),false);assert.equal(a.allowed('yes','0',false,false),false);assert.equal(a.allowed('yes','0',false,true),true);console.log('13 analytics allowlist and consent assertions passed');
+assert.equal(a.payload('', 'visit'),null);assert.equal(a.payload(id,'salary_100000'),null);assert.equal(a.payload(id,'visit','100000'),null);assert.equal(a.source('https://www.facebook.com/private?salary=1000'),'social');assert.equal(a.source('https://private.example/secret?email=abc'),'other');assert.equal(a.source(''),'direct');const p=a.payload(id,'calculation_completed','id','100000','secret');assert.deepEqual(p.payload.data,{country:'id',device:'other',source:'other'});assert.equal(p.payload.url,'/');assert.equal(a.allowed('no','0',false,true),false);assert.equal(a.allowed('yes','1',false,true),false);assert.equal(a.allowed('yes','0',true,true),false);assert.equal(a.allowed('yes','0',false,false),false);assert.equal(a.allowed('yes','0',false,true),true);
+const th=a.payload(id,'calculation_completed','th','mobile','direct');
+assert.deepEqual(th.payload.data,{country:'th',device:'mobile',source:'direct'});
+assert.deepEqual(Object.keys(th.payload.data).sort(),['country','device','source']);
+assert.equal(a.payload(id,'salary_25000','th'),null);
+assert.equal(a.payload(id,'balance_500000','th'),null);
+assert.equal(a.payload(id,'holdings_123','th'),null);
+assert.equal(a.allowed('no','0',false,true),false,'Thailand analytics remains off without opt-in');
+assert.equal(a.allowed('yes','0',true,true),false,'Thailand analytics respects GPC');
+assert.equal(a.allowed('yes','1',false,true),false,'Thailand analytics respects DNT');
+console.log('Thailand analytics privacy and consent checks passed: 21 assertions');
