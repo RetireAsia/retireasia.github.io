@@ -145,7 +145,8 @@ Do not mark this gate passed from screenshots of the desktop emulator or headles
 - The integrated browser test already downloads non-empty CSV and XLSX files.
 - The XLSX writer creates an Open XML workbook with a Forecast sheet, worksheet XML, styles, frozen header row, column widths and auto-filter.
 - A browser test now checks the XLSX ZIP local entries, central-directory count, required XML parts, Forecast sheet declaration and worksheet row/filter markup.
-- This is archive-structure validation, not proof that Microsoft Excel or Apple Numbers opens and renders the file correctly.
+- The browser test copies the generated XLSX to a temporary CI path, then a separate Python validation step uses OpenPyXL to open it and verify the Forecast sheet, six headers, numeric cells, row count, frozen header and auto-filter.
+- This is independent parser validation, not proof that Microsoft Excel or Apple Numbers opens and renders the file correctly.
 
 ### Manual spreadsheet checks
 - [ ] Open CSV in Excel and Numbers; confirm UTF-8 text, column separation, numeric values and no formula/date coercion.
