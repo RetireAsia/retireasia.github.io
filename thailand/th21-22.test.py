@@ -28,8 +28,8 @@ assert 'Option 3 includes an old-age pension' in ui
 assert 'id="nsfother" type="checkbox"' in html and 'hidden' not in html[html.index('id="nsfother"')-20:html.index('id="nsfother"')+80]
 assert 'before SSO-declared annual returns' in ui
 assert 'RetireAsiaThailandRefreshStatutoryOutputs' in ui
-assert 'RetireAsiaThailandRefreshStatutoryOutputs' in app
 app=(root/'app.js').read_text(encoding='utf-8')
+assert 'RetireAsiaThailandRefreshStatutoryOutputs' in app
 assert "postMessage({type:'retireasia:thailand-analytics',event},'*')" in app
 assert 'localStorage' not in app
 assert "trackEvent('csv_download')" in app and "trackEvent('xlsx_download')" in app
