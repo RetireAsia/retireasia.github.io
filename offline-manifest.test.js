@@ -16,7 +16,7 @@ for(const required of [
   './index.html','./manifest.webmanifest','./thailand/index.html',
   './thailand/engine.js','./thailand/eligibility.js','./thailand/statutory.js',
   './thailand/app.js','./thailand/statutory-ui.js','./thailand/excel-export.js',
-  './thailand/frame-height.js','./thailand/parent-frame-bridge.js'
+  './thailand/frame-height.js','./thailand/parent-frame-bridge.js','./thailand/iframe-loader.js'
 ]) assert.ok(assets.includes(required),`Required offline asset: ${required}`);
 assert.match(sw,/v2\.0-thailand-beta-th33/,'Cache namespace must be versioned for the integrated beta');
 console.log(`TH34 offline manifest: ${assets.length} unique precache assets exist and are listed`);
