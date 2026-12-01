@@ -128,6 +128,7 @@ async function main(){
   assert.ok(fs.statSync(await xlsx.path()).size>1000,'XLSX browser download is non-empty');
   const xlsxCheck=inspectStoredXlsx(await xlsx.path());
   assert.ok(xlsxCheck.entryCount>=5,'XLSX archive structure and workbook XML are readable');
+  fs.copyFileSync(await xlsx.path(),'/tmp/retireasia-thailand-forecast.xlsx');
 
   await assertSinglePanel('sg','sgCalculator');
   await assertSinglePanel('id','idCalculator');
