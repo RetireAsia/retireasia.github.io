@@ -32,8 +32,10 @@ async function main(){
  const server=http.createServer((req,res)=>{
   try{
    const url=new URL(req.url,'http://127.0.0.1:4173');
-   let file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
-   if(!file.startsWith(root)) {res.writeHead(403);res.end();return;}
+   const requested=decodeURIComponent(url.pathname);
+   const relative=requested.startsWith('/beta/')?requested.slice('/beta'.length):requested;
+   let file=path.resolve(root,'.'+relative);
+   if(file!==root&&!file.startsWith(root+path.sep)) {res.writeHead(403);res.end();return;}
    if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
    if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end('Not found');return;}
    res.writeHead(200,{'content-type':mime[path.extname(file)]||'application/octet-stream','cache-control':'no-store'});
@@ -166,6 +168,24 @@ async function main(){
   assert.deepEqual(androidErrors,[],'No uncaught errors in Android device emulation');
   await androidContext.close();
 
+  // Exercise the actual GitHub Pages project-site prefix, not only root hosting.
+  const hosted=await browser.newContext({viewport:{width:390,height:844}});
+  const hp=await hosted.newPage();
+  const errors=[];hp.on('pageerror',e=>errors.push(e.message));
+  await hp.goto('http://127.0.0.1:4173/beta/',{waitUntil:'domcontentloaded'});
+  await hp.locator('[data-choice="th"]').click();
+  const hf=hp.frameLocator('#thFrame');
+  await hf.locator('#title').waitFor();
+  await hf.locator('#calc').click();
+  assert.match(await hf.locator('#total').textContent(),/฿[0-9,]+/,'Hosted subpath calculation');
+  await hp.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
+  await hosted.setOffline(true);
+  await hp.reload({waitUntil:'domcontentloaded'});
+  await hf.locator('#title').waitFor();
+  await hf.locator('#calc').click();
+  assert.match(await hf.locator('#total').textContent(),/฿[0-9,]+/,'Hosted subpath offline calculation');
+  assert.deepEqual(errors,[],'Hosted subpath has no uncaught page errors');
+  await hosted.close();
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.waitForSelector('#country',{state:'attached'});
