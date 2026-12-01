@@ -29,4 +29,5 @@ assert.ok(html.includes('<section id="thCalculator"'),'Thailand iframe panel mis
 assert.match(html,/<iframe id="thFrame"[^>]*sandbox="allow-scripts allow-downloads allow-forms"/,'Thailand iframe must not allow same-origin');
 assert.ok(html.includes('thailand/parent-frame-bridge.js'),'Parent frame bridge script missing');
 assert.ok(html.indexOf('thailand/parent-frame-bridge.js')<html.indexOf('countries.js'),'Bridge must load before country routing');
+assert.ok(html.indexOf('thailand/iframe-loader.js')<html.indexOf('countries.js'),'Offline iframe loader must load before country routing');
 console.log('Thailand shell, sandbox and bridge order checks passed.');
