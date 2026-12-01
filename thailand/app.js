@@ -92,6 +92,7 @@ function setLanguage() {
   $('thCsv').textContent=c.csvExport; $('thExcel').textContent=c.excelExport;
   $('lang').textContent = thai?'English':'ภาษาไทย';
   document.documentElement.lang = thai?'th':'en';
+  render();
 }
 $('lang').addEventListener('click',setLanguage);
 applyStatutoryLanguage();
