@@ -21,6 +21,7 @@ assert.equal(G.screenNSF({thaiCitizen:false,age:30}).eligibleForFurtherReview,fa
 assert.equal(G.screenNSF({thaiCitizen:true,age:30,otherSpecifiedPublicPension:true}).eligibleForFurtherReview,false);
 assert.equal(G.screenNSF({thaiCitizen:true,age:30,governmentEmployee:true}).eligibleForFurtherReview,false);
 assert.equal(G.screenNSF({thaiCitizen:true,age:30,privateSchoolWelfareFundMember:true}).eligibleForFurtherReview,false);
+assert.equal(G.screenNSF({thaiCitizen:true,age:30,formalEmployment:true}).eligibleForFurtherReview,false);
 assert.equal(G.section39Screen({previousSection33Months:12,monthsSinceLeavingSection33:6,receivingSSODisabilityBenefit:false}).eligibleForFurtherReview,true);
 assert.equal(G.section39Screen({previousSection33Months:11,monthsSinceLeavingSection33:7,receivingSSODisabilityBenefit:false}).eligibleForFurtherReview,false);
 assert.equal(S.section33Pension({contributionMonths:180,averageLast60MonthWage:15000,age:55,insuredStatusEnded:true}).monthlyPensionTHB,3000);
@@ -42,4 +43,4 @@ assert.equal(S.providentFundProjection({monthlySalary:30000,employeeRatePercent:
 assert.equal(S.providentFundProjection({monthlySalary:30000,employeeRatePercent:1,employerRatePercent:0,years:1,annualReturn:0}).totalEmployeeContributionsTHB,3600);
 assert.equal(S.retirementDrawdown({openingBalance:1000,monthlyExpense:100,monthlyPension:0,annualReturn:0,annualInflation:0,maxYears:1}).depletedAtMonth,10);
 assert.throws(()=>S.section40ContributionRecord({option:4,months:12}),RangeError);
-console.log('Thailand integration smoke tests passed: 31 assertions');
+console.log('Thailand integration smoke tests passed: 32 assertions');
