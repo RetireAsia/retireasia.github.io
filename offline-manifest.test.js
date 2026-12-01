@@ -1,7 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
-const path=require('node:path');\nconst vm=require('node:vm');
+const path=require('node:path');
+const vm=require('node:vm');
 const sw=fs.readFileSync(path.join(__dirname,'sw.js'),'utf8');
 const match=sw.match(/const ASSETS=(\[[\s\S]*?\]);/);
 assert.ok(match,'Service worker ASSETS list is present');
