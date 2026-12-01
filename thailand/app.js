@@ -68,6 +68,7 @@ function applyStatutoryLanguage() {
 }
 function setLanguage() {
   thai = !thai;
+  document.documentElement.lang = thai?'th':'en';
   const c = copy[thai?'th':'en'];
   Object.entries(c).forEach(([id,value])=>{ if ($(id)) $(id).textContent=value; });
   ['p1bal','p2bal'].forEach(id=>$(id).textContent=c.bal);
