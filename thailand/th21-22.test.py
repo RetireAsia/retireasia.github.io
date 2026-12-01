@@ -26,7 +26,7 @@ assert 'otherSpecifiedPublicPension:byId(\'nsfother\').checked' in ui
 assert 'pension_unverified' in (root/'statutory.js').read_text(encoding='utf-8')
 assert 'Option 3 includes an old-age pension' in ui
 assert 'id="nsfother" type="checkbox"' in html and 'hidden' not in html[html.index('id="nsfother"')-20:html.index('id="nsfother"')+80]
-assert 'Annual returns are excluded' in ui
+assert 'before SSO-declared annual returns' in ui\nassert 'RetireAsiaThailandRefreshStatutoryOutputs' in ui\nassert 'RetireAsiaThailandRefreshStatutoryOutputs' in app
 app=(root/'app.js').read_text(encoding='utf-8')
 assert "postMessage({type:'retireasia:thailand-analytics',event},'*')" in app
 assert 'localStorage' not in app
