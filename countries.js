@@ -12,6 +12,16 @@ function selectCountry(){
   const thailand=country.value==='th';
   document.getElementById('thCalculator').hidden=!thailand;
   document.getElementById('pending').hidden=active||country.value==='sg'||country.value==='id'||thailand;
+  const thailandError=document.getElementById('thLoadError');
+  if(thailand){
+    if(thailandError)thailandError.hidden=true;
+    if(typeof window.loadThailandFrame==='function'){
+      window.loadThailandFrame().catch(()=>{if(thailandError){thailandError.hidden=false;thailandError.textContent='Thailand calculator could not be loaded. Please reconnect and try again.';}});
+    }else if(thailandError){
+      thailandError.hidden=false;
+      thailandError.textContent='Thailand calculator loader is unavailable. Please refresh the page.';
+    }
+  }
   try{localStorage.setItem('retireasia-country',country.value)}catch(e){}
 }
 try{const saved=localStorage.getItem('retireasia-country');if([...country.options].some(o=>o.value===saved))country.value=saved}catch(e){}
