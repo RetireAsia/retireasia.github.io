@@ -10,7 +10,7 @@ Scope: engineering/source review, not legal advice or statutory certification.
 ### Product rules applied
 - Thailand calculator inputs and results remain session-only; no Thailand `localStorage` persistence was added.
 - The sandboxed Thailand iframe has an opaque origin because `allow-same-origin` is omitted.
-- The child sends only one allowlisted event name in a `postMessage`; it never sends input values, wages, balances, holdings, projections, or free-form metadata.
+- The child sends only one allowlisted event name in a `postMessage`; it never sends input values, wages, balances, holdings, projections, or free-form metadata. The parent fetches the Thailand HTML and allowlisted scripts, inlines them into `srcdoc`, and loads that document in the still-sandboxed opaque-origin iframe. This allows the parent service worker to provide the files offline without granting the iframe same-origin access.
 - The parent bridge accepts messages only from the exact Thailand iframe `contentWindow`, then forwards only `(eventName, 'th')` to the existing `RetireAnalytics.track` API.
 - The existing parent analytics API remains responsible for opt-in consent, Do Not Track, Global Privacy Control, online status and the existing event allowlist.
 - No tracking is added to the standalone Thailand page when it is opened outside the parent shell.
@@ -20,17 +20,18 @@ Scope: engineering/source review, not legal advice or statutory certification.
 - Tests inject fake salary/balance fields and verify only the fixed event and country are forwarded.
 - Existing `analytics.test.js` verifies event allowlisting and consent/DNT/GPC/offline gating.
 - Cross-country storage namespaces remain separate: `retireasia-my-v1`, `retireasia-sg-v1`, `retireasia-id-v1`; Thailand does not persist financial inputs.
+- Chromium acceptance verifies the Thai/English results refresh correctly when switching languages, and that the child iframe contains no external script references after parent-side inlining.
 
 ## TH38 — cross-country routing and storage isolation
 
 ### Implemented
-- Automated routing regression exercises **MY → TH → SG → ID → TH → PH → VN**.
+- Automated routing regression exercises **MY → TH → SG → ID → TH → PH → VN** (21 assertions).
 - Each selection must show exactly one panel: Malaysia, Thailand, Singapore, Indonesia, or the generic pending panel for countries not yet implemented.
 - The selected country button state and the country-selector preference are checked.
 - Malaysia, Singapore and Indonesia retain their own financial-input storage keys. Thailand does not create a financial-input storage key.
 
 ### Remaining external acceptance
-- Automated DOM-routing checks are not a substitute for a real desktop/mobile browser session.
+- Headless Chromium acceptance also exercises the country cards, embedded calculator, mobile-width layout and offline reload. Automated browser checks are not a substitute for real iOS Safari and Android Chrome device sessions.
 - Live visual checks, focus/keyboard navigation, form validation, mobile layout and service-worker update behavior still require browser/device acceptance.
 
 ## TH39 — official-source register and implementation decisions
@@ -55,7 +56,7 @@ Scope: engineering/source review, not legal advice or statutory certification.
 ### 2. Section 39
 
 **Official sources**
-- SSO Section 39 eligibility page, dated 29 April 2025: https://www.sso.go.th/wpr/main/privilege/กองทุนประกันสังคม_sub_category_list-text-photo_1_125_697
+- SSO Section 39 eligibility page, dated 29 April 2025: https://www.sso.go.th/wpr/main/privilege/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1_sub_category_list-text-photo_1_125_697
 - SSO e-Self Service manual, Section 39 application and contribution details: https://eself.sso.go.th/assets/File/SSOeSelfUserManual.pdf
 
 **Source-derived position**
@@ -75,7 +76,7 @@ Scope: engineering/source review, not legal advice or statutory certification.
 
 **Source-derived position**
 - SSO describes monthly member contributions of THB 70 / 100 / 300 for Options 1 / 2 / 3, and additional savings for Options 2 and 3 up to THB 1,000 per month.
-- SSO's published eligibility page describes qualifying Thai and specified non-Thai identity categories, ages 15–65, and exclusions including Section 33/39 and specified government/public pension memberships.
+- SSO's published eligibility page describes qualifying Thai and specified non-Thai identity categories, ages 15–65, and exclusions including Section 33/39, GPF, other specified public/state-enterprise pension schemes and currently serving public officers covered by pension law. It explicitly notes that retired civil servants who are no longer members/covered may apply.
 - The Ministry of Labour's 18 January 2026 update describes Option 2 as adding an old-age lump-sum gratuity and Option 3 as adding an old-age pension.
 - An SSO information page/video still describes an Option 3 lump-sum treatment (THB 150 per contribution month and a THB 10,000 threshold bonus). The currently surfaced official summaries are not aligned on Option 3's old-age treatment.
 
@@ -84,7 +85,7 @@ Scope: engineering/source review, not legal advice or statutory certification.
 - Option 2: show an illustrative THB 50 per eligible contribution month plus entered additional savings, excluding annual SSO-declared returns.
 - Option 3: show contributions only. Do not calculate a pension or gratuity amount until SSO confirms the operative formula and entitlement conditions.
 - Additional savings are accepted only for Options 2 and 3.
-- The eligibility screen is preliminary; it is not an SSO determination.
+- The eligibility screen is preliminary; it is not an SSO determination. The current-public-officer exclusion is a separate input from GPF/other pension membership, so retired former officers are not automatically excluded by that field.
 
 ### 4. National Savings Fund (NSF)
 
@@ -100,7 +101,7 @@ Scope: engineering/source review, not legal advice or statutory certification.
 **Implementation decision**
 - The prior “unresolved NSF cap/matching” note is superseded by this official-source review. The model's annual member deposit ceiling, age-band matching and THB 1,800 annual matching cap are now supported by the NSF Annual Report.
 - The model is still an annualised accumulation illustration, not an official NSF annuity quote. It does not model transaction timing, the official investment unit price, annuity conversion or all special eligibility categories.
-- The additional public-pension exclusion input is exposed in the interface. Confirm any borderline category directly with NSF.
+- Eligibility screening now exposes fields for currently serving government employees, private-school welfare-fund members, GPF members, provident-fund members, SSO old-age insurance and other specified public-pension membership. Section 40 Options 2 and 3 are screened out; Option 1 is not automatically excluded. Confirm borderline categories directly with NSF.
 
 ### 5. Provident Fund (PVD)
 
