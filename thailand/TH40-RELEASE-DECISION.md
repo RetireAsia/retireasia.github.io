@@ -9,11 +9,7 @@ Decision: **NO-GO for public release; retain as an internal beta candidate.**
 
 The integrated development branch contains the Thailand three-pillar calculator, statutory scenario modules, bilingual interface, exports, parent-shell routing, opaque-origin iframe bridge and versioned offline asset manifest.
 
-The latest verified push workflow, run **46562081984**, and pull-request workflow, run **46562089040**, both passed all 18 substantive steps on the current candidate, including:
-- Malaysia, Singapore and Indonesia regression.
-- Thailand calculation/statutory smoke tests and iframe security tests.
-- Country-routing and offline-manifest tests.
-- Integrated Chromium browser acceptance covering MY/SG/ID/TH navigation, Thailand calculation, Thai/English output, statutory scenarios, CSV/XLSX downloads, mobile-width layout and offline reload.
+The previously verified full push workflow **46562081984** and PR workflow **46562089040** both passed all 18 substantive steps. Further Thai UI, accessibility, Section 40 source-note, XLSX archive-validation and preview-artifact changes are now committed and are being revalidated by the current CI runs.
 
 The hosted production site has not been changed. PR #1 remains a draft.
 
@@ -22,7 +18,7 @@ The hosted production site has not been changed. PR #1 remains a draft.
 1. Real iOS Safari and Android Chrome acceptance has not been completed.
 2. The CI browser test uses headless Chromium against a local preview, not the public GitHub Pages deployment.
 3. Native Thai language and statutory terminology have not been signed off by a named reviewer.
-4. SSO's official material surfaced for Section 40 Option 3 is inconsistent: the Ministry of Labour's 18 January 2026 update describes an old-age pension, while an SSO information page still describes a lump-sum benefit. The app deliberately does not calculate an Option 3 amount pending written confirmation.
+4. Section 40 Option 3 has a primary-source conflict: Article 20 of the 2018 Royal Decree describes a THB 150/contribution-month gratuity plus annual SSO-declared returns and THB 10,000 after 180 months, while the Ministry of Labour's 18 January 2026 announcement describes a pension. Royal Decree No. 5 B.E. 2568 (2025) does not amend Article 20 in the text reviewed. The app does not calculate an Option 3 amount pending written SSO clarification.
 5. CARE remains a draft pending final ministerial regulation, Royal Gazette publication, effective date and transition text.
 6. CSV/XLSX browser downloads passed in Chromium, but manual opening and content validation in target spreadsheet applications remain outstanding.
 
@@ -36,6 +32,12 @@ The hosted production site has not been changed. PR #1 remains a draft.
 - [ ] Native Thai reviewer named, dated and signs off labels, explanations, validation and disclaimers.
 - [ ] SSO written confirmation obtained for Section 40 Option 3 treatment.
 - [ ] CARE legal status and operative effective date checked against final regulation and Royal Gazette.
+- [ ] Native Thai reviewer sign-off recorded.
+- [ ] Written SSO clarification for Section 40 Option 3 attached.
+- [ ] CARE Gazette/legal status confirmed in writing.
+- [ ] iOS Safari and Android Chrome device acceptance recorded.
+- [ ] CSV/XLSX opened in Excel and Numbers and checked against the on-screen forecast.
+- [ ] Approved non-production preview URL verified and tested.
 - [ ] All evidence attached to PR #1 and acceptance matrix updated.
 - [ ] Separate explicit release approval recorded before merging to `main`.
 
