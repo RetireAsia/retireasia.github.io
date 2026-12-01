@@ -28,10 +28,10 @@ async function main(){
   const pageErrors=[];
   page.on('pageerror',e=>pageErrors.push(e.message));
   await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
-  await page.waitForSelector('#country');
+  await page.waitForSelector('#country',{state:'attached'});
 
   async function assertSinglePanel(value,expected){
-   await page.selectOption('#country',value);
+   await page.locator('[data-choice="'+value+'"]').click();
    const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
    assert.deepEqual(visible,[expected],`one correct panel for ${value}`);
   }
@@ -90,7 +90,7 @@ async function main(){
   await assertSinglePanel('ph','pending');
   await assertSinglePanel('vn','pending');
 
-  await page.selectOption('#country','th');
+  await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
   assert.ok(cacheNames.some(k=>k.includes('v2.0-thailand-beta-th33')),'Versioned Thailand service-worker cache is installed');
@@ -98,7 +98,7 @@ async function main(){
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
   await mobile.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
-  await mobile.selectOption('#country','th');
+  await mobile.locator('[data-choice="th"]').click();
   const mobileFrame=mobile.frameLocator('#thFrame');
   await mobileFrame.locator('#title').waitFor();
   const widths=await mobileFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
@@ -106,7 +106,7 @@ async function main(){
 
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
-  await page.waitForSelector('#country');
+  await page.waitForSelector('#country',{state:'attached'});
   await page.frameLocator('#thFrame').locator('#title').waitFor();
   assert.match(await page.frameLocator('#thFrame').locator('#title').textContent(),/Thailand|ประเทศไทย/,'Thailand calculator reloads offline from service-worker cache');
   assert.deepEqual(pageErrors,[],'No uncaught browser page errors');
