@@ -6,7 +6,7 @@ soup=BeautifulSoup(html,'html.parser')
 ids=[el.get('id') for el in soup.select('[id]')]
 assert len(ids)==len(set(ids)), 'Duplicate HTML IDs'
 assert soup.select_one('#s40extra') is not None
-assert soup.select_one('#s40nonthai') is not None
+assert soup.select_one('#s40nonthai') is not None\nassert soup.select_one('#s40otherpublic') is not None\nassert soup.select_one('#nsfother') is not None
 bilingual=soup.select('#statutoryModules [data-en][data-th]')
 assert len(bilingual)>=30, f'Expected at least 30 bilingual statutory labels, found {len(bilingual)}'
 assert len(soup.select('#statutoryModules h2[data-en][data-th]'))>=6
@@ -18,7 +18,7 @@ assert 'publishedMonthlyPensionRangeTHB' not in statutory
 assert 'illustrativeOldAgePrincipalBeforeAnnualReturnsTHB' in statutory
 assert 'longContributionBonusTHB' in statutory
 assert 'monthlyAdditionalSavingsTHB' in statutory
-assert 's40nonthai' in ui and 's40extra' in ui\nassert 'pension_unverified' in (root/'statutory.js').read_text(encoding='utf-8')\nassert 'Option 3 includes an old-age pension' in ui\nassert 'id="nsfother" type="checkbox"' in html and 'hidden' not in html[html.index('id="nsfother"')-20:html.index('id="nsfother"')+80]
+assert 's40nonthai' in ui and 's40extra' in ui\nassert 'otherPublicPensionMember:byId(\'s40otherpublic\').checked' in ui\nassert 'otherSpecifiedPublicPension:byId(\'nsfother\').checked' in ui\nassert 'pension_unverified' in (root/'statutory.js').read_text(encoding='utf-8')\nassert 'Option 3 includes an old-age pension' in ui\nassert 'id="nsfother" type="checkbox"' in html and 'hidden' not in html[html.index('id="nsfother"')-20:html.index('id="nsfother"')+80]
 assert 'Annual returns are excluded' in ui
 app=(root/'app.js').read_text(encoding='utf-8')
 assert "postMessage({type:'retireasia:thailand-analytics',event},'*')" in app\nassert 'localStorage' not in app
