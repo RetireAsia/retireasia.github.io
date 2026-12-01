@@ -76,6 +76,7 @@ function setLanguage() {
   ['p1ret','p2ret','p3ret'].forEach(id=>$(id).textContent=c.ret);
   ['p1growth','p2growth','p3growth'].forEach(id=>$(id).textContent=c.growth);
   applyStatutoryLanguage();
+  window.RetireAsiaThailandRefreshStatutoryOutputs?.();
   $('thCsv').textContent=c.csvExport; $('thExcel').textContent=c.excelExport;
   $('lang').textContent = thai?'English':'ภาษาไทย';
   document.documentElement.lang = thai?'th':'en';
