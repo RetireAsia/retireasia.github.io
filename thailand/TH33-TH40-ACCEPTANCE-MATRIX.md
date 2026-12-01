@@ -98,24 +98,36 @@ Official-source review is documented in [TH37–TH39 Official Source Register](T
 
 Key implementation decisions:
 - Section 33 legacy formula remains an illustration using the old 60-month average-wage model.
-- CARE remains a draft scenario. The Government announcement says the draft takes effect 180 days after Royal Gazette publication; the operative regulation and transition date must be verified before production use.
+- CARE remains a draft scenario. The Royal Thai Government announcement dated 14 July 2026 records Cabinet approval in principle of a draft regulation and says commencement is 180 days after Royal Gazette publication. A final Gazette instrument was not located in the 1 December 2026 official-source search; this is not proof that none exists. Do not implement CARE as operative law until its final Gazette citation and transition text are confirmed.
 - Section 39 eligibility screening remains preliminary; users must confirm contribution history and current status with SSO.
-- Section 40 Option 2 displays an illustrative old-age gratuity principal before SSO-declared annual returns.
-- The Ministry of Labour's January 2026 update describes Option 3 as an old-age pension following the 2025 Royal Decree. The older SSO page still shows the prior lump-sum description. The current pension formula is not sufficiently specified in the reviewed source set; the app therefore does not calculate an Option 3 amount.
+- Section 40 Option 2 remains an illustrative gratuity principal before annual SSO-declared returns.
+- Section 40 Option 3 has a material primary-source conflict. Article 20 of the 2018 Royal Decree describes a THB 150/contribution-month gratuity plus annual returns and an additional THB 10,000 after 180 months. The Ministry of Labour announcement of 18 January 2026 describes Option 3 as a pension. Royal Decree No. 5 B.E. 2568 (2025) does not amend Article 20 in the text reviewed. The app does not calculate Option 3 pending written SSO clarification.
 - NSF age bands, annual deposit ceiling and government matching are sourced to the NSF Annual Report 2567. Eligibility screening includes regular employer/formal employment, civil-service/public officer, GPF, provident fund, private-school welfare fund, SSO old-age insurance and other pension exclusions.
 - PVD is an employer-plan scenario using user-entered assumptions, not a universal statutory contribution schedule.
-- Current compact page has 48 bilingual statutory elements. Automated translation presence is not native-language approval.
+- The bilingual UI has received internal QA and fixes for action labels, some form labels, translated projection rows and primary-button contrast. This is not native Thai reviewer sign-off.
 
 ### TH40 — Release decision
 
-**Decision: do not release publicly yet.** The code and automated acceptance candidate are ready for controlled review, but the following release gates are still open:
+**Decision: NO-GO for public release.** Keep PR #1 as draft and production `main` unchanged.
 
-1. Native Thai reviewer signs off on terminology, legal labels, warnings, validation and result messages.
-2. SSO confirms the operative post-2025 Section 40 Option 3 pension formula and eligibility/claim conditions.
-3. Thai legal/statutory reviewer verifies CARE publication, effective date and transition provisions in the Royal Gazette.
-4. Real iOS Safari and Android Chrome device acceptance, including offline reload, downloads and layout.
-5. Manual keyboard/accessibility review and privacy-policy/consent review.
-6. Establish and test an approved beta preview URL; inspect the exported XLSX in a spreadsheet application.
-7. Only after those gates pass, review PR #1 for merge and production release.
+Open external acceptance gates:
+1. Native Thai reviewer sign-off.
+2. Written SSO clarification of Section 40 Option 3 legal treatment and formula.
+3. Final CARE regulation / Royal Gazette / effective-date and transition verification, plus legal review.
+4. Actual iOS Safari and Android Chrome device acceptance.
+5. Manual CSV/XLSX opening in Excel and Numbers; keyboard and assistive-technology review.
+6. Approved non-production hosted preview URL that cannot overwrite production.
+7. Evidence attached to PR #1 and a separate explicit release approval before merge.
 
-No user action is needed for the automated code tasks. The remaining gates require specialist or device validation and must not be silently marked passed.
+## TH41–TH46 — release-gate attempts
+
+See [TH41–TH46 Release Gate Attempts](TH41-TH46-RELEASE-GATE-ATTEMPTS.md) for the detailed attempt log, reviewer checklist, official inquiry drafts, device matrix and manual spreadsheet checklist.
+
+- TH41: internal Thai UI QA and engineering fixes performed; native reviewer sign-off pending.
+- TH42: primary-law conflict identified and formal SSO inquiry drafted; not sent.
+- TH43: CARE draft status confirmed; final Gazette instrument not located in the official search; written confirmation pending.
+- TH44: device test plan prepared; no physical iOS/Android session performed.
+- TH45: browser CSV/XLSX download and XLSX ZIP/XML structural checks added; Excel/Numbers manual opening pending.
+- TH46: isolated preview artifact workflow added; no public preview URL or Pages deployment verified.
+
+The current candidate must not be represented as legally certified, natively reviewed, or device-certified. Automated tests do not close those external gates.
