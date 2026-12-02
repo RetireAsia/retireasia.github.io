@@ -2,7 +2,7 @@ name: PH38.7 five-country regression
 
 on:
   push:
-    branches: [philippines-v139-integration]
+    branches: [philippines-v139-integration, philippines-v139-release-candidate]
 
 permissions:
   contents: read
