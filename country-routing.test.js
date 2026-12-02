@@ -41,7 +41,7 @@ vm.runInNewContext(fs.readFileSync(require.resolve('./countries.js'),'utf8'),con
 function visiblePanel(){
   return Object.values(panels).filter(p=>!p.hidden).map(p=>p.id);
 }
-for(const value of ['my','th','sg','id','th','ph','vn']){
+for(const value of ['my','th','sg','id','th','ph','vn','hk']){
   country.value=value;
   country.onchange();
   const visible=visiblePanel();
