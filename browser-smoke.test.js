@@ -182,10 +182,13 @@ async function main(){
   await hk.locator('#age').waitFor();
   await hk.locator('#age').fill('60');await hk.locator('#retire').fill('60');
   await hk.locator('#calculate').click();
-  assert.match(await hk.locator('#bridge').textContent(),/restricted until 65/);
+  assert.match(await hk.locator('#bridge').textContent(),/Assumed MPF access age: 65/);
   await hk.locator('[data-return-graph] svg polyline').first().waitFor();
   assert.equal(await hk.locator('[data-return-graph] svg polyline').count(),2);
   assert.ok(await hk.locator('fieldset').first().evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=2));
+  assert.equal(await hk.locator('#accChart polyline').count(),2);
+  await hk.locator('#early').selectOption('eligible');await hk.locator('#calculate').click();assert.match(await hk.locator('#bridge').textContent(),/access age: 60/);
+  await hk.locator('#early').selectOption('standard');await hk.locator('#calculate').click();
   await hk.locator('#language').click();assert.equal(await hk.locator('#calculate').textContent(),'計算');
   const hx=page.waitForEvent('download');await hk.locator('#excel').click();fs.copyFileSync(await (await hx).path(),'/tmp/retireasia-hk.xlsx');
   const hc=page.waitForEvent('download');await hk.locator('#csv').click();assert.ok(fs.statSync(await (await hc).path()).size>100);
