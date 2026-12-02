@@ -9,7 +9,7 @@
 (function(root){
   const ALLOWED_SCRIPTS=new Set([
     'excel-export.js','engine.js','eligibility.js','statutory.js',
-    'app.js','statutory-ui.js','frame-height.js'
+    'app.js','return-graph.js','statutory-ui.js','frame-height.js'
   ]);
 
   function installThailandIframeLoader(options){
