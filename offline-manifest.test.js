@@ -18,7 +18,7 @@ for(const required of [
   './thailand/app.js','./thailand/statutory-ui.js','./thailand/excel-export.js',
   './thailand/frame-height.js','./thailand/parent-frame-bridge.js','./thailand/iframe-loader.js','./philippines/index.html','./philippines/ui.mjs','./philippines/longevity-ui.mjs','./philippines/ph-retirement.mjs','./philippines/xlsx.mjs','./vietnam/index.html','./vietnam/style.css','./vietnam/ui.mjs','./vietnam/pension.mjs','./vietnam/wealth.mjs','./vietnam/longevity.mjs'
 ]) assert.ok(assets.includes(required),`Required offline asset: ${required}`);
-assert.match(sw,/v1\.4\.0-visual-candidate/,'Cache namespace must be versioned for the integrated candidate');
+assert.match(sw,/v1\.4\.0-graph-first-candidate/,'Cache namespace must be versioned for the integrated candidate');
 console.log(`TH34 offline manifest: ${assets.length} unique precache assets exist and are listed`);
 
 async function lifecycle(){

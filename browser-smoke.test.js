@@ -145,7 +145,7 @@ async function main(){
   await ph.locator('#lang').selectOption('fil');
   await ph.locator('#calc').click();
   assert.match(await ph.locator('#out').textContent(),/Personal na yaman/);
-  await ph.locator('#longevity button').click();
+  assert.ok(await ph.locator('#fields').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=2));await ph.locator('[name=years]').fill('25');await ph.locator('#longevity button').click();
   assert.ok((await ph.locator('#longevity-out').textContent()).length>0);await ph.locator('#longevity-out + [data-return-graph] svg polyline').first().waitFor();
   const phDownload=page.waitForEvent('download');
   await ph.locator('#export').click();
@@ -169,7 +169,7 @@ async function main(){
   await vn.locator('#earnings').fill('20000000');
   await vn.locator('#calculate').click();
   assert.match(await vn.locator('#results').textContent(),/Monthly pension: 11,000,000/);
-  await vn.locator('#results + [data-return-graph] svg polyline').first().waitFor();
+  await vn.locator('#results + [data-return-graph] svg polyline').first().waitFor();assert.ok(await vn.locator('[data-return-graph]').evaluate(e=>e.nextElementSibling?.matches('details[data-vn-forecast]')&&!e.nextElementSibling.open));
   const vd=page.waitForEvent('download');await vn.locator('#xlsx').click();fs.copyFileSync(await (await vd).path(),'/tmp/retireasia-vn.xlsx');
   const vc=page.waitForEvent('download');await vn.locator('#csv').click();assert.ok(fs.statSync(await (await vc).path()).size>100);
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
@@ -180,7 +180,7 @@ async function main(){
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>/v1\.4\.0-visual-candidate/.test(k)),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>/v1\.4\.0-graph-first-candidate/.test(k)),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
