@@ -1,0 +1,14 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {retirementLongevity as run} from './longevity.mjs';
+const p={balance:1200,monthlyExpenses:100,years:2};
+test('first unfunded month',()=>assert.equal(run(p).depletionMonth,13));
+test('exact horizon',()=>assert.equal(run({...p,years:1}).sustainable,true));
+test('pension offsets spending',()=>assert.equal(run({...p,monthlyPension:50}).endingBalance,0));
+test('fully covered expenses',()=>assert.equal(run({...p,balance:0,monthlyPension:100}).sustainable,true));
+test('other income',()=>assert.equal(run({...p,monthlyOtherIncome:100}).endingBalance,1200));
+test('no surplus reinvestment',()=>assert.equal(run({...p,monthlyPension:200}).endingBalance,1200));
+test('inflation reduces longevity',()=>assert.ok(run({...p,inflation:.12}).depletionMonth<13));
+test('growth increases longevity',()=>assert.ok(run({...p,annualReturn:.12}).depletionMonth>13));
+test('pension growth',()=>assert.ok(run({...p,monthlyPension:50,pensionGrowth:.1}).endingBalance>0));
+test('age',()=>assert.equal(run(p).depletionAge,60+13/12));
+test('annual rows',()=>assert.equal(run(p).rows.length,3));
+test('invalid',()=>assert.throws(()=>run({...p,annualReturn:-1}),RangeError));
