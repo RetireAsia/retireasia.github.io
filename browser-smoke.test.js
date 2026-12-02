@@ -226,6 +226,10 @@ async function main(){
   assert.match(await hf.locator('#total').textContent(),/฿[0-9,]+/,'Hosted subpath offline calculation');
   assert.deepEqual(errors,[],'Hosted subpath has no uncaught page errors');
   await hosted.close();
+  await mobile.close();
+  await page.locator('[data-choice="th"]').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('retireasia-country')),'th');
+  await page.frameLocator('#thFrame').locator('#title').waitFor();
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
   await page.waitForSelector('#country',{state:'attached'});
@@ -233,7 +237,6 @@ async function main(){
   assert.match(await page.frameLocator('#thFrame').locator('#title').textContent(),/Thailand|ประเทศไทย/,'Thailand calculator reloads offline from service-worker cache');
   assert.deepEqual(pageErrors,[],'No uncaught browser page errors');
   console.log('TH34/TH35/TH38 browser smoke: country routing, Thai/English outputs, Option 3 caveat, NSF/PVD/drawdown, CSV/XLSX, mobile layout and offline reload passed.');
-  await mobile.close();
   await context.close();
  }finally{
   if(browser)await browser.close();
