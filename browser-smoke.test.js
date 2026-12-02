@@ -60,7 +60,8 @@ async function main(){
   }
   await assertSinglePanel('my','calculator');
   await assertSinglePanel('sg','sgCalculator');
-  await assertSinglePanel('id','idCalculator');
+  await page.locator('#sgRetResult + [data-return-graph] svg polyline').first().waitFor();
+  await assertSinglePanel('id','idCalculator');await page.locator('#idSustainCalculate').click();await page.locator('#idSustainResult + [data-return-graph] svg polyline').first().waitFor();
   await assertSinglePanel('th','thCalculator');
 
   const th=page.frameLocator('#thFrame');
@@ -111,6 +112,7 @@ async function main(){
   await th.locator('#pvdcalc').click();
   assert.match(await th.locator('#pvdout').textContent(),/ยอดสะสมกองทุน|gross fund accumulation/,'Provident fund scenario calculates');
   await th.locator('#drawcalc').click();
+  await th.locator('#drawout + [data-return-graph] svg polyline').first().waitFor();
   assert.ok((await th.locator('#drawout').textContent()).length>0,'drawdown scenario calculates');
 
   await th.locator('#lang').click();
@@ -144,7 +146,7 @@ async function main(){
   await ph.locator('#calc').click();
   assert.match(await ph.locator('#out').textContent(),/Personal na yaman/);
   await ph.locator('#longevity button').click();
-  assert.ok((await ph.locator('#longevity-out').textContent()).length>0);
+  assert.ok((await ph.locator('#longevity-out').textContent()).length>0);await ph.locator('#longevity-out + [data-return-graph] svg polyline').first().waitFor();
   const phDownload=page.waitForEvent('download');
   await ph.locator('#export').click();
   fs.copyFileSync(await (await phDownload).path(),'/tmp/retireasia-ph-forecast.xlsx');
@@ -167,6 +169,7 @@ async function main(){
   await vn.locator('#earnings').fill('20000000');
   await vn.locator('#calculate').click();
   assert.match(await vn.locator('#results').textContent(),/Monthly pension: 11,000,000/);
+  await vn.locator('#results + [data-return-graph] svg polyline').first().waitFor();
   const vd=page.waitForEvent('download');await vn.locator('#xlsx').click();fs.copyFileSync(await (await vd).path(),'/tmp/retireasia-vn.xlsx');
   const vc=page.waitForEvent('download');await vn.locator('#csv').click();assert.ok(fs.statSync(await (await vc).path()).size>100);
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
@@ -177,7 +180,7 @@ async function main(){
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>/v1\.4\.0-vn-candidate/.test(k)),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>/v1\.4\.0-visual-candidate/.test(k)),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
@@ -188,6 +191,7 @@ async function main(){
   const widths=await mobileFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(widths.scroll<=widths.client+2,'Thailand page has no horizontal overflow at mobile width');
 
+  for(const [country,id,ready] of [['ph','phFrame','#longevity'],['vn','vnFrame','#results']]){await mobile.locator('[data-choice="'+country+'"]').click();await mobile.frameLocator('#'+id).locator(ready).waitFor();await mobile.waitForFunction(id=>{const f=document.getElementById(id),b=f.contentDocument?.body;return b&&f.clientHeight>=b.getBoundingClientRect().height-2;},id);assert.ok(await mobile.locator('#'+id).evaluate(f=>f.clientHeight>0));}
   // Android Chrome-style device emulation. This is a CI simulation, not a physical handset sign-off.
   const androidContext=await browser.newContext({...devices['Pixel 7'],acceptDownloads:true});
   const androidPage=await androidContext.newPage();

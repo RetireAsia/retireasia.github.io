@@ -7,7 +7,7 @@ const css=fs.readFileSync(__dirname+'/style.css','utf8');
 const required=['idLanguageToggle','idInputs','idForm','idReset','idExport','idSustainExport','idSustainTable','jhtClaimBalance','jhtMembershipMonths','jhtClaimType','jhtPreviouslyClaimed','idRetSavings','idRetExpense','idRetPension','idRetInflation','idRetReturn','idRetYears'];
 for(const id of required) assert.match(html,new RegExp('id="'+id+'"'),`Missing HTML control: ${id}`);
 for(const file of ['model.js','app.js','cpf.js','sg.js','bpjs.js','id.js','countries.js']) assert.ok(fs.existsSync(__dirname+'/'+file),`Missing script ${file}`);
-assert.match(sw,/v1\.4\.0-vn-candidate/,'Thailand cache version not bumped');
+assert.match(sw,/v1\.4\.0-visual-candidate/,'Thailand cache version not bumped');
 for(const file of ['index.html','style.css','model.js','app.js','cpf.js','sg.js','bpjs.js','id.js','countries.js','manifest.webmanifest','icon-192.png','icon-512.png','thailand/index.html','thailand/engine.js','thailand/eligibility.js','thailand/statutory.js','thailand/app.js','thailand/statutory-ui.js','thailand/excel-export.js','thailand/frame-height.js','thailand/parent-frame-bridge.js']) assert.ok(sw.includes(file),`Offline cache missing ${file}`);
 assert.match(css,/@media\(max-width:480px\)/,'Mobile breakpoint missing');
 assert.match(css,/\.scroll\{overflow-x:auto\}/,'Forecast table horizontal scrolling missing');
