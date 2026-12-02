@@ -12,8 +12,8 @@ const country = {
 };
 const makePanel = id => ({id,hidden:false,scrollIntoView(){ this.scrolled=true; }});
 const panels = Object.fromEntries(['calculator','sgCalculator','idCalculator','thCalculator','phCalculator','vnCalculator','pending'].map(id=>[id,makePanel(id)]));
-const vnFrame={src:'about:blank',getAttribute(){return this.src;}};
-const phFrame={src:'about:blank',getAttribute(){return this.src;}};
+const vnFrame={src:'about:blank',addEventListener(){},getAttribute(){return this.src;}};
+const phFrame={src:'about:blank',addEventListener(){},getAttribute(){return this.src;}};
 const buttons = values.map(value=>({
   dataset:{choice:value}, attributes:{},
   setAttribute(k,v){this.attributes[k]=v;},
