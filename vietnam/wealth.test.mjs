@@ -1,0 +1,12 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {projectWealth} from './wealth.mjs';
+const p={balance:100,addition:10,returnRate:0};
+const run=(over={})=>projectWealth({years:2,cash:p,investment:p,...over});
+test('zero return',()=>assert.equal(run().at(-1).total,240));
+test('zero horizon',()=>assert.equal(run({years:0})[0].total,200));
+test('compound growth',()=>assert.ok(Math.abs(run({cash:{...p,returnRate:.1}}).at(-1).cash-142)<1e-9));
+test('fee',()=>assert.equal(run({years:1,investment:{...p,fee:.1}}).at(-1).investment,100));
+test('inflation',()=>assert.ok(Math.abs(run({inflation:.1}).at(-1).real-240/1.21)<1e-9));
+test('negative return',()=>assert.equal(run({years:1,investment:{...p,returnRate:-1}}).at(-1).investment,10));
+test('invalid horizon',()=>assert.throws(()=>run({years:-1}),RangeError));
+test('invalid fee',()=>assert.throws(()=>run({investment:{...p,fee:2}}),RangeError));
+test('invalid inflation',()=>assert.throws(()=>run({inflation:-1}),RangeError));
