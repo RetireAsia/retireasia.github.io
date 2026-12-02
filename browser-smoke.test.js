@@ -55,7 +55,7 @@ async function main(){
 
   async function assertSinglePanel(value,expected){
    await page.locator('[data-choice="'+value+'"]').click();
-   const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#phCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
+   const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#phCalculator,#vnCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
    assert.deepEqual(visible,[expected],`one correct panel for ${value}`);
   }
   await assertSinglePanel('my','calculator');
@@ -159,12 +159,25 @@ async function main(){
   await ph.locator('#calc').click();
   assert.match(await ph.locator('#out').textContent(),/Personal wealth/);
   await context.setOffline(false);
-  await assertSinglePanel('vn','pending');
+  await assertSinglePanel('vn','vnCalculator');
+  const vn=page.frameLocator('#vnFrame');
+  await vn.locator('#earnings').waitFor();
+  await vn.locator('#language').click();
+  if(await vn.locator('#calculate').textContent()!=='Calculate')await vn.locator('#language').click();
+  await vn.locator('#earnings').fill('20000000');
+  await vn.locator('#calculate').click();
+  assert.match(await vn.locator('#results').textContent(),/Monthly pension: 11,000,000/);
+  const vd=page.waitForEvent('download');await vn.locator('#xlsx').click();fs.copyFileSync(await (await vd).path(),'/tmp/retireasia-vn.xlsx');
+  const vc=page.waitForEvent('download');await vn.locator('#csv').click();assert.ok(fs.statSync(await (await vc).path()).size>100);
+  await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
+  await vn.locator('#calculate').click();assert.equal(await vn.locator('#earnings').inputValue(),'20000000');
+  assert.match(await vn.locator('#results').textContent(),/Monthly pension: 11,000,000/);
+  await context.setOffline(false);
 
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>/v1\.3\.9-ph-release/.test(k)),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>/v1\.4\.0-vn-candidate/.test(k)),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
