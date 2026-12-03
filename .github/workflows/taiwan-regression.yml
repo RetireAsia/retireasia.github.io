@@ -54,6 +54,8 @@ jobs:
         run: node --test vietnam/*.test.mjs
       - name: Hong Kong standalone regression
         run: node --test hong-kong/*.test.mjs
+      - name: Taiwan standalone regression
+        run: node --test taiwan/*.test.mjs
       - name: All JavaScript syntax checks
         run: find . -name '*.js' -not -path './.git/*' -print0 | xargs -0 -n1 node --check
       - name: Install HTML validation dependency
@@ -69,9 +71,10 @@ jobs:
           python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-ph-forecast.xlsx'); assert w.active.max_row > 1"
           python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-vn.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
           python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-hk.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
-      - name: Package isolated Hong Kong beta preview (no deployment)
+          python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-tw.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
+      - name: Package isolated Taiwan beta preview (no deployment)
         run: tar --exclude='.git' --exclude='node_modules' -czf /tmp/retireasia-taiwan-v160-preview.tar.gz .
-      - name: Upload isolated Hong Kong beta preview package
+      - name: Upload isolated Taiwan beta preview package
         uses: actions/upload-artifact@v4
         with:
           name: taiwan-v160-preview
