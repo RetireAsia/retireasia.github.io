@@ -22,9 +22,12 @@ function selectCountry(){
   const tw=country.value==='tw';
   document.getElementById('twCalculator').hidden=!tw;
   if(tw){const frame=document.getElementById('twFrame');if(frame.getAttribute('src')==='about:blank')frame.src='./taiwan/index.html';else if(typeof frame.dispatchEvent==='function')frame.dispatchEvent(new Event('retire-resize'));}
+  const kr=country.value==='kr';
+  document.getElementById('krCalculator').hidden=!kr;
+  if(kr){const frame=document.getElementById('krFrame');if(frame.getAttribute('src')==='about:blank')frame.src='./korea/index.html';else if(typeof frame.dispatchEvent==='function')frame.dispatchEvent(new Event('retire-resize'));}
   const thailand=country.value==='th';
   document.getElementById('thCalculator').hidden=!thailand;
-  document.getElementById('pending').hidden=active||country.value==='sg'||country.value==='id'||thailand||philippines||vietnam||hk||tw;
+  document.getElementById('pending').hidden=active||country.value==='sg'||country.value==='id'||thailand||philippines||vietnam||hk||tw||kr;
   const thailandError=document.getElementById('thLoadError');
   if(thailand){
     if(thailandError)thailandError.hidden=true;
@@ -38,6 +41,6 @@ function selectCountry(){
   try{localStorage.setItem('retireasia-country',country.value)}catch(e){}
 }
 try{const saved=localStorage.getItem('retireasia-country');if([...country.options].some(o=>o.value===saved))country.value=saved}catch(e){}
-for(const id of ['phFrame','vnFrame','hkFrame','twFrame']){const frame=document.getElementById(id);let observer;frame.addEventListener('load',()=>{observer?.disconnect();try{const doc=frame.contentDocument;if(!doc?.body)return;let pending=false;const resize=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;if(!frame.getClientRects().length)return;const body=doc.body;const h=Math.ceil(body.getBoundingClientRect().height+parseFloat(doc.defaultView.getComputedStyle(body).marginTop||0)+parseFloat(doc.defaultView.getComputedStyle(body).marginBottom||0)+4);if(h>0&&Math.abs(frame.offsetHeight-h)>2)frame.style.height=h+'px';});};observer=new ResizeObserver(resize);observer.observe(doc.body);frame.addEventListener('retire-resize',resize);resize();}catch{}});}
+for(const id of ['phFrame','vnFrame','hkFrame','twFrame','krFrame']){const frame=document.getElementById(id);let observer;frame.addEventListener('load',()=>{observer?.disconnect();try{const doc=frame.contentDocument;if(!doc?.body)return;let pending=false;const resize=()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;if(!frame.getClientRects().length)return;const body=doc.body;const h=Math.ceil(body.getBoundingClientRect().height+parseFloat(doc.defaultView.getComputedStyle(body).marginTop||0)+parseFloat(doc.defaultView.getComputedStyle(body).marginBottom||0)+4);if(h>0&&Math.abs(frame.offsetHeight-h)>2)frame.style.height=h+'px';});};observer=new ResizeObserver(resize);observer.observe(doc.body);frame.addEventListener('retire-resize',resize);resize();}catch{}});}
 country.onchange=selectCountry;selectCountry();
-document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{country.value=b.dataset.choice;selectCountry();const target=document.getElementById(country.value==='my'?'calculator':country.value==='sg'?'sgCalculator':country.value==='id'?'idCalculator':country.value==='th'?'thCalculator':country.value==='ph'?'phCalculator':country.value==='vn'?'vnCalculator':country.value==='hk'?'hkCalculator':country.value==='tw'?'twCalculator':'pending');target.scrollIntoView({behavior:'auto',block:'start'})}));
+document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{country.value=b.dataset.choice;selectCountry();const target=document.getElementById(country.value==='my'?'calculator':country.value==='sg'?'sgCalculator':country.value==='id'?'idCalculator':country.value==='th'?'thCalculator':country.value==='ph'?'phCalculator':country.value==='vn'?'vnCalculator':country.value==='hk'?'hkCalculator':country.value==='tw'?'twCalculator':country.value==='kr'?'krCalculator':'pending');target.scrollIntoView({behavior:'auto',block:'start'})}));

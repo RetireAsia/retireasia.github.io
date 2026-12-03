@@ -1,6 +1,6 @@
 (function(root){'use strict';
 const events=new Set(['visit','country_selected','calculator_started','calculation_completed','csv_download','xlsx_download']);
-const countries=new Set(['my','sg','id','th','ph','vn','hk','tw','none']);
+const countries=new Set(['my','sg','id','th','ph','vn','hk','tw','kr','none']);
 function source(ref){try{const h=new URL(ref).hostname.toLowerCase();if(/(^|\.)google\.[a-z.]+$/.test(h))return 'search';if(['facebook.com','instagram.com','linkedin.com','tiktok.com','x.com','twitter.com'].some(x=>h===x||h.endsWith('.'+x)))return 'social';if(h==='retireasia.github.io')return 'internal';return 'other';}catch{return 'direct';}}
 function payload(id,event,country='none',device='other',ref='direct'){if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)||!events.has(event)||!countries.has(country))return null;return {type:'event',payload:{website:id,hostname:'retireasia.github.io',url:'/',title:'RetireAsia',name:event==='visit'?undefined:event,data:{country,device:['mobile','desktop','other'].includes(device)?device:'other',source:['search','social','internal','other','direct'].includes(ref)?ref:'other'}}};}
 function allowed(consent,dnt,gpc,online){return consent==='yes'&&dnt!=='1'&&gpc!==true&&online!==false;}
