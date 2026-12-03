@@ -74,6 +74,7 @@ jobs:
           python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-vn.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
           python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-hk.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
           python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-tw.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
+          python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-kr.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
       - name: Package isolated Korea beta preview (no deployment)
         run: tar --exclude='.git' --exclude='node_modules' -czf /tmp/retireasia-korea-v170-preview.tar.gz .
       - name: Upload isolated Korea beta preview package

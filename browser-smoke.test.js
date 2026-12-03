@@ -55,7 +55,7 @@ async function main(){
 
   async function assertSinglePanel(value,expected){
    await page.locator('[data-choice="'+value+'"]').click();
-   const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#phCalculator,#vnCalculator,#hkCalculator,#twCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
+   const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#phCalculator,#vnCalculator,#hkCalculator,#twCalculator,#krCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
    assert.deepEqual(visible,[expected],`one correct panel for ${value}`);
   }
   await assertSinglePanel('my','calculator');
@@ -213,6 +213,24 @@ async function main(){
   await tw.locator('#calculate').click();assert.equal(await tw.locator('#salary').inputValue(),'40,000');assert.equal(await tw.locator('#calculate').textContent(),'試算');
   await tw.locator('#reset').click();assert.equal(await tw.locator('#age').inputValue(),'40');
   await context.setOffline(false);
+  await assertSinglePanel('kr','krCalculator');
+  const kr=page.frameLocator('#krFrame');
+  await kr.locator('#age').waitFor();
+  await kr.locator('#age').fill('40');
+  await kr.locator('#retire').fill('60');
+  await kr.locator('#calculate').click();
+  assert.match(await kr.locator('#contributions').textContent(),/₩190,000/);
+  assert.equal(await kr.locator('#accChart polyline').count(),2);
+  assert.equal(await kr.locator('[data-return-graph] svg polyline').count(),2);
+  assert.equal(await kr.locator('header svg').count(),1);
+  assert.ok(await kr.locator('fieldset').first().evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=2));
+  await kr.locator('#language').click();assert.equal(await kr.locator('#calculate').textContent(),'계산');
+  const kx=page.waitForEvent('download');await kr.locator('#excel').click();fs.copyFileSync(await (await kx).path(),'/tmp/retireasia-kr.xlsx');
+  const kc=page.waitForEvent('download');await kr.locator('#csv').click();assert.ok(fs.statSync(await (await kc).path()).size>100);
+  await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
+  await kr.locator('#calculate').click();assert.equal(await kr.locator('#calculate').textContent(),'계산');assert.equal(await kr.locator('#income').inputValue(),'4,000,000');
+  await kr.locator('#reset').click();assert.equal(await kr.locator('#age').inputValue(),'40');
+  await context.setOffline(false);
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
@@ -227,7 +245,7 @@ async function main(){
   const widths=await mobileFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(widths.scroll<=widths.client+2,'Thailand page has no horizontal overflow at mobile width');
 
-  for(const [country,id,ready] of [['ph','phFrame','#longevity'],['vn','vnFrame','#results'],['hk','hkFrame','#age'],['tw','twFrame','#age']]){await mobile.locator('[data-choice="'+country+'"]').click();await mobile.frameLocator('#'+id).locator(ready).waitFor();await mobile.waitForFunction(id=>{const f=document.getElementById(id),b=f.contentDocument?.body;return b&&f.clientHeight>=b.getBoundingClientRect().height-2;},id);assert.ok(await mobile.locator('#'+id).evaluate(f=>f.clientHeight>0));}
+  for(const [country,id,ready] of [['ph','phFrame','#longevity'],['vn','vnFrame','#results'],['hk','hkFrame','#age'],['tw','twFrame','#age'],['kr','krFrame','#age']]){await mobile.locator('[data-choice="'+country+'"]').click();await mobile.frameLocator('#'+id).locator(ready).waitFor();await mobile.waitForFunction(id=>{const f=document.getElementById(id),b=f.contentDocument?.body;return b&&f.clientHeight>=b.getBoundingClientRect().height-2;},id);assert.ok(await mobile.locator('#'+id).evaluate(f=>f.clientHeight>0));}
   // Android Chrome-style device emulation. This is a CI simulation, not a physical handset sign-off.
   const androidContext=await browser.newContext({...devices['Pixel 7'],acceptDownloads:true});
   const androidPage=await androidContext.newPage();
