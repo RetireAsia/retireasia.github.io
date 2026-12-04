@@ -18,7 +18,7 @@ for(const required of [
   './thailand/app.js','./thailand/statutory-ui.js','./thailand/excel-export.js',
   './thailand/frame-height.js','./thailand/parent-frame-bridge.js','./thailand/iframe-loader.js','./philippines/index.html','./philippines/ui.mjs','./philippines/longevity-ui.mjs','./philippines/ph-retirement.mjs','./philippines/xlsx.mjs','./vietnam/index.html','./vietnam/style.css','./vietnam/ui.mjs','./vietnam/pension.mjs','./vietnam/wealth.mjs','./vietnam/longevity.mjs','./hong-kong/index.html','./hong-kong/style.css','./hong-kong/ui.mjs','./hong-kong/mpf.mjs','./hong-kong/wealth.mjs','./hong-kong/longevity.mjs','./taiwan/index.html','./taiwan/style.css','./taiwan/ui.mjs','./taiwan/pension.mjs','./taiwan/wealth.mjs','./taiwan/longevity.mjs'
 ]) assert.ok(assets.includes(required),`Required offline asset: ${required}`);
-assert.match(sw,/v1\.6\.0-tw-beta/,'Cache namespace must be versioned for the integrated candidate');
+assert.match(sw,/v1\.6\.0-branding/,'Cache namespace must be versioned for the integrated candidate');
 console.log(`TH34 offline manifest: ${assets.length} unique precache assets exist and are listed`);
 
 async function lifecycle(){
