@@ -59,6 +59,25 @@ async function main(){
    assert.deepEqual(visible,[expected],`one correct panel for ${value}`);
   }
   await assertSinglePanel('my','calculator');
+  await page.locator('#myAssetTotal').waitFor();
+  await page.locator('#myAssetGraph svg').waitFor();
+  const baseline=await page.locator('#myAssetTotal').textContent();
+  await page.locator('#myAsset_bank_balance').fill('100000');
+  assert.notEqual(await page.locator('#myAssetTotal').textContent(),baseline);
+  await page.locator('#myAsset_shares_annualReturn').fill('-5');
+  await page.locator('#myAssetDelay').fill('5');
+  assert.equal(await page.locator('#myAssetRetGraph polyline').count(),2);
+  const mx=page.waitForEvent('download');await page.locator('#myAssetExcel').click();fs.copyFileSync(await (await mx).path(),'/tmp/retireasia-my-combined.xlsx');
+  const mc=page.waitForEvent('download');await page.locator('#myAssetCSV').click();assert.ok(fs.statSync(await (await mc).path()).size>100);
+  await page.waitForFunction(()=>navigator.serviceWorker?.controller);
+  await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#myAssetGraph svg').waitFor();
+  assert.equal(await page.locator('#myAsset_bank_balance').inputValue(),'100000');
+  assert.equal(await page.locator('#myAssetDelay').inputValue(),'5');
+  await page.locator('#myAssetReset').click();
+  assert.equal(await page.locator('#myAsset_bank_balance').inputValue(),'0');
+  assert.equal(await page.locator('#myAssetTotal').textContent(),baseline);
+  await context.setOffline(false);
   await assertSinglePanel('sg','sgCalculator');
   await page.locator('#sgRetResult + [data-return-graph] svg polyline').first().waitFor();
   await assertSinglePanel('id','idCalculator');await page.locator('#idSustainCalculate').click();await page.locator('#idSustainResult + [data-return-graph] svg polyline').first().waitFor();
