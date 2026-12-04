@@ -8,3 +8,5 @@ test('reject duplicate withdrawal order',()=>assert.throws(()=>drawdown({years:1
 
 test('locked EPF cannot fund early spending',()=>{const x=drawdown({years:2,monthlyExpense:100,statutoryBalance:5000,accessMonths:12});assert.equal(x.monthsFunded,0);assert.equal(x.rows[1].shortfall,1200);assert.equal(x.rows[2].statutoryAvailable,3800);});
 test('accessible EPF funds spending after liquid assets',()=>{const x=drawdown({years:1,monthlyExpense:100,statutoryBalance:2000,assets:{bank:{balance:600}}});assert.equal(x.rows[1].statutoryAvailable,1400);assert.equal(x.shortfall,0);});
+
+test('pension begins after delay and increases annually',()=>{const x=drawdown({years:3,monthlyExpense:100,monthlyIncome:100,incomeStartMonths:12,incomeGrowth:10});assert.equal(x.rows[1].shortfall,1200);assert.equal(x.rows[2].shortfall,1200);assert.ok(Math.abs(x.rows[3].balances.bank-120)<1e-7);});

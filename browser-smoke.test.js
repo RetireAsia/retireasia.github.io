@@ -79,8 +79,11 @@ async function main(){
   assert.equal(await page.locator('#myAssetTotal').textContent(),baseline);
   await context.setOffline(false);
   await assertSinglePanel('sg','sgCalculator');
+  await page.locator('#sgMultiAssets [data-asset=bank][data-prop=balance]').fill('10000');
+  await page.locator('#sgMultiAssets [data-calc]').click();
+  await page.locator('#sgMultiAssets [data-return-graph] svg polyline').first().waitFor();
   await page.locator('#sgRetResult + [data-return-graph] svg polyline').first().waitFor();
-  await assertSinglePanel('id','idCalculator');await page.locator('#idSustainCalculate').click();await page.locator('#idSustainResult + [data-return-graph] svg polyline').first().waitFor();
+  await assertSinglePanel('id','idCalculator');await page.locator('#idMultiAssets [data-calc]').click();await page.locator('#idMultiAssets [data-return-graph] svg polyline').first().waitFor();await page.locator('#idSustainCalculate').click();await page.locator('#idSustainResult + [data-return-graph] svg polyline').first().waitFor();
   await assertSinglePanel('th','thCalculator');
 
   const th=page.frameLocator('#thFrame');
