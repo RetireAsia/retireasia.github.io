@@ -10,3 +10,5 @@ test('locked EPF cannot fund early spending',()=>{const x=drawdown({years:2,mont
 test('accessible EPF funds spending after liquid assets',()=>{const x=drawdown({years:1,monthlyExpense:100,statutoryBalance:2000,assets:{bank:{balance:600}}});assert.equal(x.rows[1].statutoryAvailable,1400);assert.equal(x.shortfall,0);});
 
 test('pension begins after delay and increases annually',()=>{const x=drawdown({years:3,monthlyExpense:100,monthlyIncome:100,incomeStartMonths:12,incomeGrowth:10});assert.equal(x.rows[1].shortfall,1200);assert.equal(x.rows[2].shortfall,1200);assert.ok(Math.abs(x.rows[3].balances.bank-120)<1e-7);});
+
+test('annual expense escalation matches annual pension escalation',()=>{const x=drawdown({years:2,monthlyExpense:100,monthlyIncome:100,inflation:10,incomeGrowth:10,annualExpenseSteps:true});assert.ok(x.shortfall<1e-7);});

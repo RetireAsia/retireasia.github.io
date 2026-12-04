@@ -83,7 +83,7 @@ async function main(){
   await page.locator('#sgMultiAssets [data-calc]').click();
   await page.locator('#sgMultiAssets [data-return-graph] svg polyline').first().waitFor();
   await page.locator('#sgRetResult + [data-return-graph] svg polyline').first().waitFor();
-  await assertSinglePanel('id','idCalculator');await page.locator('#idMultiAssets [data-calc]').click();await page.locator('#idMultiAssets [data-return-graph] svg polyline').first().waitFor();await page.locator('#idSustainCalculate').click();await page.locator('#idSustainResult + [data-return-graph] svg polyline').first().waitFor();
+  await assertSinglePanel('id','idCalculator');await page.locator('#idMultiAssets [data-calc]').click();await page.locator('#idMultiAssets [data-return-graph] svg').waitFor();assert.equal(await page.locator('#idMultiAssets [data-return-graph] svg polyline').count(),2);await page.locator('#idMultiAssets [data-asset=bank][data-prop=balance]').fill('100000000');await page.locator('#idMultiAssets [data-calc]').click();assert.match(await page.locator('#idMultiAssets [data-total]').textContent(),/100[.,]000[.,]000/);await page.locator('#idSustainCalculate').click();await page.locator('#idSustainResult + [data-return-graph] svg polyline').first().waitFor();
   await assertSinglePanel('th','thCalculator');
 
   const th=page.frameLocator('#thFrame');
