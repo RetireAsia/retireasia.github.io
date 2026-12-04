@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {projectWealth} from './wealth.mjs';
+test('four independent asset categories preserve legacy balances',()=>{const p={years:1,cash:{balance:100,addition:0,returnRate:0},investment:{balance:200,addition:0,returnRate:.1}};assert.equal(projectWealth(p).at(-1).total,320);const x=projectWealth({...p,unitTrust:{balance:100,addition:0,returnRate:.2},shares:{balance:100,addition:0,returnRate:-.1}}).at(-1);assert.ok(Math.abs(x.total-530)<1e-8);});
