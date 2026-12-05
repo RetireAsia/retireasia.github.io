@@ -55,7 +55,7 @@ async function main(){
 
   async function assertSinglePanel(value,expected){
    await page.locator('[data-choice="'+value+'"]').click();
-   const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#phCalculator,#vnCalculator,#hkCalculator,#twCalculator,#krCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
+   const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#phCalculator,#vnCalculator,#hkCalculator,#twCalculator,#krCalculator,#jpCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
    assert.deepEqual(visible,[expected],`one correct panel for ${value}`);
   }
   await assertSinglePanel('my','calculator');
@@ -236,6 +236,16 @@ async function main(){
   await tw.locator('#calculate').click();assert.equal(await tw.locator('#salary').inputValue(),'40,000');assert.equal(await tw.locator('#calculate').textContent(),'試算');
   await tw.locator('#reset').click();assert.equal(await tw.locator('#age').inputValue(),'40');
   await context.setOffline(false);
+  await assertSinglePanel('jp','jpCalculator');
+  const jp=page.frameLocator('#jpFrame');
+  await jp.locator('#age').waitFor();
+  await jp.locator('#bankBalance').fill('10000000');
+  await jp.locator('#calculate').click();
+  assert.ok(await jp.locator('#results').isVisible());
+  assert.equal(await jp.locator('[data-return-graph] svg polyline').count(),2);
+  await jp.locator('#language').click();
+  assert.equal(await jp.locator('#calculate').textContent(),'計算');
+  const jx=page.waitForEvent('download');await jp.locator('#excel').click();assert.ok(fs.statSync(await (await jx).path()).size>100);
   await assertSinglePanel('kr','krCalculator');
   const kr=page.frameLocator('#krFrame');
   await kr.locator('#age').waitFor();
@@ -257,7 +267,7 @@ async function main(){
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>/v1\.7\.0-multi-asset-jp/.test(k)),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>/v1\.7\.0-multi-asset-jp-integrated/.test(k)),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
@@ -268,7 +278,7 @@ async function main(){
   const widths=await mobileFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(widths.scroll<=widths.client+2,'Thailand page has no horizontal overflow at mobile width');
 
-  for(const [country,id,ready] of [['ph','phFrame','#longevity'],['vn','vnFrame','#results'],['hk','hkFrame','#age'],['tw','twFrame','#age'],['kr','krFrame','#age']]){await mobile.locator('[data-choice="'+country+'"]').click();await mobile.frameLocator('#'+id).locator(ready).waitFor();await mobile.waitForFunction(id=>{const f=document.getElementById(id),b=f.contentDocument?.body;return b&&f.clientHeight>=b.getBoundingClientRect().height-2;},id);assert.ok(await mobile.locator('#'+id).evaluate(f=>f.clientHeight>0));}
+  for(const [country,id,ready] of [['ph','phFrame','#longevity'],['vn','vnFrame','#results'],['hk','hkFrame','#age'],['tw','twFrame','#age'],['kr','krFrame','#age'],['jp','jpFrame','#age']]){await mobile.locator('[data-choice="'+country+'"]').click();await mobile.frameLocator('#'+id).locator(ready).waitFor();await mobile.waitForFunction(id=>{const f=document.getElementById(id),b=f.contentDocument?.body;return b&&f.clientHeight>=b.getBoundingClientRect().height-2;},id);assert.ok(await mobile.locator('#'+id).evaluate(f=>f.clientHeight>0));}
   // Android Chrome-style device emulation. This is a CI simulation, not a physical handset sign-off.
   const androidContext=await browser.newContext({...devices['Pixel 7'],acceptDownloads:true});
   const androidPage=await androidContext.newPage();

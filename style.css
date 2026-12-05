@@ -39,3 +39,5 @@ header:after{content:"";height:7px;margin-top:12px;border-radius:3px;background:
 :root[data-country="tw"]{--bg:#003399;--accent:#d71920;--hero:#eff6ff}
 
 :root[data-country="kr"]{--bg:#0047a0;--accent:#cd2e3a;--hero:#eff6ff}
+
+:root[data-country="jp"]{--bg:#bc002d;--accent:#a00026;--hero:#fff1f3}
