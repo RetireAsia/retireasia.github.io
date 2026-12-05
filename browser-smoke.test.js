@@ -274,7 +274,7 @@ async function main(){
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>/v1\.7\.0-multi-asset-jp-integrated-audit2/.test(k)),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>/v1\.7\.0-multi-asset-jp-integrated-audit3/.test(k)),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
@@ -295,7 +295,7 @@ async function main(){
   for(const [country,id] of [['ph','phFrame'],['vn','vnFrame'],['hk','hkFrame'],['tw','twFrame'],['kr','krFrame'],['jp','jpFrame']]){
     await mobile.locator('[data-choice="'+country+'"]').click();
     const w=await mobile.frameLocator('#'+id).locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
-    assert.ok(w.scroll<=w.client+2,country+' calculator has no mobile horizontal overflow');
+    assert.ok(w.scroll<=w.client+2,country+' calculator has no mobile horizontal overflow: '+JSON.stringify(w));
   }
   // Android Chrome-style device emulation. This is a CI simulation, not a physical handset sign-off.
   const androidContext=await browser.newContext({...devices['Pixel 7'],acceptDownloads:true});
