@@ -38,8 +38,8 @@
 
       if (data.type === 'retireasia:thailand-frame-height') {
         if (typeof data.height !== 'number' || !Number.isFinite(data.height)) return;
-        const height = Math.max(1400, Math.min(10000, Math.ceil(data.height)));
-        target.style.height = height + 'px';
+        const height = Math.max(1400, Math.min(30000, Math.ceil(data.height)));
+        if (target.style.height !== height + 'px') target.style.height = height + 'px';
         return;
       }
 

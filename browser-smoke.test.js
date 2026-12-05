@@ -274,7 +274,7 @@ async function main(){
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>/v2\.0\.1/.test(k)),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>/v2\.0\.2/.test(k)),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
@@ -284,6 +284,20 @@ async function main(){
   await mobileFrame.locator('#title').waitFor();
   const widths=await mobileFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(widths.scroll<=widths.client+2,'Thailand page has no horizontal overflow at mobile width');
+  await mobileFrame.locator('#calc').click();
+  await mobileFrame.locator('main.wrap').evaluate(el=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const checkThailandHeight=async()=>{
+    const contentHeight=await mobileFrame.locator('main.wrap').evaluate(el=>Math.ceil(el.getBoundingClientRect().height));
+    await mobile.waitForFunction(h=>Math.abs(document.getElementById('thFrame').clientHeight-h)<=6,contentHeight);
+    const child=await mobileFrame.locator('html').evaluate(el=>({overflow:getComputedStyle(el).overflowY,scroll:el.scrollHeight,client:el.clientHeight}));
+    assert.equal(child.overflow,'hidden','Thailand vertical scrolling belongs to parent');
+    assert.ok(child.scroll<=child.client+6,'Thailand content fits its iframe');
+  };
+  await checkThailandHeight();
+  await mobileFrame.locator('#lang').click();
+  await checkThailandHeight();
+  await mobileFrame.locator('#lang').click();
+  await checkThailandHeight();
 
   for(const [country,id,ready] of [['ph','phFrame','#longevity'],['vn','vnFrame','#results'],['hk','hkFrame','#age'],['tw','twFrame','#age'],['kr','krFrame','#age'],['jp','jpFrame','#age']]){await mobile.locator('[data-choice="'+country+'"]').click();await mobile.frameLocator('#'+id).locator(ready).waitFor();await mobile.waitForFunction(id=>{const f=document.getElementById(id),b=f.contentDocument?.body;return b&&f.clientHeight>=b.getBoundingClientRect().height-2;},id);assert.ok(await mobile.locator('#'+id).evaluate(f=>f.clientHeight>0));}
   for(const [country,id] of [['my','calculator'],['sg','sgCalculator'],['id','idCalculator']]){
