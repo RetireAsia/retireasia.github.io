@@ -246,6 +246,13 @@ async function main(){
   await jp.locator('#language').click();
   assert.equal(await jp.locator('#calculate').textContent(),'計算');
   const jx=page.waitForEvent('download');await jp.locator('#excel').click();assert.ok(fs.statSync(await (await jx).path()).size>100);
+  const jc=page.waitForEvent('download');await jp.locator('#csv').click();assert.ok(fs.statSync(await (await jc).path()).size>100,'Japan CSV nonempty');
+  await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
+  await jp.locator('#calculate').click();
+  assert.equal(await jp.locator('#calculate').textContent(),'計算');
+  assert.equal(Number((await jp.locator('#bankBalance').inputValue()).replaceAll(',','')),10000000);
+  assert.ok(await jp.locator('#results').isVisible(),'Japan calculates offline');
+  await context.setOffline(false);
   await assertSinglePanel('kr','krCalculator');
   const kr=page.frameLocator('#krFrame');
   await kr.locator('#age').waitFor();
@@ -279,6 +286,17 @@ async function main(){
   assert.ok(widths.scroll<=widths.client+2,'Thailand page has no horizontal overflow at mobile width');
 
   for(const [country,id,ready] of [['ph','phFrame','#longevity'],['vn','vnFrame','#results'],['hk','hkFrame','#age'],['tw','twFrame','#age'],['kr','krFrame','#age'],['jp','jpFrame','#age']]){await mobile.locator('[data-choice="'+country+'"]').click();await mobile.frameLocator('#'+id).locator(ready).waitFor();await mobile.waitForFunction(id=>{const f=document.getElementById(id),b=f.contentDocument?.body;return b&&f.clientHeight>=b.getBoundingClientRect().height-2;},id);assert.ok(await mobile.locator('#'+id).evaluate(f=>f.clientHeight>0));}
+  for(const [country,id] of [['my','calculator'],['sg','sgCalculator'],['id','idCalculator']]){
+    await mobile.locator('[data-choice="'+country+'"]').click();
+    await mobile.locator('#'+id).waitFor({state:'visible'});
+    const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
+    assert.ok(w.scroll<=w.client+2,country+' shell has no mobile horizontal overflow');
+  }
+  for(const [country,id] of [['ph','phFrame'],['vn','vnFrame'],['hk','hkFrame'],['tw','twFrame'],['kr','krFrame'],['jp','jpFrame']]){
+    await mobile.locator('[data-choice="'+country+'"]').click();
+    const w=await mobile.frameLocator('#'+id).locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
+    assert.ok(w.scroll<=w.client+2,country+' calculator has no mobile horizontal overflow');
+  }
   // Android Chrome-style device emulation. This is a CI simulation, not a physical handset sign-off.
   const androidContext=await browser.newContext({...devices['Pixel 7'],acceptDownloads:true});
   const androidPage=await androidContext.newPage();
