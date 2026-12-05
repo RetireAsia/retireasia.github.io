@@ -6,7 +6,7 @@ import {projectRetirement} from './ph-retirement.mjs';
 export function dashboard(x){
  const {profile,salary,age,retire,expense,capital,monthly,rate,inflation,pension,amc,service,option,statutory}=x;
  if(!['private','government','self','ofw'].includes(profile)||![salary,age,retire,expense,capital,monthly,rate,inflation,pension,amc,service,statutory].every(Number.isFinite)||age<18||retire<age||retire>=95||[salary,expense,capital,monthly,pension,statutory].some(n=>n<0))throw Error('Invalid inputs');
- const wealth=projectWealth([{id:'personal',type:'investment',balance:capital,monthly,annualReturn:rate}],retire-age).net;
+ const wealth=projectWealth([{id:'personal',type:'investment',balance:capital,monthly,annualReturn:rate},...['bank','unitTrust','shares'].map(id=>({id,type:'investment',balance:x[id+'Balance']??0,monthly:x[id+'Monthly']??0,annualReturn:x[id+'Rate']??0}))],retire-age).net;
  const g=profile==='government'?gsis({amc,months:service*12,age:retire,option}):null;
  const auto=profile==='private'&&x.autoSSS===1;
  const sss=auto?basePension({amsc:x.sssAMSC,service:x.sssYears,months:x.sssMonths,age:retire}):null;

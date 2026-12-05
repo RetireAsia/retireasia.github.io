@@ -1,0 +1,82 @@
+name: Taiwan integrated regression
+
+on:
+  push:
+    branches: [taiwan-v160-development]
+
+permissions:
+  contents: read
+
+jobs:
+  integrated-beta:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Chromium for browser acceptance
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Malaysia regression
+        run: node test.js
+      - name: Singapore regression
+        run: |
+          node cpf-independent.test.js
+          node cpf.test.js
+          node sg-sustain.test.js
+      - name: Indonesia regression
+        run: node bpjs.test.js
+      - name: Analytics and formatting regression
+        run: |
+          node analytics.test.js
+          node number-format.test.js
+      - name: Four-country shell quality regression
+        run: node quality.test.js
+      - name: MY / SG / ID / TH country routing regression
+        run: node country-routing.test.js
+      - name: Offline precache manifest regression
+        run: node offline-manifest.test.js
+      - name: Thailand projection regression
+        run: node thailand/integration-smoke.test.js
+      - name: Thailand iframe security regression
+        run: node thailand/parent-frame-bridge.test.js
+      - name: Philippines standalone regression
+        run: node --test philippines/*.test.mjs
+      - name: Vietnam standalone regression
+        run: node --test vietnam/*.test.mjs
+      - name: Hong Kong standalone regression
+        run: node --test hong-kong/*.test.mjs
+      - name: Taiwan standalone regression
+        run: node --test taiwan/*.test.mjs
+      - name: All JavaScript syntax checks
+        run: find . -name '*.js' -not -path './.git/*' -print0 | xargs -0 -n1 node --check
+      - name: Install HTML validation dependency
+        run: python -m pip install beautifulsoup4
+      - name: Thailand HTML and bilingual static checks
+        run: python thailand/th21-22.test.py
+      - name: Integrated Chromium browser acceptance
+        run: node browser-smoke.test.js
+      - name: Independent XLSX workbook validation
+        run: |
+          python -m pip install openpyxl
+          python thailand/xlsx-validate.py
+          python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-ph-forecast.xlsx'); assert w.active.max_row > 1"
+          python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-vn.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
+          python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-hk.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
+          python -c "import openpyxl; w=openpyxl.load_workbook('/tmp/retireasia-tw.xlsx'); assert w.active.max_row > 1 and isinstance(w.active['B2'].value,(int,float))"
+      - name: Package isolated Taiwan beta preview (no deployment)
+        run: tar --exclude='.git' --exclude='node_modules' -czf /tmp/retireasia-taiwan-v160-preview.tar.gz .
+      - name: Upload isolated Taiwan beta preview package
+        uses: actions/upload-artifact@v4
+        with:
+          name: taiwan-v160-preview
+          path: /tmp/retireasia-taiwan-v160-preview.tar.gz
+          retention-days: 14

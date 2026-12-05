@@ -1,0 +1,3 @@
+import {annualDC} from './pension.mjs';
+export {projectAsset} from '../hong-kong/wealth.mjs';
+export function projectDC({balance,annualWages,growth=0,annualReturn=0,years}){if(![balance,annualWages,growth,annualReturn,years].every(Number.isFinite)||balance<0||annualWages<0||growth<=-100||annualReturn<=-100||!Number.isInteger(years)||years<0||years>70)throw Error('inputs');let contributions=0,w=annualWages;const rows=[{year:0,balance,contributions}];for(let y=1;y<=years;y++){const deposit=annualDC(w);balance=balance*(1+annualReturn/100)+deposit;contributions+=deposit;if(!Number.isFinite(balance)||!Number.isFinite(contributions))throw Error('overflow');rows.push({year:y,balance,contributions});w*=1+growth/100;}return {balance,contributions,rows};}
