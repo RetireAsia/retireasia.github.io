@@ -12,3 +12,6 @@ test('accessible EPF funds spending after liquid assets',()=>{const x=drawdown({
 test('pension begins after delay and increases annually',()=>{const x=drawdown({years:3,monthlyExpense:100,monthlyIncome:100,incomeStartMonths:12,incomeGrowth:10});assert.equal(x.rows[1].shortfall,1200);assert.equal(x.rows[2].shortfall,1200);assert.ok(Math.abs(x.rows[3].balances.bank-120)<1e-7);});
 
 test('annual expense escalation matches annual pension escalation',()=>{const x=drawdown({years:2,monthlyExpense:100,monthlyIncome:100,inflation:10,incomeGrowth:10,annualExpenseSteps:true});assert.ok(x.shortfall<1e-7);});
+
+test('four assets and statutory balance reconcile',()=>{const x=drawdown({years:1,monthlyExpense:100,assets:{bank:{balance:300},unitTrust:{balance:400},shares:{balance:500},otherLiquid:{balance:600}},statutoryBalance:1000,accessMonths:12});assert.equal(x.rows[0].total,2800);assert.equal(x.rows[0].accessible,1800);assert.equal(x.rows[1].total,1600);assert.equal(x.rows[1].accessible,1600);assert.equal(x.shortfall,0);});
+test('other income before pension in both scenarios',()=>{const x=compareDrawdown({years:2,monthlyExpense:100,monthlyIncome:80,otherIncome:20,incomeStartMonths:12});for(const s of [x.withReturn,x.withoutReturn]){assert.equal(s.rows[1].shortfall,960);assert.equal(s.rows[2].shortfall,960);}});
