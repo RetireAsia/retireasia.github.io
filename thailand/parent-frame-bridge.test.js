@@ -54,12 +54,12 @@ send(trustedWindow, { type: 'retireasia:thailand-frame-height', height: 2100.2 }
 assert.equal(target.style.height, '2101px', 'round fractional heights up');
 send(trustedWindow, { type: 'retireasia:thailand-frame-height', height: 100 });
 assert.equal(target.style.height, '1400px', 'clamp too-small heights');
-send(trustedWindow, { type: 'retireasia:thailand-frame-height', height: 12000 });
-assert.equal(target.style.height, '10000px', 'clamp too-large heights');
+send(trustedWindow, { type: 'retireasia:thailand-frame-height', height: 40000 });
+assert.equal(target.style.height, '30000px', 'clamp too-large heights');
 send(trustedWindow, { type: 'retireasia:thailand-frame-height', height: 1400 });
 assert.equal(target.style.height, '1400px', 'accept minimum boundary');
-send(trustedWindow, { type: 'retireasia:thailand-frame-height', height: 10000 });
-assert.equal(target.style.height, '10000px', 'accept maximum boundary');
+send(trustedWindow, { type: 'retireasia:thailand-frame-height', height: 30000 });
+assert.equal(target.style.height, '30000px', 'accept maximum boundary');
 
 send(otherWindow, { type: 'retireasia:thailand-analytics', event: 'calculation_completed' });
 assert.equal(analyticsCalls.length, 0, 'reject analytics from another window');

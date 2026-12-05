@@ -28,7 +28,7 @@
       const source=await response.text();
       const doc=new host.DOMParser().parseFromString(source,'text/html');
       const scripts=Array.from(doc.querySelectorAll('script[src]'));
-      for(const script of scripts){
+      await Promise.all(scripts.map(async script=>{
         const url=new URL(script.getAttribute('src'),pageUrl);
         const filename=url.pathname.split('/').pop();
         if(url.origin!==host.location.origin||url.pathname!==new URL(filename,pageUrl).pathname||!ALLOWED_SCRIPTS.has(filename)){
@@ -39,7 +39,7 @@
         const code=await asset.text();
         script.removeAttribute('src');
         script.textContent=code;
-      }
+      }));
       return '<!doctype html>'+doc.documentElement.outerHTML;
     }
 
