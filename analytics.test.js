@@ -18,7 +18,7 @@ const {installThailandFrameHeightBridge}=require('./thailand/parent-frame-bridge
 const analyticsSource=fs.readFileSync(path.join(__dirname,'analytics.js'),'utf8');
 function browserAudit({consent='no',pathname='/',dnt='0',gpc=false,online=true}={}){
  const calls=[],toggle={},status={},saved=new Map([['retireasia-analytics-consent-v1',consent]]);
- const host={URL,RetireAnalyticsConfig:{websiteId:id},navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,onLine:online},location:{hostname:'retireasia.github.io',pathname},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{referrer:'https://www.google.com/search?q=private-financial-input',getElementById:k=>k==='analyticsConsent'?toggle:status,querySelectorAll:()=>[]},matchMedia:()=>({matches:true}),fetch:(url,opts)=>{calls.push({url,opts});return Promise.resolve();}};
+ const host={URL,URLSearchParams,RetireAnalyticsConfig:{websiteId:id},navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,onLine:online},location:{hostname:'retireasia.github.io',pathname},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{referrer:'https://www.google.com/search?q=private-financial-input',getElementById:k=>k==='analyticsConsent'?toggle:status,querySelectorAll:()=>[]},matchMedia:()=>({matches:true}),fetch:(url,opts)=>{calls.push({url,opts});return Promise.resolve();}};
  vm.runInNewContext(analyticsSource,host);
  const trusted={},foreign={};let listener;
  host.addEventListener=(type,fn)=>{listener=fn;};host.removeEventListener=()=>{listener=null;};
