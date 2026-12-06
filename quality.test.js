@@ -14,9 +14,11 @@ assert.match(css,/\.scroll\{overflow-x:auto\}/,'Forecast table horizontal scroll
 assert.match(idjs,/retireasia-id-v1/,'Indonesia storage namespace missing');
 assert.match(idjs,/jhtPreviouslyClaimed/,'Partial claim state persistence missing');
 assert.match(idjs,/idSustainExport/,'Sustainability export missing');
-assert.match(idjs,/\\uFEFF/,'CSV UTF-8 BOM missing');
-assert.match(idjs,/replace\(\/"\/g,'""'\)/,'CSV quote escaping missing');
-assert.match(idjs,/toFixed\(2\)/,'Two-decimal CSV output missing');
+const exportCSV=require('./excel-export.js').csv;
+assert.match(idjs,/RetireExcel\.csv\(/);
+const csv=exportCSV(['Year','Amount','Label'],[[2026,1234567.8,'A "quote"']]);
+assert.equal(csv.charCodeAt(0),0xFEFF);
+assert.equal(csv.slice(1),'"Year","Amount","Label"\r\n"2026","1,234,567.80","A ""quote"""');
 assert.match(idjs,/function setLanguage\(id\)/,'Indonesia language toggle missing');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 assert.equal(ids.length,new Set(ids).size,'Duplicate HTML IDs detected');
