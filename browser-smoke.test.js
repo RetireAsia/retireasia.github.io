@@ -326,13 +326,13 @@ async function main(){
     assert.ok(w.scroll<=w.client+2,country+' calculator has no mobile horizontal overflow: '+JSON.stringify(w));
   }
   // Explicit opt-in scenarios in every newly integrated market; no public analytics in local CI.
-  for(const [market,frameId,prefix,button] of [['hk','hkFrame','','#calculate'],['kr','krFrame','','#calculate'],['vn','vnFrame','','#calculate'],['jp','jpFrame','','#calculate'],['ph','phFrame','ph_longevity_','#longevity button[type="submit"]'],['th','thFrame','th_main_','#drawcalc']]){
+  for(const [market,frameId,prefix,button] of [['hk','hkFrame','','#calculate'],['kr','krFrame','','#calculate'],['vn','vnFrame','','#calculate'],['jp','jpFrame','','#calculate'],['ph','phFrame','ph_longevity_','#longevity button'],['th','thFrame','th_main_','#drawcalc']]){
     await page.locator('[data-choice="'+market+'"]').click();const f=page.frameLocator('#'+frameId);
     await f.locator('#'+prefix+'healthcareTitle').waitFor();await f.locator('#'+prefix+'healthcareTitle').click();
     await f.locator('#'+prefix+'healthcareEnabled').check();await f.locator('#'+prefix+'care_medical').fill('100');
     assert.equal(await f.locator('#'+prefix+'healthcareFields input').count(),11);
     await f.locator(button).click();
-    const comparison=market==='ph'?'#phCareComparison':market==='th'?'#th_main_healthcare': '#careComparison';
+    const comparison=market==='ph'?'#phCareComparison':market==='th'?'#thCareComparison': '#careComparison';
     await f.locator(comparison).waitFor({state:'visible'});
     await f.locator('#'+prefix+'healthcareEnabled').uncheck();await f.locator(button).click();
   }
@@ -340,7 +340,7 @@ async function main(){
     await page.locator('[data-choice="'+market+'"]').click();await page.locator('#'+prefix+'healthcareTitle').click();await page.locator('#'+prefix+'healthcareEnabled').check();
     await page.locator('#'+prefix+'care_medical').fill('100');
     assert.ok(await page.locator('#'+prefix+'healthcareFields input').count()>=11);
-    if(button)await page.locator(button).click();
+    if(button)await page.locator(button).click();await page.locator(market==='sg'?'#sgCareComparison':market==='id'?'#idCareComparison':'#myCareGraph').waitFor({state:'visible'});
     await page.locator('#'+prefix+'healthcareEnabled').uncheck();if(button)await page.locator(button).click();
   }
   // Android Chrome-style device emulation. This is a CI simulation, not a physical handset sign-off.
