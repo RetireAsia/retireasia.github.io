@@ -16,9 +16,9 @@ console.log('Thailand analytics privacy and consent checks passed: 21 assertions
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const {installThailandFrameHeightBridge}=require('./thailand/parent-frame-bridge');
 const analyticsSource=fs.readFileSync(path.join(__dirname,'analytics.js'),'utf8');
-function browserAudit({consent='no',pathname='/',dnt='0',gpc=false,online=true}={}){
+function browserAudit({consent='no',pathname='/',dnt='0',gpc=false,online=true,market}={}){
  const calls=[],toggle={},status={},saved=new Map([['retireasia-analytics-consent-v1',consent]]);
- const host={URL,URLSearchParams,RetireAnalyticsConfig:{websiteId:id},navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,onLine:online},location:{hostname:'retireasia.github.io',pathname},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{referrer:'https://www.google.com/search?q=private-financial-input',getElementById:k=>k==='analyticsConsent'?toggle:status,querySelectorAll:()=>[]},matchMedia:()=>({matches:true}),fetch:(url,opts)=>{calls.push({url,opts});return Promise.resolve();}};
+ const host={URL,URLSearchParams,RetireAnalyticsConfig:{websiteId:id},navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,onLine:online},location:{hostname:'retireasia.github.io',pathname},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{referrer:'https://www.google.com/search?q=private-financial-input',getElementById:k=>k==='analyticsConsent'?toggle:k==='country'?{value:market}:status,querySelectorAll:()=>[]},matchMedia:()=>({matches:true}),fetch:(url,opts)=>{calls.push({url,opts});return Promise.resolve();}};
  vm.runInNewContext(analyticsSource,host);
  const trusted={},foreign={};let listener;
  host.addEventListener=(type,fn)=>{listener=fn;};host.removeEventListener=()=>{listener=null;};
@@ -40,3 +40,8 @@ assert.ok(!/987654321|private@example|private-financial-input/.test(request.opts
 const {website,...eventPayload}=posted.payload;assert.ok(!JSON.stringify(eventPayload).includes('123456789'),'salary not forwarded');
 b.toggle.checked=false;b.toggle.onchange();b.send();assert.equal(b.calls.length,2,'revocation stops subsequent requests');b.cleanup();
 console.log('TH56 browser-mode bridge-to-network privacy regression passed');
+
+const direct=browserAudit({consent:'yes',market:'jp'});assert.equal(direct.calls.length,2);assert.equal(JSON.parse(direct.calls[1].opts.body).payload.data.country,'jp');direct.cleanup();
+const delayed=browserAudit({market:'sg'});assert.equal(delayed.calls.length,0);delayed.toggle.checked=true;delayed.toggle.onchange();assert.equal(delayed.calls.length,2);assert.equal(JSON.parse(delayed.calls[1].opts.body).payload.data.country,'sg');delayed.toggle.checked=false;delayed.toggle.onchange();delayed.toggle.checked=true;delayed.toggle.onchange();assert.equal(delayed.calls.length,2);delayed.cleanup();
+const blocked=browserAudit({consent:'yes',market:'kr',gpc:true});assert.equal(blocked.calls.length,0);blocked.cleanup();
+console.log('Initial and restored market selection consent tests passed');
