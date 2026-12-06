@@ -94,6 +94,7 @@ function setLanguage() {
   $('thCsv').textContent=c.csvExport; $('thExcel').textContent=c.excelExport;
   $('lang').textContent = thai?'English':'ภาษาไทย';
   document.documentElement.lang = thai?'th':'en';
+  if(window.parent!==window)window.parent.postMessage({type:'retireasia:thailand-language',lang:document.documentElement.lang},'*');
   render();
 }
 $('lang').addEventListener('click',setLanguage);
