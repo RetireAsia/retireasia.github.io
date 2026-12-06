@@ -8,11 +8,12 @@ const jpRetirementAge=retirementAge(year);const contributionPaused=m<gapMonthsPe
 if(attainedAge<jpRetirementAge){const jpGain=jp*((1+jpReturn/100)**(1/12)-1);jp+=jpGain;pi+=jpGain;if(!contributionPaused){jp+=base*.03;pe+=base*.01;pr+=base*.02;weighted=weighted*(1+indexation/100)**(1/12)+base;n++;}}else{eligible=true;}}
 const avg=n?weighted/n:0,raw=.01*n/12*avg,scale=(1+benefitGrowth/100)**(y+1);const pension=eligible&&n>=180?Math.max(411400*scale,Math.min(4932300*scale,raw)):0;rows.push({year,age:age+y+1,birthMonth,jht,je,jr,ji,jp,pe,pr,pi,months:n,average:avg,pension,lump:eligible&&n<180?jp:0,eligible});}return rows;}
 
-function retirementSustainability({savings,monthlyExpense,monthlyPension=0,annualInflation=0,annualReturn=0,years=40}){
+function retirementSustainability({savings,monthlyExpense,monthlyPension=0,annualInflation=0,annualReturn=0,years=40,healthcare=null,retirementAge=60}){
  const vals=[savings,monthlyExpense,monthlyPension,annualInflation,annualReturn,years];
  if(!vals.every(Number.isFinite)||savings<0||monthlyExpense<0||monthlyPension<0||annualInflation<0||annualInflation>30||annualReturn<0||annualReturn>30||!Number.isInteger(years)||years<1||years>80)throw Error('Invalid retirement sustainability inputs.');
+ const api=healthcare?(typeof module!=='undefined'?require('./shared/healthcare-classic.js'):root.RetireHealthcare):null,care=api?api.validateHealthcare(healthcare):null;if(care&&(!Number.isFinite(retirementAge)||retirementAge<18||retirementAge>100))throw Error('Invalid retirement age');
  let balance=savings,depletedAt=null;const rows=[];
- for(let m=1;m<=years*12;m++){const inflation=(1+annualInflation/100)**((m-1)/12);const expense=monthlyExpense*inflation;const pension=monthlyPension*inflation;const investmentGain=balance*((1+annualReturn/100)**(1/12)-1);balance=Math.max(0,balance+investmentGain+pension-expense);if(balance===0&&depletedAt===null)depletedAt=m; if(m%12===0)rows.push({year:m/12,balance,annualExpense:expense*12,annualPension:pension*12,annualShortfall:Math.max(0,expense-pension)*12});}
+ for(let m=1;m<=years*12;m++){const inflation=(1+annualInflation/100)**((m-1)/12);const h=care?api.healthcareMonth(care,retirementAge,m-1):null;const expense=monthlyExpense*inflation+(h?h.medical+h.premiums+h.care-h.benefits:0);const pension=monthlyPension*inflation;const investmentGain=balance*((1+annualReturn/100)**(1/12)-1);balance=Math.max(0,balance+investmentGain+pension-expense);if(balance===0&&depletedAt===null)depletedAt=m; if(m%12===0)rows.push({year:m/12,balance,annualExpense:expense*12,annualPension:pension*12,annualShortfall:Math.max(0,expense-pension)*12});}
  return {rows,depletedAtMonths:depletedAt,depletedAtYears:depletedAt===null?null:depletedAt/12,endingBalance:balance};
 }
 function jhtPartialClaim({balance,membershipMonths,claimType,previouslyClaimed=false}){
