@@ -233,6 +233,19 @@ async function main(){
   await tw.locator('#language').click();await page.locator('#contact h2').filter({hasText:'聯絡我們'}).waitFor();assert.match(await page.locator('.analytics-strip label').textContent(),/允許選用/);assert.equal(await page.locator('.subscribe-link').textContent(),'訂閱');assert.equal(await page.locator('#analyticsConsent').isChecked(),false);assert.equal(await tw.locator('#calculate').textContent(),'試算');
   const tx=page.waitForEvent('download');await tw.locator('#excel').click();fs.copyFileSync(await (await tx).path(),'/tmp/retireasia-tw.xlsx');
   const tc=page.waitForEvent('download');await tw.locator('#csv').click();assert.ok(fs.statSync(await (await tc).path()).size>100);
+  assert.equal(await tw.locator('#healthcareEnabled').isChecked(),false);
+  await tw.locator('#healthcareTitle').click();await tw.locator('#healthcareEnabled').check();
+  await tw.locator('#medical').fill('2,000');await tw.locator('#medicalPremium').fill('3,000');
+  await tw.locator('#careCost').fill('30,000');await tw.locator('#careBenefit').fill('10,000');
+  await tw.locator('#calculate').click();
+  assert.ok(await tw.locator('#careComparison').isVisible());
+  assert.equal(await tw.locator('#careComparison [data-return-graph] svg polyline').count(),2);
+  assert.match(await tw.locator('#careSummary').textContent(),/累計醫療及保費/);
+  const careCsv=page.waitForEvent('download');await tw.locator('#csv').click();
+  assert.match(fs.readFileSync(await (await careCsv).path(),'utf8'),/累計長照給付/);
+  await tw.locator('#healthcareEnabled').uncheck();await tw.locator('#calculate').click();
+  assert.equal(await tw.locator('#careComparison').isVisible(),false);
+
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
   await tw.locator('#calculate').click();assert.equal(await tw.locator('#salary').inputValue(),'40,000');assert.equal(await tw.locator('#calculate').textContent(),'試算');
   await tw.locator('#reset').click();assert.equal(await tw.locator('#age').inputValue(),'40');
