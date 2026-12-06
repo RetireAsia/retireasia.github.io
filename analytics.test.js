@@ -17,19 +17,19 @@ const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const {installThailandFrameHeightBridge}=require('./thailand/parent-frame-bridge');
 const analyticsSource=fs.readFileSync(path.join(__dirname,'analytics.js'),'utf8');
 function browserAudit({consent='no',pathname='/',dnt='0',gpc=false,online=true,market}={}){
- const calls=[],toggle={},status={},saved=new Map([['retireasia-analytics-consent-v1',consent]]);
+ const calls=[],toggle={},status={dataset:{}},saved=new Map([['retireasia-analytics-consent-v1',consent]]);
  const host={URL,URLSearchParams,RetireAnalyticsConfig:{websiteId:id},navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,onLine:online},location:{hostname:'retireasia.github.io',pathname},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{referrer:'https://www.google.com/search?q=private-financial-input',getElementById:k=>k==='analyticsConsent'?toggle:k==='country'?{value:market}:status,querySelectorAll:()=>[]},matchMedia:()=>({matches:true}),fetch:(url,opts)=>{calls.push({url,opts});return Promise.resolve();}};
  vm.runInNewContext(analyticsSource,host);
  const trusted={},foreign={};let listener;
  host.addEventListener=(type,fn)=>{listener=fn;};host.removeEventListener=()=>{listener=null;};
  const cleanup=installThailandFrameHeightBridge({frame:{contentWindow:trusted},target:{style:{}},host});
  function send(source=trusted,event='calculation_completed'){listener({source,data:{type:'retireasia:thailand-analytics',event,salary:123456789,balance:987654321,metadata:{email:'private@example.test'}}});}
- return {calls,toggle,send,trusted,foreign,cleanup};
+ return {calls,toggle,status,send,trusted,foreign,cleanup};
 }
 for(const options of [{},{consent:'yes',dnt:'1'},{consent:'yes',gpc:true},{consent:'yes',online:false},{consent:'yes',pathname:'/beta/'}]){
  const b=browserAudit(options);b.send();assert.equal(b.calls.length,0,'blocked context must send no telemetry');b.cleanup();
 }
-const b=browserAudit({consent:'yes'});assert.equal(b.calls.length,1,'consented production visit');
+const b=browserAudit({consent:'yes'});assert.equal(b.calls.length,1,'consented production visit');assert.equal(b.status.dataset.state,'enabled');
 b.send(b.foreign);b.send(b.trusted,'salary_123456789');assert.equal(b.calls.length,1,'reject foreign and unapproved events');
 b.send();assert.equal(b.calls.length,2,'consented approved event');
 const request=b.calls[1];assert.equal(request.url,'https://gateway.umami.is/api/send');assert.equal(request.opts.credentials,'omit');assert.equal(request.opts.referrerPolicy,'no-referrer');
@@ -38,7 +38,7 @@ assert.deepEqual(posted,{type:'event',payload:{website:id,hostname:'retireasia.g
 assert.ok(!/987654321|private@example|private-financial-input/.test(request.opts.body),'financial input, identity and referrer query never forwarded');
 // The fixture website UUID itself contains 123456789; inspect payload excluding that fixed identifier.
 const {website,...eventPayload}=posted.payload;assert.ok(!JSON.stringify(eventPayload).includes('123456789'),'salary not forwarded');
-b.toggle.checked=false;b.toggle.onchange();b.send();assert.equal(b.calls.length,2,'revocation stops subsequent requests');b.cleanup();
+b.toggle.checked=false;b.toggle.onchange();b.send();assert.equal(b.calls.length,2,'revocation stops subsequent requests');assert.equal(b.status.dataset.state,'disabled');b.cleanup();
 console.log('TH56 browser-mode bridge-to-network privacy regression passed');
 
 const direct=browserAudit({consent:'yes',market:'jp'});assert.equal(direct.calls.length,2);assert.equal(JSON.parse(direct.calls[1].opts.body).payload.data.country,'jp');direct.cleanup();
