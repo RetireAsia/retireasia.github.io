@@ -233,6 +233,19 @@ async function main(){
   await tw.locator('#language').click();await page.locator('#contact h2').filter({hasText:'聯絡我們'}).waitFor();assert.match(await page.locator('.analytics-strip label').textContent(),/允許選用/);assert.equal(await page.locator('.subscribe-link').textContent(),'訂閱');assert.equal(await page.locator('#analyticsConsent').isChecked(),false);assert.equal(await tw.locator('#calculate').textContent(),'試算');
   const tx=page.waitForEvent('download');await tw.locator('#excel').click();fs.copyFileSync(await (await tx).path(),'/tmp/retireasia-tw.xlsx');
   const tc=page.waitForEvent('download');await tw.locator('#csv').click();assert.ok(fs.statSync(await (await tc).path()).size>100);
+  assert.equal(await tw.locator('#healthcareEnabled').isChecked(),false);
+  await tw.locator('#healthcareTitle').click();await tw.locator('#healthcareEnabled').check();
+  await tw.locator('#medical').fill('2,000');await tw.locator('#medicalPremium').fill('3,000');
+  await tw.locator('#careCost').fill('30,000');await tw.locator('#careBenefit').fill('10,000');
+  await tw.locator('#calculate').click();
+  assert.ok(await tw.locator('#careComparison').isVisible());
+  assert.equal(await tw.locator('#careComparison [data-return-graph] svg polyline').count(),2);
+  assert.match(await tw.locator('#careSummary').textContent(),/累計醫療及保費/);
+  const careCsv=page.waitForEvent('download');await tw.locator('#csv').click();
+  assert.match(fs.readFileSync(await (await careCsv).path(),'utf8'),/累計長照給付/);
+  await tw.locator('#healthcareEnabled').uncheck();await tw.locator('#calculate').click();
+  assert.equal(await tw.locator('#careComparison').isVisible(),false);
+
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
   await tw.locator('#calculate').click();assert.equal(await tw.locator('#salary').inputValue(),'40,000');assert.equal(await tw.locator('#calculate').textContent(),'試算');
   await tw.locator('#reset').click();assert.equal(await tw.locator('#age').inputValue(),'40');
@@ -275,7 +288,7 @@ async function main(){
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>/v2\.2\.1/.test(k)),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>/v2\.3\.0/.test(k)),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
@@ -311,6 +324,24 @@ async function main(){
     await mobile.locator('[data-choice="'+country+'"]').click();
     const w=await mobile.frameLocator('#'+id).locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
     assert.ok(w.scroll<=w.client+2,country+' calculator has no mobile horizontal overflow: '+JSON.stringify(w));
+  }
+  // Explicit opt-in scenarios in every newly integrated market; no public analytics in local CI.
+  for(const [market,frameId,prefix,button] of [['hk','hkFrame','','#calculate'],['kr','krFrame','','#calculate'],['vn','vnFrame','','#calculate'],['jp','jpFrame','','#calculate'],['ph','phFrame','ph_longevity_','#longevity button'],['th','thFrame','th_main_','#drawcalc']]){
+    await page.locator('[data-choice="'+market+'"]').click();const f=page.frameLocator('#'+frameId);
+    await f.locator('#'+prefix+'healthcareTitle').waitFor();await f.locator('#'+prefix+'healthcareTitle').click();
+    await f.locator('#'+prefix+'healthcareEnabled').check();await f.locator('#'+prefix+'care_medical').fill('100');
+    assert.equal(await f.locator('#'+prefix+'healthcareFields input').count(),11);
+    await f.locator(button).click();
+    const comparison=market==='ph'?'#phCareComparison':market==='th'?'#thCareComparison': '#careComparison';
+    await f.locator(comparison).waitFor({state:'visible'});
+    await f.locator('#'+prefix+'healthcareEnabled').uncheck();await f.locator(button).click();
+  }
+  for(const [market,prefix,button] of [['sg','sg_main_','#sgRetForm button[type="submit"]'],['id','id_main_','#idSustainCalculate'],['my','my_',null]]){
+    await page.locator('[data-choice="'+market+'"]').click();await page.locator('#'+prefix+'healthcareTitle').click();await page.locator('#'+prefix+'healthcareEnabled').check();
+    await page.locator('#'+prefix+'care_medical').fill('100');
+    assert.ok(await page.locator('#'+prefix+'healthcareFields input').count()>=11);
+    if(button)await page.locator(button).click();await page.locator(market==='sg'?'#sgCareComparison':market==='id'?'#idCareComparison':'#myCareGraph').waitFor({state:'visible'});
+    await page.locator('#'+prefix+'healthcareEnabled').uncheck();if(button)await page.locator(button).click();
   }
   // Android Chrome-style device emulation. This is a CI simulation, not a physical handset sign-off.
   const androidContext=await browser.newContext({...devices['Pixel 7'],acceptDownloads:true});

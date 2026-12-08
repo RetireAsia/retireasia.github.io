@@ -31,7 +31,9 @@
       await Promise.all(scripts.map(async script=>{
         const url=new URL(script.getAttribute('src'),pageUrl);
         const filename=url.pathname.split('/').pop();
-        if(url.origin!==host.location.origin||url.pathname!==new URL(filename,pageUrl).pathname||!ALLOWED_SCRIPTS.has(filename)){
+        const allowedLocal=ALLOWED_SCRIPTS.has(filename)&&url.pathname===new URL(filename,pageUrl).pathname;
+        const allowedHealthcare=url.pathname===new URL('../shared/healthcare-classic.js',pageUrl).pathname;
+        if(url.origin!==host.location.origin||url.search||url.hash||!(allowedLocal||allowedHealthcare)){
           throw new Error('Thailand page requested a non-allowlisted script');
         }
         const asset=await host.fetch(url.href,{cache:'no-cache'});

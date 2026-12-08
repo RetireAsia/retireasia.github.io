@@ -167,7 +167,7 @@
   if(gpfMember===true||otherPublicPensionMember===true)reasons.push('Membership in specified government or state-enterprise pension schemes is an exclusion in published SSO eligibility guidance.');
   return {eligibleForFurtherReview:reasons.length===0,reasons,disclaimer:'Preliminary screening only. Confirm current eligibility directly with SSO.'};
  }
- function retirementDrawdown({openingBalance,monthlyExpense,monthlyPension=0,annualReturn=0,annualInflation=0,annualPensionGrowth=0,maxYears=60}){
+ function retirementDrawdown({openingBalance,monthlyExpense,monthlyPension=0,annualReturn=0,annualInflation=0,annualPensionGrowth=0,maxYears=60,healthcare=null,retirementAge=60}){
   let balance=num(openingBalance,'Opening retirement balance',0,1e12);
   let expense=num(monthlyExpense,'Monthly expense',0,1e9);
   let pension=num(monthlyPension,'Monthly pension',0,1e9);
@@ -176,10 +176,11 @@
   const pensionGrowth=num(annualPensionGrowth,'Annual pension growth',-100,1000);
   const years=num(maxYears,'Maximum years',1,60);if(!Number.isInteger(years))throw new RangeError('Maximum years must be a whole number');
   const monthlyRate=Math.pow(1+annualRate/100,1/12)-1;
+  const api=healthcare?(typeof module!=='undefined'?require('../shared/healthcare-classic.js'):root.RetireHealthcare):null,care=api?api.validateHealthcare(healthcare):null;
   const rows=[];let depletedAtMonth=null;
   for(let month=1;month<=years*12;month++){
-   const opening=balance;const investmentGrowth=opening*monthlyRate;const gap=Math.max(0,expense-pension);const closing=Math.max(0,opening+investmentGrowth-gap);
-   balance=closing;rows.push({month,year:Math.ceil(month/12),openingBalanceTHB:opening,monthlyExpenseTHB:expense,monthlyPensionTHB:pension,investmentGrowthTHB:investmentGrowth,withdrawalTHB:gap,closingBalanceTHB:closing});
+   const opening=balance;const investmentGrowth=opening*monthlyRate;const h=care?api.healthcareMonth(care,Number(retirementAge),month-1):null;const totalExpense=expense+(h?h.medical+h.premiums+h.care-h.benefits:0);const gap=Math.max(0,totalExpense-pension);const closing=Math.max(0,opening+investmentGrowth-gap);
+   balance=closing;rows.push({month,year:Math.ceil(month/12),openingBalanceTHB:opening,monthlyExpenseTHB:totalExpense,monthlyPensionTHB:pension,investmentGrowthTHB:investmentGrowth,withdrawalTHB:gap,closingBalanceTHB:closing});
    if(balance<=0&&gap>0){depletedAtMonth=month;break;}
    if(month%12===0){expense*=1+inflation/100;pension*=1+pensionGrowth/100;}
   }
