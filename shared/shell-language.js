@@ -38,3 +38,58 @@ const observer=new MutationObserver(render);observer.observe(doc.documentElement
 root.addEventListener('message',e=>{if(e.source!==doc.getElementById('thFrame').contentWindow||e.origin!=='null'||e.data?.type!=='retireasia:thailand-language'||!['en','th'].includes(e.data.lang))return;thaiLang=e.data.lang;if(country.value==='th')render();});
 render();
 })(globalThis);
+
+
+/* V2.4 Brand Localisation */
+{
+  const copy={
+    en:['Independent retirement planner','A product by'],
+    ms:['Perancang persaraan bebas','Produk oleh'],
+    id:['Perencana pensiun independen','Produk dari'],
+    th:['เครื่องมือวางแผนเกษียณอิสระ','ผลิตภัณฑ์โดย'],
+    fil:['Malayang tagaplano ng pagreretiro','Produkto ng'],
+    vi:['Công cụ lập kế hoạch hưu trí độc lập','Sản phẩm của'],
+    'zh-Hans':['独立退休规划工具','产品来自'],
+    'zh-Hant':['獨立退休規劃工具','產品來自'],
+    ko:['독립적인 은퇴 설계 도구','제공'],
+    ja:['独立した退職資金計画ツール','提供']
+  };
+
+  function brandLanguage(){
+    let lang=document.documentElement.lang||'en';
+
+    const aliases={
+      bm:'ms',my:'ms',tl:'fil',
+      'zh-CN':'zh-Hans',
+      'zh-SG':'zh-Hans',
+      'zh-TW':'zh-Hant',
+      'zh-HK':'zh-Hant',
+      zh:'zh-Hant'
+    };
+
+    return aliases[lang]||lang;
+  }
+
+  function renderBrand(){
+    const labels=copy[brandLanguage()]||copy.en;
+    const title=document.getElementById('v24BrandTagline');
+    const attribution=document.getElementById('v24BrandAttribution');
+
+    if(title)title.textContent=labels[0];
+    if(attribution)attribution.textContent=labels[1];
+  }
+
+  new MutationObserver(renderBrand).observe(
+    document.documentElement,{
+      attributes:true,
+      attributeFilter:['lang']
+    }
+  );
+
+  document.addEventListener('change',()=>{
+    setTimeout(renderBrand,0);
+  });
+
+  window.addEventListener('load',renderBrand);
+  renderBrand();
+}
