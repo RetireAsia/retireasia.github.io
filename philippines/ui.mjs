@@ -16,7 +16,7 @@ let exportRows=null;function invalidate(){
       detail:null
     })
   );
-document.getElementById('v24PhAccum')?.remove();$('wealthHero').hidden=true;exportRows=null;$('export').disabled=true;$('forecast').replaceChildren();} function render(){invalidate(); $('fields').replaceChildren();for(const [k,l] of Object.entries(labels)){if((['autoSSS','sssYears','sssMonths','sssAMSC'].includes(k)&&values.profile!=='private')||(['amc','service','option'].includes(k)&&values.profile!=='government')||(k==='pension'&&values.profile==='government')||(k==='salary'&&values.profile!=='private'))continue;if(!Object.hasOwn(defaults,k))continue;const label=document.createElement('label');label.textContent=tr(...l);const el=document.createElement(choices[k]?'select':'input');el.name=k;if(choices[k])for(const [v,a,b] of choices[k])el.add(new Option(tr(a,b),v));else{el.type=money.has(k)?'text':'number';if(money.has(k))el.inputMode='decimal';el.step='any';el.required=true;}el.value=money.has(k)?formatMoney(values[k]):values[k];el.oninput=()=>el.setCustomValidity('');el.onchange=()=>{track('calculator_started');try{values[k]=choices[k]&&k==='profile'?el.value:optionalAssets.has(k)&&el.value.trim()===''?0:money.has(k)?parseMoney(el.value):Number(el.value);el.setCustomValidity('');if(money.has(k))el.value=formatMoney(values[k]);save();}catch{el.setCustomValidity(tr('Invalid amount','Hindi wastong halaga'));return;}invalidate();$('out').textContent='';if(k==='profile')render();};if(money.has(k))RetireNumbers.attach(el);if(optionalAssets.has(k))RetireNumbers.optional(el);label.append(el);$('fields').append(label);} $('export').textContent=tr('Export Excel','I-export sa Excel');$('reset').textContent=tr('Reset Philippines inputs','I-reset ang Pilipinas');$('calc').textContent=tr('Calculate','Kalkulahin');$('out').textContent=tr('Scenario estimates only. Enter each asset once. Exclude projected Pag-IBIG, MP2 and Pension Booster balances from separate manual savings. The common annual return applies after retirement.','Tantiya lamang. Isang beses lamang ilagay ang bawat asset. Huwag isama muli ang tinantiyang Pag-IBIG, MP2 at Pension Booster sa hiwalay na ipon. Iisang taunang tubo pagkatapos magretiro.');}
+document.getElementById('v24PhAccum')?.remove();$('wealthHero').hidden=true;exportRows=null;$('export').disabled=true;$('forecast').replaceChildren();} function render(){invalidate(); $('fields').replaceChildren();for(const [k,l] of Object.entries(labels)){if((['autoSSS','sssYears','sssMonths','sssAMSC'].includes(k)&&values.profile!=='private')||(['amc','service','option'].includes(k)&&values.profile!=='government')||(k==='pension'&&values.profile==='government')||(k==='salary'&&values.profile!=='private'))continue;if(!Object.hasOwn(defaults,k))continue;const label=document.createElement('label');label.textContent=tr(...l);const el=document.createElement(choices[k]?'select':'input');el.name=k;el.id='ph-'+k;if(choices[k])for(const [v,a,b] of choices[k])el.add(new Option(tr(a,b),v));else{el.type=money.has(k)?'text':'number';if(money.has(k))el.inputMode='decimal';el.step='any';el.required=true;}el.value=money.has(k)?formatMoney(values[k]):values[k];el.oninput=()=>el.setCustomValidity('');el.onchange=()=>{track('calculator_started');try{values[k]=choices[k]&&k==='profile'?el.value:optionalAssets.has(k)&&el.value.trim()===''?0:money.has(k)?parseMoney(el.value):Number(el.value);el.setCustomValidity('');if(money.has(k))el.value=formatMoney(values[k]);save();}catch{el.setCustomValidity(tr('Invalid amount','Hindi wastong halaga'));return;}invalidate();$('out').textContent='';if(k==='profile')render();};if(money.has(k))RetireNumbers.attach(el);if(optionalAssets.has(k))RetireNumbers.optional(el);label.append(el);$('fields').append(label);} $('export').textContent=tr('Export Excel','I-export sa Excel');$('reset').textContent=tr('Reset Philippines inputs','I-reset ang Pilipinas');$('calc').textContent=tr('Calculate','Kalkulahin');$('out').textContent=tr('Scenario estimates only. Enter each asset once. Exclude projected Pag-IBIG, MP2 and Pension Booster balances from separate manual savings. The common annual return applies after retirement.','Tantiya lamang. Isang beses lamang ilagay ang bawat asset. Huwag isama muli ang tinantiyang Pag-IBIG, MP2 at Pension Booster sa hiwalay na ipon. Iisang taunang tubo pagkatapos magretiro.');}
 $('lang').onchange=()=>{document.documentElement.lang=$('lang').value;for(const el of document.querySelectorAll('[data-fil]'))el.textContent=el.dataset[$('lang').value];$('longevity-out').textContent='';render();};$('form').onsubmit=e=>{e.preventDefault();invalidate();try{const r=dashboard(values);
   globalThis.RetirePHProjection={
     currentAge:values.age,
@@ -91,9 +91,40 @@ $('export').onclick=()=>{if(!exportRows)return;track('xlsx_download');const url=
     if(e.target.matches('input,select'))schedule();
   });
 
-  form.addEventListener('input',()=>{
+  form.addEventListener('input',e=>{
     clearTimeout(timer);
     invalidate();
+
+    const el=e.target;
+    const k=el.name;
+
+    if(!Object.hasOwn(defaults,k))return;
+    if(choices[k])return;
+
+    try{
+      const raw=el.value.trim();
+
+      if(raw===''&&!optionalAssets.has(k)){
+        return;
+      }
+
+      const value=raw===''?0:
+        money.has(k)?parseMoney(raw):Number(raw);
+
+      if(!Number.isFinite(value)){
+        throw new Error('Invalid input');
+      }
+
+      values[k]=value;
+      el.setCustomValidity('');
+      save();
+      schedule();
+
+    }catch{
+      el.setCustomValidity(
+        tr('Invalid amount','Hindi wastong halaga')
+      );
+    }
   });
 
   form.addEventListener('submit',()=>{
@@ -103,4 +134,58 @@ $('export').onclick=()=>{if(!exportRows)return;track('xlsx_download');const url=
   $('reset').addEventListener('click',schedule);
   $('lang').addEventListener('change',schedule);
   schedule();
+}
+
+
+/* V2.4 Philippines CSV Export */
+{
+  const csv=document.createElement('button');
+  csv.id='phCsv';
+  csv.type='button';
+
+  $('export').after(csv);
+
+  function refreshCSV(){
+    csv.textContent=tr(
+      'Export CSV (.csv)',
+      'I-export ang CSV (.csv)'
+    );
+
+    csv.disabled=!exportRows;
+  }
+
+  csv.addEventListener('click',()=>{
+    if(!exportRows)return;
+
+    const cell=value=>'"'+
+      String(value??'').replaceAll('"','""')+'"';
+
+    const data=exportRows.map(
+      row=>row.map(cell).join(',')
+    ).join('\r\n');
+
+    const url=URL.createObjectURL(
+      new Blob(['\uFEFF',data],{
+        type:'text/csv;charset=utf-8'
+      })
+    );
+
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='RetirePH-forecast.csv';
+    a.click();
+
+    track('csv_download');
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+
+  new MutationObserver(refreshCSV).observe(
+    $('export'),{
+      attributes:true,
+      attributeFilter:['disabled']
+    }
+  );
+
+  $('lang').addEventListener('change',refreshCSV);
+  refreshCSV();
 }

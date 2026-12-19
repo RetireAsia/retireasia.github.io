@@ -39,9 +39,9 @@ function render() {
     const data = RetireAsiaThailandEngine.projectPlan({
       currentAge: Number($('age').value), retirementAge: Number($('retire').value), inflation: Number($('infl').value),
       pillars: [
-        { name:'employment', openingBalance:$('b1').value, annualContribution:$('a1').value, annualReturn:$('r1').value, contributionGrowth:$('g1').value },
-        { name:'cash', openingBalance:$('b2').value, annualContribution:$('a2').value, annualReturn:$('r2').value, contributionGrowth:$('g2').value },
-        { name:'investments', openingBalance:$('b3').value, annualContribution:$('a3').value, annualReturn:$('r3').value, contributionGrowth:$('g3').value }
+        { name:'employment', openingBalance:RetireNumbers.read($('b1')), annualContribution:RetireNumbers.read($('a1')), annualReturn:$('r1').value, contributionGrowth:$('g1').value },
+        { name:'cash', openingBalance:RetireNumbers.read($('b2')), annualContribution:RetireNumbers.read($('a2')), annualReturn:$('r2').value, contributionGrowth:$('g2').value },
+        { name:'investments', openingBalance:RetireNumbers.read($('b3')), annualContribution:RetireNumbers.read($('a3')), annualReturn:$('r3').value, contributionGrowth:$('g3').value }
       ]
     });
     latestProjection = data;
@@ -57,6 +57,8 @@ function render() {
       new CustomEvent('retireasia:th-projection')
     );
 
+
+try{
 const pillarChart=document.getElementById('v24PillarAccum')||document.createElement('div');
 pillarChart.id='v24PillarAccum';
 $('projectionBars').after(pillarChart);
@@ -69,6 +71,12 @@ globalThis.RetireFinancialChart.render(pillarChart,[
  {key:'total',label:thai?'รวมทั้งหมด':'Total wealth',points:pillarSeries[0].points.map(([y],i)=>[y,pillarSeries.reduce((sum,s)=>sum+s.points[i][1],0)])},
  ...pillarSeries
 ],{currency:'THB',baseYear:new Date().getFullYear(),title:thai?'ประมาณการสินทรัพย์ก่อนเกษียณ':'Projected retirement wealth'});
+
+
+}catch(chartError){
+  document.getElementById('v24PillarAccum')?.remove();
+  console.error('Thailand accumulation chart:',chartError);
+}
 
     $('thCsv').disabled = false; $('thExcel').disabled = false;
     $('error').textContent = '';
@@ -83,6 +91,13 @@ globalThis.RetireFinancialChart.render(pillarChart,[
     $('forecast').innerHTML = data.annual.map(row=>`<tr><td>${row.age}</td><td>${money(row.employment)}</td><td>${money(row.cash)}</td><td>${money(row.investments)}</td><th>${money(row.combined)}</th></tr>`).join('');
   } catch (e) {
     latestProjection = null;
+    document.getElementById('v24PillarAccum')?.remove();
+
+    globalThis.RetireTHProjection=null;
+    document.dispatchEvent(new CustomEvent(
+      'retireasia:th-projection',{detail:null}
+    ));
+
     $('projectionBars').hidden=true;
     $('thCsv').disabled = true; $('thExcel').disabled = true;
     $('error').textContent = copy[thai?'th':'en'].invalid;
@@ -127,6 +142,52 @@ applyStatutoryLanguage();
 $('calc').addEventListener('click',()=>{render();if(latestProjection){trackEvent('calculator_started');trackEvent('calculation_completed');}});
 $('thCsv').addEventListener('click',exportCSV);
 $('thExcel').addEventListener('click',exportExcel);
-document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
-document.querySelectorAll('.money').forEach(el=>RetireNumbers.attach(el));
+
+const thMainInputIds=[
+  'age','retire','infl',
+  'b1','a1','r1','g1',
+  'b2','a2','r2','g2',
+  'b3','a3','r3','g3'
+];
+
+const thMainStorage='retireasia-th-main-v24';
+
+try{
+  const saved=JSON.parse(
+    localStorage.getItem(thMainStorage)||'{}'
+  );
+
+  for(const id of thMainInputIds){
+    if(typeof saved[id]==='string'){
+      $(id).value=saved[id];
+    }
+  }
+}catch{}
+
+document.querySelectorAll('.money').forEach(
+  el=>RetireNumbers.attach(el)
+);
+
+function thSaveMain(){
+  try{
+    localStorage.setItem(
+      thMainStorage,
+      JSON.stringify(Object.fromEntries(
+        thMainInputIds.map(id=>[
+          id,$(id).value
+        ])
+      ))
+    );
+  }catch{}
+}
+
+for(const id of thMainInputIds){
+  for(const event of ['input','change']){
+    $(id).addEventListener(event,()=>{
+      thSaveMain();
+      render();
+    });
+  }
+}
+
 render();

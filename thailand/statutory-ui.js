@@ -1,5 +1,60 @@
 'use strict';
 const byId=id=>document.getElementById(id);
+
+const thStatutoryStorage='retireasia-th-statutory-v24';
+
+function thStatutoryFields(){
+  return [...document.querySelectorAll(
+    'input[id],select[id]'
+  )].filter(el=>
+    /^(s33|s39|s40|nsf|pvd|draw)/.test(el.id)
+  );
+}
+
+try{
+  const saved=JSON.parse(
+    localStorage.getItem(thStatutoryStorage)||'{}'
+  );
+
+  for(const el of thStatutoryFields()){
+    if(!Object.hasOwn(saved,el.id))continue;
+
+    if(el.type==='checkbox'){
+      el.checked=saved[el.id]===true;
+    }else if(typeof saved[el.id]==='string'){
+      el.value=el.type==='number'
+        ?saved[el.id].replaceAll(',','')
+        :saved[el.id];
+    }
+  }
+}catch{}
+
+function thSaveStatutory(){
+  try{
+    localStorage.setItem(
+      thStatutoryStorage,
+      JSON.stringify(Object.fromEntries(
+        thStatutoryFields().map(el=>[
+          el.id,
+          el.type==='checkbox'?el.checked:el.value
+        ])
+      ))
+    );
+  }catch{}
+}
+
+document.addEventListener('change',e=>{
+  if(thStatutoryFields().includes(e.target)){
+    thSaveStatutory();
+  }
+});
+
+document.addEventListener('input',e=>{
+  if(thStatutoryFields().includes(e.target)){
+    thSaveStatutory();
+  }
+});
+
 for(const id of ["s33wage","s40extra","nsfdeposit","pvdbalance","pvdsalary","drawbalance","drawexpense","drawpension"])RetireNumbers.attach(byId(id));
 const baht=n=>'฿'+Math.round(n).toLocaleString('en-US');
 const isThai=()=>document.documentElement.lang==='th';
@@ -270,7 +325,9 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
     'border:1px solid #D4E2DF;border-radius:10px';
 
   const status=document.createElement('p');
+  status.id='v24-th-capital-status';
   const confirm=document.createElement('input');
+  confirm.id='v24-th-employment-confirm';
   confirm.type='checkbox';
   confirm.checked=state.includeEmployment;
 
@@ -279,6 +336,7 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
   label.append(confirm,caption);
 
   const restore=document.createElement('button');
+  restore.id='v24-th-capital-restore';
   restore.type='button';
 
   panel.append(status,label,restore);
@@ -308,8 +366,26 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
     ].every(v=>Number.isFinite(v)&&v>=0);
 
     restore.disabled=!valid;
+    const fingerprint=valid?JSON.stringify(p):null;
+
+    if(state.includeEmployment&&
+       state.confirmedProjection!==fingerprint){
+      state.includeEmployment=false;
+      confirm.checked=false;
+      delete state.confirmedProjection;
+      save();
+    }
+
+    confirm.disabled=!valid;
+
 
     if(!valid){
+      if(!state.manual&&field.value!==''){
+        field.value='';
+        field.dispatchEvent(
+          new Event('change',{bubbles:true})
+        );
+      }
       status.textContent=msg(
         'Valid retirement projection required.',
         'กรุณาตรวจสอบแผนเกษียณ'
@@ -350,6 +426,9 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
 
   confirm.addEventListener('change',()=>{
     state.includeEmployment=confirm.checked;
+    state.confirmedProjection=confirm.checked
+      ?JSON.stringify(globalThis.RetireTHProjection)
+      :null;
     save();
     apply();
   });
@@ -392,6 +471,25 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
   panel.append(status,transfer);
   (field.closest('label')||field).after(panel);
 
+  const pensionKey='retireasia-th-pension-transfer-v24';
+  let confirmed=null;
+
+  try{
+    confirmed=JSON.parse(
+      localStorage.getItem(pensionKey)||'null'
+    );
+  }catch{}
+
+  function fingerprint(){
+    return JSON.stringify([
+      byId('retire').value,
+      byId('s33age').value,
+      byId('s33months').value,
+      RetireNumbers.read(byId('s33wage')),
+      byId('s33ended').checked
+    ]);
+  }
+
   function projection(){
     try{
       const age=Number(byId('s33age').value);
@@ -422,10 +520,34 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
   function refresh(){
     const amount=projection();
 
+    if(confirmed&&(
+       confirmed.fingerprint!==fingerprint()||
+       amount===null)){
+      confirmed=null;
+      try{
+        localStorage.removeItem(pensionKey);
+      }catch{}
+      RetireNumbers.write(field,0);
+      field.dispatchEvent(
+        new Event('change',{bubbles:true})
+      );
+    }
+
+
     transfer.textContent=msg(
       'Use estimated Section 33 pension',
       'ใช้ประมาณการบำนาญมาตรา 33'
     );
+
+
+    if(confirmed&&amount!==null&&
+       confirmed.fingerprint===fingerprint()&&
+       RetireNumbers.read(field)!==amount){
+      RetireNumbers.write(field,amount);
+      field.dispatchEvent(
+        new Event('change',{bubbles:true})
+      );
+    }
 
     transfer.disabled=amount===null;
 
@@ -450,6 +572,24 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
       'แทนที่รายได้บำนาญรายเดือนด้วยประมาณการนี้หรือไม่ โปรดยืนยันสิทธิกับสำนักงานประกันสังคมและหลีกเลี่ยงการนับซ้ำ'
     )))return;
 
+    const next={
+      fingerprint:fingerprint(),
+      amount
+    };
+
+    try{
+      localStorage.setItem(
+        pensionKey,JSON.stringify(next)
+      );
+    }catch{
+      status.textContent=msg(
+        'Unable to save pension confirmation.',
+        'ไม่สามารถบันทึกการยืนยันบำนาญได้'
+      );
+      return;
+    }
+
+    confirmed=next;
     RetireNumbers.write(field,amount);
 
     field.dispatchEvent(
@@ -471,6 +611,13 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
     }
   }
 
+  field.addEventListener('input',()=>{
+    confirmed=null;
+    try{
+      localStorage.removeItem(pensionKey);
+    }catch{}
+  });
+
   document.addEventListener('input',changed);
   document.addEventListener('change',changed);
 
@@ -484,4 +631,49 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
   );
 
   refresh();
+}
+
+
+/* V2.4 Thailand Full Reset */
+{
+  const reset=document.createElement('button');
+  reset.id='v24-th-reset';
+  reset.type='button';
+
+  function labelReset(){
+    reset.textContent=msg(
+      'Reset Thailand inputs',
+      'รีเซ็ตข้อมูลประเทศไทย'
+    );
+  }
+
+  labelReset();
+  byId('calc').after(reset);
+
+  new MutationObserver(labelReset).observe(
+    document.documentElement,{
+      attributes:true,
+      attributeFilter:['lang']
+    }
+  );
+
+  reset.addEventListener('click',()=>{
+    if(!window.confirm(msg(
+      'Reset Thailand main and statutory inputs?',
+      'รีเซ็ตข้อมูลหลักและข้อมูลประกันสังคมประเทศไทยหรือไม่'
+    )))return;
+
+    for(const key of [
+      'retireasia-th-main-v24',
+      'retireasia-th-statutory-v24',
+      'retireasia-th-capital-link-v24',
+      'retireasia-th-pension-transfer-v24',
+      'retireasia-th-inflation-override-v24',
+      'retireasia-th-inflation-override-v24-value'
+    ]){
+      localStorage.removeItem(key);
+    }
+
+    location.reload();
+  });
 }
