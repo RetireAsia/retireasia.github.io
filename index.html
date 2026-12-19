@@ -1,4 +1,50 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101D32"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><title>RetireAsia — Retirement planner</title><meta name="description" content="Free retirement calculators for ten Asian markets. Explore pension savings, investments and retirement sustainability."><link rel="canonical" href="https://retireasia.github.io/"></head><body><header><span class="brand">Retire<span>Asia</span></span><small><span id="v24BrandTagline">Independent retirement planner</span> · V2.4.0 development</small>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101D32"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"><title>RetireAsia — Retirement planner</title><meta name="description" content="Free retirement calculators for ten Asian markets. Explore pension savings, investments and retirement sustainability."><link rel="canonical" href="https://retireasia.github.io/">
+<style>
+/* V2.4 Regional Input Dimensions */
+
+/* V2.4 Safari Select Dimensions */
+body select:not([hidden]) {
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  box-sizing:border-box !important;
+  height:48px !important;
+  min-height:48px !important;
+  padding:10px 36px 10px 12px !important;
+  line-height:normal !important;
+  font-size:16px !important;
+  border:1px solid #D4E2DF;
+  border-radius:8px;
+  background-color:#fff;
+  color:#243B53;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23243B53' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  background-size:16px;
+}
+body select:focus-visible {
+  outline:2px solid #397D80;
+  outline-offset:2px;
+}
+
+html {box-sizing:border-box;}
+*, *::before, *::after {box-sizing:inherit;}
+body {max-width:100%;}
+body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+body select {
+  min-height:48px !important;
+  max-width:100%;
+  font-size:16px;
+}
+body main, body section, body form,
+body fieldset, body article {
+  min-width:0;
+}
+body img, body canvas {
+  max-width:100%;
+}
+</style>
+
+</head><body><header><span class="brand">Retire<span>Asia</span></span><small><span id="v24BrandTagline">Independent retirement planner</span> · V2.4.0 development</small>
 <a class="v24-parent-brand"
    href="https://ownmypace.com/"
    target="_blank" rel="noopener noreferrer">
@@ -17,7 +63,8 @@
   </a>
 </div>
 </footer>
-<script src="excel-export.js"></script><script src="number-format.js"></script><script src="model.js"></script><script src="app.js"></script><script src="shared/my-epf-access.js"></script><script type="module" src="shared/my-assets.mjs"></script><script type="module" src="shared/country-assets.mjs"></script><script src="cpf.js"></script><script src="sg.js"></script><script src="shared/financial-chart.js"></script><script src="return-graph.js"></script><script src="shared/healthcare-classic.js"></script><script src="sg-sustain.js"></script><script src="bpjs.js"></script><script src="id.js"></script><script src="thailand/parent-frame-bridge.js"></script><script src="thailand/iframe-loader.js"></script><script>const thailandFrame=document.getElementById("thFrame");installThailandFrameHeightBridge({frame:thailandFrame,target:thailandFrame,host:window});window.loadThailandFrame=installThailandIframeLoader({frame:thailandFrame,host:window});</script><script src="countries.js"></script><script src="analytics-config.js"></script><script src="analytics.js"></script><script src="shared/shell-language.js"></script><script src="shared/my-language.js"></script><script>(()=>{const d=document.getElementById("welcomeDisclaimer");if(typeof d.showModal==="function"){d.addEventListener("cancel",e=>e.preventDefault());d.showModal();}else{d.setAttribute("open","");}})();</script><style>
+<script src="excel-export.js"></script><script src="number-format.js"></script><script src="model.js"></script><script src="app.js"></script><script src="shared/my-epf-access.js"></script><script type="module" src="shared/my-assets.mjs"></script><script type="module" src="shared/country-assets.mjs"></script><script src="cpf.js"></script><script src="shared/financial-chart.js"></script>
+<script src="sg.js"></script><script src="return-graph.js"></script><script src="shared/healthcare-classic.js"></script><script src="sg-sustain.js"></script><script src="bpjs.js"></script><script src="id.js"></script><script src="thailand/parent-frame-bridge.js"></script><script src="thailand/iframe-loader.js"></script><script>const thailandFrame=document.getElementById("thFrame");installThailandFrameHeightBridge({frame:thailandFrame,target:thailandFrame,host:window});window.loadThailandFrame=installThailandIframeLoader({frame:thailandFrame,host:window});</script><script src="countries.js"></script><script src="analytics-config.js"></script><script src="analytics.js"></script><script src="shared/shell-language.js"></script><script src="shared/my-language.js"></script><script>(()=>{const d=document.getElementById("welcomeDisclaimer");if(typeof d.showModal==="function"){d.addEventListener("cancel",e=>e.preventDefault());d.showModal();}else{d.setAttribute("open","");}})();</script><style>
 /* V2.4 Language Buttons */
 .v24-language-buttons {
   display:flex;
@@ -104,4 +151,94 @@ select[data-language-buttons][hidden] {
   window.addEventListener('load',install);
 })();
 </script><script type="module" src="./shared/statutory-link-ui.mjs"></script>
+
+<style>
+.v24-id-languages {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0;
+}
+.v24-id-languages button {
+  min-height:48px;
+  padding:10px 18px;
+  border:1px solid #D4E2DF;
+  border-radius:8px;
+  background:#E8F1EF;
+  color:#243B53;
+  font-size:16px;
+}
+.v24-id-languages button[aria-pressed="true"] {
+  background:#397D80;
+  color:white;
+  border-color:#397D80;
+}
+</style>
+<script>
+/* V2.4 Indonesia Direct Language Choices */
+(function(){
+  function mount(){
+    const original=document.getElementById(
+      'idLanguageToggle'
+    );
+    if(!original)return;
+    if(original.dataset.directLanguageMounted)return;
+
+    original.dataset.directLanguageMounted='true';
+
+    const group=document.createElement('div');
+    group.className='v24-id-languages';
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label','Language');
+
+    const en=document.createElement('button');
+    const id=document.createElement('button');
+
+    en.type=id.type='button';
+    en.textContent='English';
+    id.textContent='Bahasa Indonesia';
+
+    group.append(en,id);
+    original.after(group);
+    original.hidden=true;
+    original.style.display='none';
+
+    function isIndonesian(){
+      return original.getAttribute(
+        'aria-pressed'
+      )==='true';
+    }
+
+    function refresh(){
+      en.setAttribute('aria-pressed',
+        String(!isIndonesian()));
+      id.setAttribute('aria-pressed',
+        String(isIndonesian()));
+    }
+
+    function choose(indonesian){
+      if(isIndonesian()!==indonesian){
+        original.click();
+      }
+      refresh();
+    }
+
+    en.addEventListener('click',()=>choose(false));
+    id.addEventListener('click',()=>choose(true));
+
+    new MutationObserver(refresh).observe(original,{
+      attributes:true,
+      attributeFilter:['aria-pressed']
+    });
+
+    refresh();
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',mount);
+  }else{
+    mount();
+  }
+})();
+</script>
 </body></html>

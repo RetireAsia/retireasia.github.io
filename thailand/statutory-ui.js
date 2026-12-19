@@ -151,9 +151,12 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
   const storageKey='retireasia-th-inflation-override-v24';
 
   let manual=false;
+  const valueKey=storageKey+'-value';
 
   try{
     manual=localStorage.getItem(storageKey)==='true';
+    const saved=localStorage.getItem(valueKey);
+    if(manual&&saved!==null)target.value=saved;
   }catch{}
 
   const status=document.createElement('small');
@@ -171,6 +174,8 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
     manual=value;
     try{
       localStorage.setItem(storageKey,String(value));
+      if(value)localStorage.setItem(valueKey,target.value);
+      else localStorage.removeItem(valueKey);
     }catch{}
   }
 
@@ -255,6 +260,10 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
     };
   }catch{}
 
+  if(state.manual&&typeof state.manualValue==='string'){
+    field.value=state.manualValue;
+  }
+
   const panel=document.createElement('div');
   panel.style.cssText=
     'padding:12px;background:#E8F1EF;'+
@@ -273,7 +282,7 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
   restore.type='button';
 
   panel.append(status,label,restore);
-  field.closest('label').after(panel);
+  (field.closest('label')||field).after(panel);
 
   function save(){
     try{
@@ -334,6 +343,7 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
 
   field.addEventListener('input',()=>{
     state.manual=true;
+    state.manualValue=field.value;
     save();
     apply();
   });
@@ -346,6 +356,7 @@ window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcar
 
   restore.addEventListener('click',()=>{
     state.manual=false;
+    delete state.manualValue;
     save();
     apply();
   });

@@ -1,5 +1,51 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RetireAsia Philippines preview</title><script src="../number-format.js"></script><script src="../shared/financial-chart.js"></script>
-<script src="../return-graph.js"></script><style>html{overflow-y:hidden}body{display:flow-root} </style><style>:root{--accent:#0038a8;--hero:#eaf0ff;--border:#d5deeb;--muted:#475569;--bg:#f6f8fc}*{box-sizing:border-box}html{overflow-x:hidden}body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:0;color:#18243b;background:var(--bg)}header{padding:18px 20px;background:#0038a8;color:white;border-bottom:5px solid #ce1126;border-radius:14px}h1{margin:0;font-size:26px}section{background:white;border:1px solid var(--border);border-radius:18px;padding:20px;margin:16px 0}h2{font-size:19px;margin:0 0 18px}label{display:block;color:var(--muted);font-size:14px;min-width:0}input,select{display:block;width:100%;padding:12px;margin-top:5px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:#18243b;font:inherit}button{background:var(--accent);color:white;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;margin:12px 6px 5px 0}#fields,#longevity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#longevity button{grid-column:1/-1;justify-self:start}#out,#longevity-out{white-space:pre-line;display:block;line-height:1.8;background:var(--hero);border:1px solid var(--border);padding:20px;border-radius:14px;margin:18px 0}#wealthHero{background:var(--hero);border:1px solid var(--border);padding:20px;border-radius:14px;margin:18px 0}#wealthHero strong{display:block;font-size:clamp(26px,6vw,40px);color:var(--accent);overflow-wrap:anywhere}small{display:block;color:var(--muted);margin:10px 0}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}td:first-child{text-align:left}details summary{cursor:pointer;color:var(--accent);font-weight:600}#lang{max-width:260px}@media(max-width:480px){section{padding:15px}#fields,#longevity{grid-template-columns:1fr}}[hidden]{display:none!important}</style>
+<script src="../return-graph.js"></script><style>html{overflow-y:hidden}body{display:flow-root} </style>
+
+<style>
+/* V2.4 Regional Input Dimensions */
+
+/* V2.4 Safari Select Dimensions */
+body select:not([hidden]) {
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  box-sizing:border-box !important;
+  height:48px !important;
+  min-height:48px !important;
+  padding:10px 36px 10px 12px !important;
+  line-height:normal !important;
+  font-size:16px !important;
+  border:1px solid #D4E2DF;
+  border-radius:8px;
+  background-color:#fff;
+  color:#243B53;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23243B53' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  background-size:16px;
+}
+body select:focus-visible {
+  outline:2px solid #397D80;
+  outline-offset:2px;
+}
+
+html {box-sizing:border-box;}
+*, *::before, *::after {box-sizing:inherit;}
+body {max-width:100%;}
+body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+body select {
+  min-height:48px !important;
+  max-width:100%;
+  font-size:16px;
+}
+body main, body section, body form,
+body fieldset, body article {
+  min-width:0;
+}
+body img, body canvas {
+  max-width:100%;
+}
+</style>
+<style>:root{--accent:#0038a8;--hero:#eaf0ff;--border:#d5deeb;--muted:#475569;--bg:#f6f8fc}*{box-sizing:border-box}html{overflow-x:hidden}body{font:16px/1.5 system-ui,sans-serif;margin:0;padding:0;color:#18243b;background:var(--bg)}header{padding:18px 20px;background:#0038a8;color:white;border-bottom:5px solid #ce1126;border-radius:14px}h1{margin:0;font-size:26px}section{background:white;border:1px solid var(--border);border-radius:18px;padding:20px;margin:16px 0}h2{font-size:19px;margin:0 0 18px}label{display:block;color:var(--muted);font-size:14px;min-width:0}input,select{display:block;width:100%;padding:12px;margin-top:5px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:#18243b;font:inherit}button{background:var(--accent);color:white;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer;margin:12px 6px 5px 0}#fields,#longevity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#longevity button{grid-column:1/-1;justify-self:start}#out,#longevity-out{white-space:pre-line;display:block;line-height:1.8;background:var(--hero);border:1px solid var(--border);padding:20px;border-radius:14px;margin:18px 0}#wealthHero{background:var(--hero);border:1px solid var(--border);padding:20px;border-radius:14px;margin:18px 0}#wealthHero strong{display:block;font-size:clamp(26px,6vw,40px);color:var(--accent);overflow-wrap:anywhere}small{display:block;color:var(--muted);margin:10px 0}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}td:first-child{text-align:left}details summary{cursor:pointer;color:var(--accent);font-weight:600}#lang{max-width:260px}@media(max-width:480px){section{padding:15px}#fields,#longevity{grid-template-columns:1fr}}[hidden]{display:none!important}</style>
 <style>
 /* V2.4 Soft Teal & Sage */
 :root, :root[data-country] {

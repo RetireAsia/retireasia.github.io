@@ -47,6 +47,7 @@ f.requestSubmit();
   const key='retireasia-ph-linkage-v24';
   const fields=['age','capital','inflation'];
   let overrides={};
+  let projectionReady=false;
 
   try{
     overrides=JSON.parse(
@@ -89,6 +90,7 @@ f.requestSubmit();
 
   function apply(){
     const p=globalThis.RetirePHProjection;
+    projectionReady=false;
 
     restore.textContent=tr(
       'Restore projected values',
@@ -124,6 +126,7 @@ f.requestSubmit();
       return;
     }
 
+    projectionReady=true;
     restore.disabled=false;
 
     for(const name of fields){
@@ -155,7 +158,9 @@ f.requestSubmit();
 
     clearResults();
 
-    if(f.checkValidity())f.requestSubmit();
+    if(projectionReady&&f.checkValidity()){
+      f.requestSubmit();
+    }
   }
 
   for(const name of fields){
@@ -172,6 +177,19 @@ f.requestSubmit();
       );
     });
   }
+
+  f.addEventListener('submit',e=>{
+    if(projectionReady&&globalThis.RetirePHProjection)return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    clearResults();
+
+    status.textContent=tr(
+      'Complete a valid main retirement projection first.',
+      'Kumpletuhin muna ang wastong pangunahing plano sa pagreretiro.'
+    );
+  },true);
 
   restore.addEventListener('click',()=>{
     overrides={};

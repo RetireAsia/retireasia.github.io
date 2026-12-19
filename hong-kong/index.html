@@ -1,4 +1,50 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RetireHK</title><link rel="stylesheet" href="style.css"></head><body><main><header><div class="market-brand"><svg viewBox="0 0 900 600" role="img" aria-label="Hong Kong flag" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="600" fill="#de2910"/><g fill="white"><g transform="rotate(0 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g><g transform="rotate(72 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g><g transform="rotate(144 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g><g transform="rotate(216 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g><g transform="rotate(288 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g></g></svg><h1>RetireHK</h1></div><button id="language" type="button">繁體中文</button></header><p id="notice"></p><form id="form"><div id="fields"></div><button id="calculate" type="submit"></button><button id="reset" type="button"></button></form><div id="error" role="alert"></div><section id="results" hidden><h2 id="wealthTitle"></h2><strong id="wealth"></strong><p id="split"></p><p id="contributions"></p><p id="real"></p><div id="accumulation"><h3 id="accTitle"></h3><svg id="accChart" viewBox="0 0 340 180" role="img" style="width:100%;height:auto"></svg><p id="accLegend"></p></div><p id="bridge"></p><div id="graph"></div><div id="careComparison" hidden><div id="careGraph"></div></div><details><summary id="forecast"></summary><div class="scroll"><table id="table"></table></div></details><button id="csv"></button><button id="excel"></button></section></main><script src="../number-format.js"></script><script src="../shared/financial-chart.js"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RetireHK</title><link rel="stylesheet" href="style.css">
+<style>
+/* V2.4 Regional Input Dimensions */
+
+/* V2.4 Safari Select Dimensions */
+body select:not([hidden]) {
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  box-sizing:border-box !important;
+  height:48px !important;
+  min-height:48px !important;
+  padding:10px 36px 10px 12px !important;
+  line-height:normal !important;
+  font-size:16px !important;
+  border:1px solid #D4E2DF;
+  border-radius:8px;
+  background-color:#fff;
+  color:#243B53;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23243B53' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  background-size:16px;
+}
+body select:focus-visible {
+  outline:2px solid #397D80;
+  outline-offset:2px;
+}
+
+html {box-sizing:border-box;}
+*, *::before, *::after {box-sizing:inherit;}
+body {max-width:100%;}
+body input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]),
+body select {
+  min-height:48px !important;
+  max-width:100%;
+  font-size:16px;
+}
+body main, body section, body form,
+body fieldset, body article {
+  min-width:0;
+}
+body img, body canvas {
+  max-width:100%;
+}
+</style>
+
+</head><body><main><header><div class="market-brand"><svg viewBox="0 0 900 600" role="img" aria-label="Hong Kong flag" xmlns="http://www.w3.org/2000/svg"><rect width="900" height="600" fill="#de2910"/><g fill="white"><g transform="rotate(0 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g><g transform="rotate(72 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g><g transform="rotate(144 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g><g transform="rotate(216 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g><g transform="rotate(288 450 300)"><path d="M450 300 C350 242 380 126 480 145 C437 169 493 208 450 300Z"/><path fill="#de2910" d="M442 190l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M450 300Q419 257 442 220" fill="none" stroke="#de2910" stroke-width="3"/></g></g></svg><h1>RetireHK</h1></div><button id="language" type="button">繁體中文</button></header><p id="notice"></p><form id="form"><div id="fields"></div><button id="calculate" type="submit"></button><button id="reset" type="button"></button></form><div id="error" role="alert"></div><section id="results" hidden><h2 id="wealthTitle"></h2><strong id="wealth"></strong><p id="split"></p><p id="contributions"></p><p id="real"></p><div id="accumulation"><h3 id="accTitle"></h3><svg id="accChart" viewBox="0 0 340 180" role="img" style="width:100%;height:auto"></svg><p id="accLegend"></p></div><p id="bridge"></p><div id="graph"></div><div id="careComparison" hidden><div id="careGraph"></div></div><details><summary id="forecast"></summary><div class="scroll"><table id="table"></table></div></details><button id="csv"></button><button id="excel"></button></section></main><script src="../number-format.js"></script><script src="../shared/financial-chart.js"></script>
 <script src="../return-graph.js"></script><script type="module" src="ui.mjs"></script><style>
 /* V2.4 Language Buttons */
 .v24-language-buttons {
@@ -85,4 +131,102 @@ select[data-language-buttons][hidden] {
 
   window.addEventListener('load',install);
 })();
-</script></body></html>
+</script>
+<style>
+.v24-direct-languages {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0;
+}
+.v24-direct-languages button {
+  min-height:48px;
+  padding:10px 18px;
+  border:1px solid #D4E2DF;
+  border-radius:8px;
+  background:#E8F1EF;
+  color:#243B53;
+  font-size:16px;
+  cursor:pointer;
+}
+.v24-direct-languages button[aria-pressed="true"] {
+  background:#397D80;
+  color:#fff;
+  border-color:#397D80;
+}
+</style>
+<script>
+/* V2.4 Direct Regional Language Choices */
+(function(){
+  const nativeLabel="繁體中文";
+  const nativeCode="zh";
+
+  function mount(){
+    const original=document.querySelector(
+      'button#lang,button#language,button#langToggle'
+    );
+
+    if(!original){
+      console.warn('RetireAsia: language toggle not found');
+      return;
+    }
+
+    if(original.dataset.directLanguageMounted)return;
+    original.dataset.directLanguageMounted='true';
+
+    const group=document.createElement('div');
+    group.className='v24-direct-languages';
+    group.setAttribute('role','group');
+    group.setAttribute('aria-label','Language');
+
+    const en=document.createElement('button');
+    const local=document.createElement('button');
+
+    en.type=local.type='button';
+    en.textContent='English';
+    local.textContent=nativeLabel;
+
+    group.append(en,local);
+    original.after(group);
+    original.hidden=true;
+    original.style.display='none';
+
+    function active(){
+      const lang=document.documentElement.lang.toLowerCase();
+      return lang.startsWith(nativeCode)?nativeCode:'en';
+    }
+
+    function refresh(){
+      en.setAttribute('aria-pressed',
+        String(active()==='en'));
+      local.setAttribute('aria-pressed',
+        String(active()===nativeCode));
+    }
+
+    function choose(code){
+      if(active()!==code)original.click();
+      refresh();
+      setTimeout(refresh,100);
+    }
+
+    en.addEventListener('click',()=>choose('en'));
+    local.addEventListener('click',()=>choose(nativeCode));
+
+    new MutationObserver(refresh).observe(
+      document.documentElement,{
+        attributes:true,
+        attributeFilter:['lang']
+      }
+    );
+
+    refresh();
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',mount);
+  }else{
+    mount();
+  }
+})();
+</script>
+</body></html>
