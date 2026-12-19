@@ -90,7 +90,7 @@ function render(container,series,options){
   const start=Math.min(...data.map(s=>s.points[0][0]));
   const end=Math.max(start,...data.map(s=>s.points.at(-1)[0]));
 
-  const locale=document.documentElement.lang||'en';
+  const locale=options.lang||document.documentElement.lang||'en';
   const labels=words[locale]||words.en;
   const fmt=v=>v.toLocaleString('en-US',{
     maximumFractionDigits:2
@@ -455,7 +455,7 @@ else root.RetireFinancialChart=api;
     FC.render(panel,series,{
       currency:options.currency,
       baseYear:options.baseYear,
-      title:c[0]
+      title:c[0],lang
     });
   };
 })(globalThis);

@@ -42,7 +42,7 @@ calendar:{
   currency:'SGD',
   origin:p.age,
   baseYear:new Date().getFullYear()+p.age-RetireNumbers.read($('sg_age'))
-},none:'Not reached',shortfall:'First shortfall age'});rows=rows.map((q,i)=>({...q,withoutCare:base.rows[i].balance}));exportHeads=[...heads,'Balance without additional care (SGD)'];exportCols=[...cols,'withoutCare'];}const z=project({...p,rate:0});root.RetireReturnGraph?.($('sgRetResult'),[{label:p.rate+'% return',points:[[p.age,p.balance],...r.rows.map(q=>[q.age,q.balance])],shortfall:r.firstShortfall===null?null:p.age+r.firstShortfall/12},{label:'0% return',points:[[p.age,p.balance],...z.rows.map(q=>[q.age,q.balance])],shortfall:z.firstShortfall===null?null:p.age+z.firstShortfall/12}],{title:'Retirement savings (SGD) by age',
+},none:'Not reached',shortfall:'First shortfall age'});rows=rows.map((q,i)=>({...q,withoutCare:base.rows[i].balance}));exportHeads=[...heads,'Balance without additional care (SGD)'];exportCols=[...cols,'withoutCare'];}const z=project({...p,rate:0});root.RetireReturnGraph?.($('sgRetResult'),[{label:p.rate+'% return',points:[[p.age,p.balance],...r.rows.map(q=>[q.age,q.balance])],shortfall:r.firstShortfall===null?null:p.age+r.firstShortfall/12},{label:'0% return',points:[[p.age,p.balance],...z.rows.map(q=>[q.age,q.balance])],shortfall:z.firstShortfall===null?null:p.age+z.firstShortfall/12}],{title:'Retirement savings (SGD) by calendar year',
 calendar:{
   currency:'SGD',
   origin:p.age,
