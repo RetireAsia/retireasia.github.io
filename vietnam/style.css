@@ -1,1 +1,88 @@
 *{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;color:#252525;background:#fff8ed}main{max-width:900px;margin:auto;padding:16px}header{background:#b71920;color:white;padding:16px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:1.35rem;margin:0}fieldset{border:1px solid #ddd;border-radius:10px;background:white;margin:16px 0;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}legend{font-weight:700;color:#a4141b}label{display:flex;flex-direction:column;gap:6px}input,select,button{font:inherit;padding:10px;border:1px solid #aaa;border-radius:6px;min-width:0}button{background:#b71920;color:white;cursor:pointer;margin:4px}button:disabled{opacity:.5}header button{background:#ffdf44;color:#222}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:8px;text-align:right;border-bottom:1px solid #ddd}.scroll{overflow-x:auto}#results{margin:16px 0}p{line-height:1.5}
+
+/* V2.4 Soft Teal & Sage */
+:root, :root[data-country] {
+  color-scheme: light;
+  --primary: #397D80;
+  --accent: #397D80;
+  --green: #397D80;
+  --button: #397D80;
+  --mint: #FFFFFF;
+  --hero: #E8F1EF;
+  --bg: #F7F9F8;
+  --panel: #FFFFFF;
+  --metric: #E8F1EF;
+  --border: #D4E2DF;
+  --muted: #526777;
+  --chart2: #5979B8;
+  --chart3: #B77932;
+}
+body {
+  background: #F7F9F8;
+  color: #243B53;
+}
+header {
+  background: #243B53;
+  color: #FFFFFF;
+}
+button, nav a {
+  border-radius: 10px;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 10px 16px;
+}
+button:not(:disabled) {
+  background: #397D80;
+  color: #FFFFFF;
+  border-color: #397D80;
+}
+button:not(:disabled):hover {
+  background: #2D686B;
+}
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),
+select {
+  min-height: 48px;
+  background: #FFFFFF;
+  color: #243B53;
+  font-size: 16px;
+  border-radius: 9px;
+}
+button[id*="export" i],
+button[id*="excel" i],
+button[id*="csv" i],
+button[id*="reset" i] {
+  background: #E8F1EF;
+  color: #285E61;
+  border: 1px solid #D4E2DF;
+  min-height: 48px;
+}
+button[id*="export" i]:hover:not(:disabled),
+button[id*="excel" i]:hover:not(:disabled),
+button[id*="csv" i]:hover:not(:disabled),
+button[id*="reset" i]:hover:not(:disabled) {
+  background: #D4E2DF;
+  color: #285E61;
+}
+input[required], select[required] {
+  border: 2px solid #B77932;
+}
+.hero, .metric {
+  background: #E8F1EF;
+}
+.hero strong {
+  color: #285E61;
+}
+button:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible {
+  outline: 2px solid #397D80;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  button, select {
+    min-height: 48px;
+  }
+}

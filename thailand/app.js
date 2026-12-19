@@ -45,6 +45,31 @@ function render() {
       ]
     });
     latestProjection = data;
+    globalThis.RetireTHProjection={
+      currentAge:Number($('age').value),
+      retirementAge:Number($('retire').value),
+      employment:data.pillars[0].finalBalance,
+      cash:data.pillars[1].finalBalance,
+      investments:data.pillars[2].finalBalance
+    };
+
+    document.dispatchEvent(
+      new CustomEvent('retireasia:th-projection')
+    );
+
+const pillarChart=document.getElementById('v24PillarAccum')||document.createElement('div');
+pillarChart.id='v24PillarAccum';
+$('projectionBars').after(pillarChart);
+const pillarSeries=data.pillars.map((p,i)=>({
+ key:['statutory','bank','otherLiquid'][i],
+ label:thai?['เงินออมจากการทำงาน','เงินสดและเงินฝาก','เงินลงทุน'][i]:['Employment savings','Cash and bank','Investments'][i],
+ points:[[0,p.openingBalance],...p.forecast.map(r=>[r.year,r.closingBalance])]
+}));
+globalThis.RetireFinancialChart.render(pillarChart,[
+ {key:'total',label:thai?'รวมทั้งหมด':'Total wealth',points:pillarSeries[0].points.map(([y],i)=>[y,pillarSeries.reduce((sum,s)=>sum+s.points[i][1],0)])},
+ ...pillarSeries
+],{currency:'THB',baseYear:new Date().getFullYear(),title:thai?'ประมาณการสินทรัพย์ก่อนเกษียณ':'Projected retirement wealth'});
+
     $('thCsv').disabled = false; $('thExcel').disabled = false;
     $('error').textContent = '';
     $('total').textContent = money(data.total);

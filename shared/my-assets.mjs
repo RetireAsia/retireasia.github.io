@@ -8,7 +8,112 @@ const fields=$('myAssetFields');for(const [id,def] of [['myAssetHorizon',35]]){c
 for(const [i,k] of ASSET_KEYS.entries()){const group=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=names[i];group.append(legend);const grid=document.createElement('div');grid.className='fields';for(const [prop,label,min] of [['balance','Current value (RM)',0],['monthlySaving','Monthly addition (RM)',0],['annualReturn','Annual growth (%)',-99.99]]){const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');Object.assign(input,{id:'myAsset_'+k+'_'+prop,type:'number',min,step:'any',value:Number.isFinite(saved[k]?.[prop])&&saved[k][prop]>=min?saved[k][prop]:0});if(prop!=='annualReturn'){RetireNumbers.attach(input);RetireNumbers.optional(input);}l.append(input);grid.append(l);}group.append(grid);fields.append(group);}
 renderCare(fields,saved,'my','en','MYR','my_');const careAge=document.createElement('input');Object.assign(careAge,{type:'number',min:18,max:100,step:1,value:saved.careRetirementAge??60});careAge.id='my_careRetirementAge';const ageLabel=document.createElement('label');ageLabel.textContent='Retirement age for healthcare scenario';ageLabel.append(careAge);$('my_healthcareFields').prepend(ageLabel);careAge.disabled=!$('my_healthcareEnabled').checked;$('my_healthcareEnabled').addEventListener('change',()=>{careAge.disabled=!$('my_healthcareEnabled').checked;render()});
 const headers=['Year','Bank','Unit trusts','Shares','Other liquid','Accessible EPF','Locked EPF','Accessible total','Total wealth','Cumulative shortfall','Accessible without returns'];
-function render(){try{const assets=Object.fromEntries(ASSET_KEYS.map(k=>[k,Object.fromEntries(['balance','monthlySaving','annualReturn'].map(p=>{const el=$('myAsset_'+k+'_'+p);if(!el.validity.valid)throw new Error('Enter valid asset values');return [p,el.value.trim()===''?0:RetireNumbers.read(el)];}))]));const years=p.years,epf=RetireModel.accumulate(p),projection=projectAssets({assets,years});const combined=projection.rows.map((r,i)=>r.total+epf[i].balance);$('myAssetTotal').textContent=money(combined.at(-1));$('myAssetBreakdown').innerHTML=[['EPF',epf.at(-1).balance],...ASSET_KEYS.map((k,i)=>[names[i],projection.balances[k]])].map(([n,v])=>'<div class="metric"><small>'+n+'</small><strong>'+money(v)+'</strong></div>').join('');const series=[{name:'Combined wealth',color:'#059669',values:combined},...ASSET_KEYS.map((k,i)=>({name:names[i],color:colors[i],values:projection.rows.map(r=>r.balances[k])}))];const max=Math.max(1,...series.flatMap(s=>s.values)),step=10**Math.floor(Math.log10(max/4)),top=Math.ceil(max/(step*4))*step*4;const x=i=>100+480*i/Math.max(1,years),y=v=>260-220*v/top;const ticks=Array.from({length:5},(_,i)=>i*top/4);const compact=v=>v.toLocaleString('en-MY',{notation:'compact',maximumFractionDigits:2});const grid=ticks.map(v=>'<line x1="100" x2="580" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#cbd5e1"/><text x="92" y="'+(y(v)+4)+'" text-anchor="end">'+compact(v)+'</text>').join('');const xt=[...new Set(Array.from({length:5},(_,i)=>Math.round(years*i/4)))];const axes=xt.map(i=>'<text x="'+x(i)+'" y="280" text-anchor="middle">'+i+'</text>').join('');const lines=series.map(s=>'<polyline fill="none" stroke="'+s.color+'" stroke-width="2.5" points="'+s.values.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>'+[0,s.values.length-1].map(i=>'<circle cx="'+x(i)+'" cy="'+y(s.values[i])+'" r="3" fill="'+s.color+'"><title>'+s.name+': '+money(s.values[i])+'</title></circle>').join('')).join('');$('myAssetGraph').innerHTML='<svg viewBox="0 0 660 315" role="img" aria-label="Combined retirement wealth projection in Malaysian ringgit by year" style="width:100%;font-size:12px;fill:currentColor">'+grid+axes+lines+'<text x="340" y="307" text-anchor="middle">Years from now</text><text transform="translate(18 150) rotate(-90)" text-anchor="middle">Asset value (RM)</text></svg><div class="scroll"><table><thead><tr><th>Asset</th><th>Starting value</th><th>Ending value</th></tr></thead><tbody>'+series.map(s=>'<tr><td><span style="color:'+s.color+'">●</span> '+s.name+'</td><td>'+money(s.values[0])+'</td><td>'+money(s.values.at(-1))+'</td></tr>').join('')+'</tbody></table></div>';const horizon=Number($('myAssetHorizon').value);if(!$('myAssetHorizon').value||!Number.isInteger(horizon)||horizon<1||horizon>100)throw new Error('Invalid horizon');const age=$('myEpfAge').valueAsNumber,access=globalThis.RetireMyEPFAccess.project({...p,age,flexible:age<55?RetireNumbers.read($('myEpfFlexible')):0,emas:age>=55&&age<60?RetireNumbers.read($('myEpfEmas')):0});const statutoryTranches=[{balance:access.accessible,month:0},{balance:access.locked,month:Math.max(0,((access.retirementAge<55?55:60)-access.retirementAge)*12)}];const care=readCare('my_'),input={...{assets:Object.fromEntries(ASSET_KEYS.map(k=>[k,{balance:projection.balances[k],annualReturn:assets[k].annualReturn}])),years:horizon,monthlyExpense:p.withdrawal,inflation:p.indexed?p.inflation:0,statutoryBalance:access.total,statutoryReturn:p.rate,statutoryTranches},retirementAge:Number(careAge.value),healthcare:care.healthcareEnabled?care.healthcare:null};const result=compareDrawdown(input),baseline=care.healthcareEnabled?compareDrawdown({...input,healthcare:{...care.healthcare,careCost:0,careBenefit:0}}).withReturn:null;const w=result.withReturn,z=result.withoutReturn;$('myAssetDuration').textContent=w.firstShortfall===null?'At least '+horizon+' years':Math.floor(w.monthsFunded/12)+' years '+w.monthsFunded%12+' months';chart('myAssetRetGraph',[{label:'Accessible funds with returns',color:'#059669',values:w.rows.map(r=>r.accessible)},{label:'Accessible funds without returns',color:'#64748b',dash:true,values:z.rows.map(r=>r.accessible)}],horizon);exportHeaders=[...headers,...(baseline?['Accessible without additional care']:[])];if(baseline){const anchor=document.createElement('div');anchor.id='myCareGraph';$('myAssetRetGraph').append(anchor);globalThis.RetireReturnGraph?.(anchor,[{label:'With additional care',points:w.rows.map(r=>[Number(careAge.value)+r.year,r.accessible]),shortfall:w.firstShortfall===null?null:Number(careAge.value)+w.firstShortfall/12},{label:'Without additional care',points:baseline.rows.map(r=>[Number(careAge.value)+r.year,r.accessible]),shortfall:baseline.firstShortfall===null?null:Number(careAge.value)+baseline.firstShortfall/12}],{title:'Long-term care scenario (MYR)',none:'Not reached',shortfall:'First shortfall age'});const carePanel=anchor.nextElementSibling;if(carePanel?.matches('[data-return-graph]'))anchor.append(carePanel);}exportRows=w.rows.map((r,i)=>[r.year,...ASSET_KEYS.map(k=>r.balances[k]),r.statutoryAvailable,r.locked,r.accessible,r.total,r.shortfall,z.rows[i].accessible,...(baseline?[baseline.rows[i].accessible]:[])]);$('myAssetRetTable').innerHTML=table(exportHeaders,exportRows.map(r=>r.map((v,i)=>i?money(v):v)));try{localStorage.setItem(key,JSON.stringify({...assets,myAssetHorizon:horizon,...care,careRetirementAge:Number(careAge.value)}));}catch{}}catch(e){$('myAssetTotal').textContent='Check asset inputs';$('myAssetBreakdown').replaceChildren();$('myAssetGraph').replaceChildren();$('myAssetDuration').textContent='Check inputs';$('myAssetRetGraph').replaceChildren();$('myAssetRetTable').replaceChildren();exportRows=[];}}
+function render(){try{const assets=Object.fromEntries(ASSET_KEYS.map(k=>[k,Object.fromEntries(['balance','monthlySaving','annualReturn'].map(p=>{const el=$('myAsset_'+k+'_'+p);if(!el.validity.valid)throw new Error('Enter valid asset values');return [p,el.value.trim()===''?0:RetireNumbers.read(el)];}))]));const years=p.years,epf=RetireModel.accumulate(p),projection=projectAssets({assets,years});const combined=projection.rows.map((r,i)=>r.total+epf[i].balance);$('myAssetTotal').textContent=money(combined.at(-1));$('myAssetBreakdown').innerHTML=[['EPF',epf.at(-1).balance],...ASSET_KEYS.map((k,i)=>[names[i],projection.balances[k]])].map(([n,v])=>'<div class="metric"><small>'+n+'</small><strong>'+money(v)+'</strong></div>').join('');
+const FC=globalThis.RetireFinancialChart;
+const palette=FC.palette;
+const now=FC.calendarYear();
+const retirementYear=FC.calendarYear(years);
+const assetSeries=(rows)=>ASSET_KEYS.map((k,i)=>({
+  key:k,
+  label:names[i],
+  color:palette[k],
+  points:rows.map(r=>[r.year,r.balances[k]])
+}));
+
+FC.render($('myAssetGraph'),[
+  {
+    key:'total',
+    label:'Combined wealth',
+    points:combined.map((v,i)=>[i,v])
+  },
+  {
+    key:'statutory',
+    label:'EPF',
+    points:epf.map((r,i)=>[i,r.balance])
+  },
+  ...assetSeries(projection.rows)
+],{
+  currency:'MYR',
+  baseYear:now,
+  title:'Projected retirement wealth'
+});
+const horizon=Number($('myAssetHorizon').value);if(!$('myAssetHorizon').value||!Number.isInteger(horizon)||horizon<1||horizon>100)throw new Error('Invalid horizon');const age=$('myEpfAge').valueAsNumber,access=globalThis.RetireMyEPFAccess.project({...p,age,flexible:age<55?RetireNumbers.read($('myEpfFlexible')):0,emas:age>=55&&age<60?RetireNumbers.read($('myEpfEmas')):0});const statutoryTranches=[{balance:access.accessible,month:0},{balance:access.locked,month:Math.max(0,((access.retirementAge<55?55:60)-access.retirementAge)*12)}];const care=readCare('my_'),input={...{assets:Object.fromEntries(ASSET_KEYS.map(k=>[k,{balance:projection.balances[k],annualReturn:assets[k].annualReturn}])),years:horizon,monthlyExpense:p.withdrawal,inflation:p.indexed?p.inflation:0,statutoryBalance:access.total,statutoryReturn:p.rate,statutoryTranches},retirementAge:access.retirementAge,healthcare:care.healthcareEnabled?care.healthcare:null};const result=compareDrawdown(input),baseline=care.healthcareEnabled?compareDrawdown({...input,healthcare:{...care.healthcare,careCost:0,careBenefit:0}}).withReturn:null;const w=result.withReturn,z=result.withoutReturn;$('myAssetDuration').textContent=w.firstShortfall===null?'At least '+horizon+' years':Math.floor(w.monthsFunded/12)+' years '+w.monthsFunded%12+' months';
+const retirementGraphs=$('myAssetRetGraph');
+retirementGraphs.replaceChildren();
+
+const drawdownGraph=document.createElement('div');
+drawdownGraph.id='myIndividualDrawdownGraph';
+retirementGraphs.append(drawdownGraph);
+
+FC.render(drawdownGraph,[
+  {
+    key:'total',
+    label:'Total wealth',
+    points:w.rows.map(r=>[r.year,r.total])
+  },
+  ...assetSeries(w.rows),
+  {
+    key:'statutory',
+    label:'Accessible EPF',
+    points:w.rows.map(r=>[r.year,r.statutoryAvailable])
+  },
+  {
+    key:'restricted',
+    label:'Locked EPF',
+    points:w.rows.map(r=>[r.year,r.locked])
+  }
+],{
+  currency:'MYR',
+  baseYear:retirementYear,
+  title:'Individual asset drawdown'
+});
+
+const sustainabilityGraph=document.createElement('div');
+sustainabilityGraph.id='mySustainabilityGraph';
+retirementGraphs.append(sustainabilityGraph);
+
+FC.render(sustainabilityGraph,[
+  {
+    key:'total',
+    label:'Accessible funds with returns',
+    points:w.rows.map(r=>[r.year,r.accessible])
+  },
+  {
+    key:'noReturn',
+    label:'Accessible funds without returns',
+    dash:true,
+    points:z.rows.map(r=>[r.year,r.accessible])
+  }
+],{
+  currency:'MYR',
+  baseYear:retirementYear,
+  title:'Retirement funding sustainability'
+});
+exportHeaders=[...headers,...(baseline?['Accessible without additional care']:[])];
+if(baseline){
+  const careGraph=document.createElement('div');
+  careGraph.id='myCareGraph';
+  retirementGraphs.append(careGraph);
+
+  FC.render(careGraph,[
+    {
+      key:'total',
+      label:'With additional care',
+      points:w.rows.map(r=>[r.year,r.accessible])
+    },
+    {
+      key:'noReturn',
+      label:'Without additional care',
+      dash:true,
+      points:baseline.rows.map(r=>[r.year,r.accessible])
+    }
+  ],{
+    currency:'MYR',
+    baseYear:retirementYear,
+    title:'Long-term care scenario (MYR)'
+  });
+}
+exportRows=w.rows.map((r,i)=>[r.year,...ASSET_KEYS.map(k=>r.balances[k]),r.statutoryAvailable,r.locked,r.accessible,r.total,r.shortfall,z.rows[i].accessible,...(baseline?[baseline.rows[i].accessible]:[])]);$('myAssetRetTable').innerHTML=table(exportHeaders,exportRows.map(r=>r.map((v,i)=>i?money(v):v)));try{localStorage.setItem(key,JSON.stringify({...assets,myAssetHorizon:horizon,...care,careRetirementAge:Number(careAge.value)}));}catch{}}catch(e){$('myAssetTotal').textContent='Check asset inputs';$('myAssetBreakdown').replaceChildren();$('myAssetGraph').replaceChildren();$('myAssetDuration').textContent='Check inputs';$('myAssetRetGraph').replaceChildren();$('myAssetRetTable').replaceChildren();exportRows=[];}}
 $('myEpfAccess').addEventListener('input',render);fields.addEventListener('input',render);$('inputs').addEventListener('input',render);$('reset').addEventListener('click',()=>queueMicrotask(render));render();
 
 for(const id of ['myAssetHorizon','withdrawInputs'])$(id).addEventListener('input',render);$('indexed').addEventListener('change',render);$('myAssetReset').onclick=()=>{for(const el of fields.querySelectorAll('input[id^="myAsset_"]'))RetireNumbers.write(el,0);$('my_healthcare').remove();renderCare(fields,{},'my','en','MYR','my_');$('my_healthcareFields').prepend(ageLabel);careAge.value=60;careAge.disabled=true;$('my_healthcareEnabled').addEventListener('change',()=>{careAge.disabled=!$('my_healthcareEnabled').checked;render()});$('myAssetHorizon').value=35;render();};$('myAssetExcel').onclick=()=>{if(exportRows.length)RetireExcel.download('RetireAsia-MY-combined.xlsx',exportHeaders,exportRows,[0]);};$('myAssetCSV').onclick=()=>{if(!exportRows.length)return;const url=URL.createObjectURL(new Blob([RetireExcel.csv(exportHeaders,exportRows)],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='RetireAsia-MY-combined.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};

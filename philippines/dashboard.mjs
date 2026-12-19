@@ -6,7 +6,7 @@ import {projectRetirement} from './ph-retirement.mjs';
 export function dashboard(x){
  const {profile,salary,age,retire,expense,capital,monthly,rate,inflation,pension,amc,service,option,statutory}=x;
  if(!['private','government','self','ofw'].includes(profile)||![salary,age,retire,expense,capital,monthly,rate,inflation,pension,amc,service,statutory].every(Number.isFinite)||age<18||retire<age||retire>=95||[salary,expense,capital,monthly,pension,statutory].some(n=>n<0))throw Error('Invalid inputs');
- const wealth=projectWealth([{id:'personal',type:'investment',balance:capital,monthly,annualReturn:rate},...['bank','unitTrust','shares'].map(id=>({id,type:'investment',balance:x[id+'Balance']??0,monthly:x[id+'Monthly']??0,annualReturn:x[id+'Rate']??0}))],retire-age).net;
+ const wealthProjection=projectWealth([{id:'personal',type:'investment',balance:capital,monthly,annualReturn:rate},...['bank','unitTrust','shares'].map(id=>({id,type:'investment',balance:x[id+'Balance']??0,monthly:x[id+'Monthly']??0,annualReturn:x[id+'Rate']??0}))],retire-age);const wealth=wealthProjection.net;
  const g=profile==='government'?gsis({amc,months:service*12,age:retire,option}):null;
  const auto=profile==='private'&&x.autoSSS===1;
  const sss=auto?basePension({amsc:x.sssAMSC,service:x.sssYears,months:x.sssMonths,age:retire}):null;
@@ -18,5 +18,5 @@ export function dashboard(x){
  booster:project({opening:x.boostOpening,monthly:c?.booster??0,annualRate:x.boostRate,months}).balance}:null;
  const incomes=g?(g.eligible?[{amount:g.lumpSum,frequency:'once'},{amount:g.pension,start:g.deferMonths}]:[]):(sss?(sss.eligible?[{amount:sss.pension},{amount:sss.pension,frequency:"annual",start:11}]:[]):[{amount:pension}]);
  const result=projectRetirement({age:retire,months:(95-retire)*12,capital:wealth+statutory+(savings?Object.values(savings).reduce((a,b)=>a+b,0):0),expense:expense*(1+inflation/100)**(retire-age),inflation:inflation/100,annualReturn:rate/100,incomes});
- return {wealth,sss,savings,contributions:profile==='private'?contribution(salary):null,gsis:g,...result};
+ return {wealth,wealthProjection,sss,savings,contributions:profile==='private'?contribution(salary):null,gsis:g,...result};
 }

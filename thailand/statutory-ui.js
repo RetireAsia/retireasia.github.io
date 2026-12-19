@@ -61,11 +61,416 @@ run('pvdcalc',()=>{
 });
 const thCarePrefix='th_main_',thCareHost=byId('drawcalc').parentNode,thCareMount=state=>{byId(thCarePrefix+'healthcare')?.remove();RetireHealthcare.renderCare(thCareHost,state,'th',isThai()?'th':'en','THB',thCarePrefix);};thCareMount({});const thCarePanel=document.createElement('div'),thCareAnchor=document.createElement('div');thCarePanel.id='thCareComparison';thCarePanel.append(thCareAnchor);thCareHost.append(thCarePanel);thCarePanel.hidden=true;
 run('drawcalc',()=>{
- const inputs={openingBalance:RetireNumbers.read(byId('drawbalance')),monthlyExpense:RetireNumbers.read(byId('drawexpense')),monthlyPension:RetireNumbers.read(byId('drawpension')),annualReturn:byId('drawreturn').value,annualInflation:byId('drawinflation').value,annualPensionGrowth:byId('drawpensiongrowth').value,maxYears:byId('drawyears').value};const care=RetireHealthcare.readCare(thCarePrefix);inputs.healthcare=care.healthcareEnabled?care.healthcare:null;inputs.retirementAge=Number(byId('retire').value);const r=RetireAsiaThailandStatutory.retirementDrawdown(inputs),z=RetireAsiaThailandStatutory.retirementDrawdown({...inputs,annualReturn:0});const points=q=>[[0,q.openingBalanceTHB],...q.rows.filter((a,i)=>a.month%12===0||i===q.rows.length-1).map(a=>[a.month/12,a.closingBalanceTHB])];globalThis.RetireReturnGraph?.(byId('drawout'),[{label:inputs.annualReturn+'%',points:points(r),shortfall:r.depletedAtMonth===null?null:r.depletedAtMonth/12},{label:'0%',points:points(z),shortfall:z.depletedAtMonth===null?null:z.depletedAtMonth/12}],{end:Number(inputs.maxYears),title:msg('Retirement savings (THB) by year','เงินออมหลังเกษียณ (บาท) ตามปี'),shortfall:msg('Depletion (years)','เงินหมด (ปี)'),none:msg('Not reached','ไม่ถึง')});
- thCarePanel.hidden=!care.healthcareEnabled;if(care.healthcareEnabled){const c=RetireHealthcare.careLabels('th',isThai()?'th':'en'),base=RetireAsiaThailandStatutory.retirementDrawdown({...inputs,healthcare:{...care.healthcare,careCost:0,careBenefit:0}});globalThis.RetireReturnGraph(thCareAnchor,[{label:c[14],points:points(r),shortfall:r.depletedAtMonth===null?null:r.depletedAtMonth/12},{label:c[15],points:points(base),shortfall:base.depletedAtMonth===null?null:base.depletedAtMonth/12}],{title:c[16]+' (THB)',none:msg('Not reached','ไม่ถึง'),shortfall:msg('Depletion (years)','เงินหมด (ปี)'),end:Number(inputs.maxYears)});}
+ const inputs={openingBalance:RetireNumbers.read(byId('drawbalance')),monthlyExpense:RetireNumbers.read(byId('drawexpense')),monthlyPension:RetireNumbers.read(byId('drawpension')),annualReturn:byId('drawreturn').value,annualInflation:byId('drawinflation').value,annualPensionGrowth:byId('drawpensiongrowth').value,maxYears:byId('drawyears').value};const care=RetireHealthcare.readCare(thCarePrefix);inputs.healthcare=care.healthcareEnabled?care.healthcare:null;inputs.retirementAge=Number(byId('retire').value);const r=RetireAsiaThailandStatutory.retirementDrawdown(inputs),z=RetireAsiaThailandStatutory.retirementDrawdown({...inputs,annualReturn:0});const points=q=>[[0,q.openingBalanceTHB],...q.rows.filter((a,i)=>a.month%12===0||i===q.rows.length-1).map(a=>[a.month/12,a.closingBalanceTHB])];globalThis.RetireReturnGraph?.(byId('drawout'),[{label:inputs.annualReturn+'%',points:points(r),shortfall:r.depletedAtMonth===null?null:r.depletedAtMonth/12},{label:'0%',points:points(z),shortfall:z.depletedAtMonth===null?null:z.depletedAtMonth/12}],{end:Number(inputs.maxYears),title:msg('Retirement savings (THB) by year','เงินออมหลังเกษียณ (บาท) ตามปี'),calendar:{currency:'THB',origin:0,baseYear:new Date().getFullYear()
+  +Number(byId('retire').value)
+  -Number(byId('age').value)},shortfall:msg('Depletion (years)','เงินหมด (ปี)'),none:msg('Not reached','ไม่ถึง')});
+ thCarePanel.hidden=!care.healthcareEnabled;if(care.healthcareEnabled){const c=RetireHealthcare.careLabels('th',isThai()?'th':'en'),base=RetireAsiaThailandStatutory.retirementDrawdown({...inputs,healthcare:{...care.healthcare,careCost:0,careBenefit:0}});globalThis.RetireReturnGraph(thCareAnchor,[{label:c[14],points:points(r),shortfall:r.depletedAtMonth===null?null:r.depletedAtMonth/12},{label:c[15],points:points(base),shortfall:base.depletedAtMonth===null?null:base.depletedAtMonth/12}],{title:c[16]+' (THB)',calendar:{currency:'THB',origin:0,baseYear:new Date().getFullYear()
+  +Number(byId('retire').value)
+  -Number(byId('age').value)},none:msg('Not reached','ไม่ถึง'),shortfall:msg('Depletion (years)','เงินหมด (ปี)'),end:Number(inputs.maxYears)});}
  byId('drawout').textContent=r.depletedAtMonth?msg('Funds are projected to deplete after ','คาดว่าเงินจะหมดภายใน ')+r.depletedAtMonth+msg(' months (',' เดือน (')+(r.depletedAtMonth/12).toFixed(1)+msg(' years) under these assumptions.',' ปี) ภายใต้สมมติฐานนี้'):msg('Funds remain after ','หลังจาก ')+r.yearsSimulated.toFixed(1)+msg(' years: ',' ปี คาดว่าจะยังมีเงินเหลือ ')+baht(r.finalBalanceTHB)+'.';
 });
 window.RetireAsiaThailandRefreshStatutoryOutputs=()=>{const care=RetireHealthcare.readCare(thCarePrefix);thCareMount(care);
  const pairs=[['s33out','s33calc'],['s39out','s39calc'],['s40out','s40calc'],['nsfout','nsfcalc'],['pvdout','pvdcalc'],['drawout','drawcalc']];
  for(const [out,button] of pairs)if(byId(out).textContent.trim())byId(button).click();
 };
+
+
+/* V2.4 Statutory Automatic Calculation */
+{
+  const groups=['s33','s39','s40','nsf','pvd','draw'];
+  const timers=new Map();
+
+  function fields(group){
+    return [...document.querySelectorAll(
+      'input[id],select[id],textarea[id]'
+    )].filter(el=>
+      el.id.startsWith(group)||
+      (group==='draw'&&el.id.startsWith(thCarePrefix))
+    );
+  }
+
+  function clearResult(group){
+    const out=byId(group+'out');
+    out.textContent='';
+
+    if(group==='draw'){
+      const graph=out.nextElementSibling;
+      if(graph?.matches('[data-return-graph]')){
+        graph.remove();
+      }
+      thCarePanel.hidden=true;
+    }
+  }
+
+  function schedule(group){
+    clearTimeout(timers.get(group));
+    clearResult(group);
+
+    timers.set(group,setTimeout(()=>{
+      const invalid=fields(group).some(el=>
+        !el.disabled&&el.willValidate&&!el.validity.valid
+      );
+
+      if(invalid)return;
+      byId(group+'calc').click();
+    },300));
+  }
+
+  function onChange(e){
+    const el=e.target;
+
+    if(!el.matches('input[id],select[id],textarea[id]')){
+      return;
+    }
+
+    if(el.id.startsWith(thCarePrefix)||el.id==='retire'){
+      schedule('draw');
+      return;
+    }
+
+    const group=groups.find(g=>el.id.startsWith(g));
+
+    if(group)schedule(group);
+  }
+
+  document.addEventListener('input',onChange);
+  document.addEventListener('change',onChange);
+
+  for(const group of groups){
+    byId(group+'calc').addEventListener('click',()=>{
+      clearTimeout(timers.get(group));
+    },true);
+  }
+}
+
+
+/* V2.4 Thailand Inflation Linkage */
+{
+  const source=byId('infl');
+  const target=byId('drawinflation');
+  const storageKey='retireasia-th-inflation-override-v24';
+
+  let manual=false;
+
+  try{
+    manual=localStorage.getItem(storageKey)==='true';
+  }catch{}
+
+  const status=document.createElement('small');
+  status.style.cssText=
+    'display:block;margin:6px 0;color:#285E61';
+
+  const restore=document.createElement('button');
+  restore.type='button';
+  restore.style.cssText=
+    'background:#E8F1EF;color:#285E61;min-height:48px';
+
+  target.after(status,restore);
+
+  function setManual(value){
+    manual=value;
+    try{
+      localStorage.setItem(storageKey,String(value));
+    }catch{}
+  }
+
+  function apply(){
+    const value=Number(source.value);
+
+    restore.textContent=msg(
+      'Use projected inflation',
+      'ใช้อัตราเงินเฟ้อจากแผนหลัก'
+    );
+
+    const valid=source.value.trim()!==''&&
+      Number.isFinite(value)&&
+      value>=0&&value<=30;
+
+    restore.disabled=!valid;
+
+    if(!valid){
+      status.textContent=msg(
+        'Enter a valid inflation assumption.',
+        'กรุณาระบุอัตราเงินเฟ้อที่ถูกต้อง'
+      );
+      return;
+    }
+
+    if(manual){
+      status.textContent=msg(
+        'Manual inflation override',
+        'กำหนดอัตราเงินเฟ้อเอง'
+      );
+      return;
+    }
+
+    if(Number(target.value)!==value){
+      RetireNumbers.write(target,value);
+      target.dispatchEvent(
+        new Event('change',{bubbles:true})
+      );
+    }
+
+    status.textContent=msg(
+      'Linked to the main retirement projection',
+      'เชื่อมโยงกับแผนเกษียณหลัก'
+    );
+  }
+
+  target.addEventListener('input',()=>{
+    setManual(true);
+    apply();
+  });
+
+  source.addEventListener('input',apply);
+  source.addEventListener('change',apply);
+
+  restore.addEventListener('click',()=>{
+    setManual(false);
+    apply();
+  });
+
+  new MutationObserver(apply).observe(
+    document.documentElement,{
+      attributes:true,
+      attributeFilter:['lang']
+    }
+  );
+
+  apply();
+}
+
+
+/* V2.4 Thailand Capital Linkage */
+{
+  const field=byId('drawbalance');
+  const key='retireasia-th-capital-link-v24';
+
+  let state={manual:false,includeEmployment:false};
+
+  try{
+    state={
+      ...state,
+      ...JSON.parse(localStorage.getItem(key)||'{}')
+    };
+  }catch{}
+
+  const panel=document.createElement('div');
+  panel.style.cssText=
+    'padding:12px;background:#E8F1EF;'+
+    'border:1px solid #D4E2DF;border-radius:10px';
+
+  const status=document.createElement('p');
+  const confirm=document.createElement('input');
+  confirm.type='checkbox';
+  confirm.checked=state.includeEmployment;
+
+  const label=document.createElement('label');
+  const caption=document.createElement('span');
+  label.append(confirm,caption);
+
+  const restore=document.createElement('button');
+  restore.type='button';
+
+  panel.append(status,label,restore);
+  field.closest('label').after(panel);
+
+  function save(){
+    try{
+      localStorage.setItem(key,JSON.stringify(state));
+    }catch{}
+  }
+
+  function apply(){
+    const p=globalThis.RetireTHProjection;
+
+    caption.textContent=msg(
+      'Include employment savings confirmed available at retirement',
+      'รวมเงินออมจากการจ้างงานที่ยืนยันว่าถอนได้เมื่อเกษียณ'
+    );
+
+    restore.textContent=msg(
+      'Use projected retirement savings',
+      'ใช้เงินออมเกษียณจากแผนหลัก'
+    );
+
+    const valid=p&&[
+      p.cash,p.investments,p.employment
+    ].every(v=>Number.isFinite(v)&&v>=0);
+
+    restore.disabled=!valid;
+
+    if(!valid){
+      status.textContent=msg(
+        'Valid retirement projection required.',
+        'กรุณาตรวจสอบแผนเกษียณ'
+      );
+      return;
+    }
+
+    const projected=p.cash+p.investments+
+      (state.includeEmployment?p.employment:0);
+
+    if(state.manual){
+      status.textContent=msg(
+        'Manual savings override',
+        'กำหนดเงินออมเอง'
+      );
+      return;
+    }
+
+    if(RetireNumbers.read(field)!==projected){
+      RetireNumbers.write(field,projected);
+      field.dispatchEvent(
+        new Event('change',{bubbles:true})
+      );
+    }
+
+    status.textContent=msg(
+      'Linked projected retirement savings: ',
+      'เงินออมเกษียณจากแผนหลัก: '
+    )+baht(projected);
+  }
+
+  field.addEventListener('input',()=>{
+    state.manual=true;
+    save();
+    apply();
+  });
+
+  confirm.addEventListener('change',()=>{
+    state.includeEmployment=confirm.checked;
+    save();
+    apply();
+  });
+
+  restore.addEventListener('click',()=>{
+    state.manual=false;
+    save();
+    apply();
+  });
+
+  document.addEventListener(
+    'retireasia:th-projection',apply
+  );
+
+  new MutationObserver(apply).observe(
+    document.documentElement,{
+      attributes:true,
+      attributeFilter:['lang']
+    }
+  );
+
+  apply();
+}
+
+
+/* V2.4 Thailand Pension Linkage */
+{
+  const field=byId('drawpension');
+
+  const panel=document.createElement('div');
+  panel.style.cssText=
+    'padding:12px;background:#E8F1EF;'+
+    'border:1px solid #D4E2DF;border-radius:10px';
+
+  const status=document.createElement('p');
+  const transfer=document.createElement('button');
+  transfer.type='button';
+
+  panel.append(status,transfer);
+  (field.closest('label')||field).after(panel);
+
+  function projection(){
+    try{
+      const age=Number(byId('s33age').value);
+      const retirementAge=Number(byId('retire').value);
+
+      if(age!==retirementAge)return null;
+
+      const result=
+        RetireAsiaThailandStatutory.section33Pension({
+          contributionMonths:byId('s33months').value,
+          averageLast60MonthWage:
+            RetireNumbers.read(byId('s33wage')),
+          age,
+          insuredStatusEnded:byId('s33ended').checked
+        });
+
+      if(!result.eligible||
+         !Number.isFinite(result.monthlyPensionTHB)||
+         result.monthlyPensionTHB<0)return null;
+
+      return result.monthlyPensionTHB;
+
+    }catch{
+      return null;
+    }
+  }
+
+  function refresh(){
+    const amount=projection();
+
+    transfer.textContent=msg(
+      'Use estimated Section 33 pension',
+      'ใช้ประมาณการบำนาญมาตรา 33'
+    );
+
+    transfer.disabled=amount===null;
+
+    status.textContent=amount===null
+      ?msg(
+        'Eligible pension projection at retirement age required.',
+        'ต้องมีประมาณการบำนาญที่เข้าเงื่อนไข ณ อายุเกษียณ'
+      )
+      :msg(
+        'Estimated Section 33 monthly pension: ',
+        'ประมาณการบำนาญรายเดือนมาตรา 33: '
+      )+baht(amount);
+  }
+
+  transfer.addEventListener('click',()=>{
+    const amount=projection();
+
+    if(amount===null)return;
+
+    if(!window.confirm(msg(
+      'Replace monthly pension income with this estimate? Confirm entitlement with SSO and avoid double counting.',
+      'แทนที่รายได้บำนาญรายเดือนด้วยประมาณการนี้หรือไม่ โปรดยืนยันสิทธิกับสำนักงานประกันสังคมและหลีกเลี่ยงการนับซ้ำ'
+    )))return;
+
+    RetireNumbers.write(field,amount);
+
+    field.dispatchEvent(
+      new Event('change',{bubbles:true})
+    );
+
+    refresh();
+
+    status.textContent+=msg(
+      ' — transferred',
+      ' — นำข้อมูลไปใช้แล้ว'
+    );
+  });
+
+  function changed(e){
+    if(e.target.id==='retire'||
+       e.target.id?.startsWith('s33')){
+      refresh();
+    }
+  }
+
+  document.addEventListener('input',changed);
+  document.addEventListener('change',changed);
+
+  byId('s33calc').addEventListener('click',refresh);
+
+  new MutationObserver(refresh).observe(
+    document.documentElement,{
+      attributes:true,
+      attributeFilter:['lang']
+    }
+  );
+
+  refresh();
+}

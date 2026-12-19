@@ -8,6 +8,96 @@
 /* Keep horizontal forecast scrolling native; vertical movement belongs to the host. */
 .scroll{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 </style>
+
+<style>
+/* V2.4 Soft Teal & Sage */
+:root, :root[data-country] {
+  color-scheme: light;
+  --primary: #397D80;
+  --accent: #397D80;
+  --green: #397D80;
+  --button: #397D80;
+  --mint: #FFFFFF;
+  --hero: #E8F1EF;
+  --bg: #F7F9F8;
+  --panel: #FFFFFF;
+  --metric: #E8F1EF;
+  --border: #D4E2DF;
+  --muted: #526777;
+  --chart2: #5979B8;
+  --chart3: #B77932;
+}
+body {
+  background: #F7F9F8;
+  color: #243B53;
+}
+header {
+  background: #243B53;
+  color: #FFFFFF;
+}
+button, nav a {
+  border-radius: 10px;
+  font-weight: 600;
+  min-height: 48px;
+  padding: 10px 16px;
+}
+button:not(:disabled) {
+  background: #397D80;
+  color: #FFFFFF;
+  border-color: #397D80;
+}
+button:not(:disabled):hover {
+  background: #2D686B;
+}
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),
+select {
+  min-height: 48px;
+  background: #FFFFFF;
+  color: #243B53;
+  font-size: 16px;
+  border-radius: 9px;
+}
+button[id*="export" i],
+button[id*="excel" i],
+button[id*="csv" i],
+button[id*="reset" i] {
+  background: #E8F1EF;
+  color: #285E61;
+  border: 1px solid #D4E2DF;
+  min-height: 48px;
+}
+button[id*="export" i]:hover:not(:disabled),
+button[id*="excel" i]:hover:not(:disabled),
+button[id*="csv" i]:hover:not(:disabled),
+button[id*="reset" i]:hover:not(:disabled) {
+  background: #D4E2DF;
+  color: #285E61;
+}
+input[required], select[required] {
+  border: 2px solid #B77932;
+}
+.hero, .metric {
+  background: #E8F1EF;
+}
+.hero strong {
+  color: #285E61;
+}
+button:focus-visible, a:focus-visible,
+input:focus-visible, select:focus-visible {
+  outline: 2px solid #397D80;
+  outline-offset: 3px;
+}
+@media (max-width: 480px) {
+  button, select {
+    min-height: 48px;
+  }
+}
+
+</style>
 </head>
 <body><main class="wrap">
 <header><div class="toolbar"><button id="lang" type="button" class="secondary">ภาษาไทย</button></div><h1 id="title">RetireAsia Thailand</h1><p id="subtitle">Three-pillar retirement wealth planner</p><p id="warning" class="muted">Separate Section 33/39, Section 40, NSF and Provident Fund scenarios are included. CARE is an illustrative estimate based on an SSO draft technical specification and requires official RE data; it is not a confirmed entitlement. Results are not official benefit quotations. Independent Thai statutory and native-language reviews are pending. Financial inputs remain in your browser. Optional usage analytics on the main website require consent and do not include financial inputs.</p></header>
@@ -45,5 +135,92 @@
 <section class="panel" id="thMultiAssets"></section>
 <p id="disclaimer" class="note">Illustrative projection, not a statutory benefit quote or investment advice. Uses annual compounding and year-end additions. Constant returns are assumptions, not guarantees. Taxes, contribution limits, fees beyond net return, market volatility and scheme eligibility are not modelled.</p>
 </main>
-<script src="../number-format.js"></script><script src="excel-export.js"></script><script src="engine.js"></script><script src="eligibility.js"></script><script src="statutory.js"></script><script src="app.js"></script><script src="return-graph.js"></script><script src="../shared/healthcare-classic.js"></script><script src="statutory-ui.js"></script><script src="multi-assets.js"></script><script src="frame-height.js"></script>
-</body></html>
+<script src="../number-format.js"></script><script src="excel-export.js"></script><script src="engine.js"></script><script src="eligibility.js"></script><script src="statutory.js"></script><script src="app.js"></script><script src="../shared/financial-chart.js"></script>
+<script src="return-graph.js"></script><script src="../shared/healthcare-classic.js"></script><script src="statutory-ui.js"></script><script src="multi-assets.js"></script><script src="frame-height.js"></script>
+<style>
+/* V2.4 Language Buttons */
+.v24-language-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px 0;
+}
+.v24-language-buttons button:not(:disabled) {
+  flex:1 1 110px;
+  min-height:48px;
+  background:#E8F1EF;
+  color:#285E61;
+  border:1px solid #D4E2DF;
+  font-size:16px;
+  font-weight:600;
+  margin:0;
+}
+.v24-language-buttons button[aria-pressed="true"] {
+  background:#397D80;
+  color:#FFFFFF;
+  border-color:#397D80;
+}
+select[data-language-buttons][hidden] {
+  display:none!important;
+}
+</style><script>
+/* V2.4 Language Buttons */
+(function(){
+  function install(){
+    document.querySelectorAll('select').forEach(select=>{
+      const languages=['en','ms','id','th','fil','vi',
+        'zh','zh-Hans','zh-Hant','ko','ja','zh-CN','zh-TW'];
+      const options=Array.from(select.options);
+      if(options.length<2 ||
+         !options.every(o=>languages.includes(o.value)))return;
+      if(select.dataset.languageButtons)return;
+
+      const group=document.createElement('div');
+      group.className='v24-language-buttons';
+      group.setAttribute('role','group');
+      group.setAttribute('aria-label','Language');
+
+      const names={
+        en:'English',ms:'Bahasa Melayu',
+        id:'Bahasa Indonesia',th:'ไทย',
+        fil:'Filipino',vi:'Tiếng Việt',
+        zh:'中文','zh-Hans':'简体中文',
+        'zh-Hant':'繁體中文','zh-CN':'简体中文',
+        'zh-TW':'繁體中文',ko:'한국어',ja:'日本語'
+      };
+
+      function refresh(){
+        group.querySelectorAll('button').forEach(b=>{
+          b.setAttribute('aria-pressed',
+            String(b.dataset.value===select.value));
+        });
+      }
+
+      options.forEach(option=>{
+        const b=document.createElement('button');
+        b.type='button';
+        b.dataset.value=option.value;
+        b.textContent=names[option.value]||option.textContent;
+        b.addEventListener('click',()=>{
+          select.value=option.value;
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+          refresh();
+        });
+        group.append(b);
+      });
+
+      select.dataset.languageButtons='1';
+      select.hidden=true;
+      select.after(group);
+      select.addEventListener('change',refresh);
+      refresh();
+    });
+  }
+
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',install);
+  else install();
+
+  window.addEventListener('load',install);
+})();
+</script></body></html>
