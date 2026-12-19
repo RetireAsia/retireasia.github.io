@@ -99,10 +99,11 @@ function render(container,series,options){
   const ns='http://www.w3.org/2000/svg';
   const panel=document.createElement('section');
   panel.className='v24-financial-chart';
-  panel.style.cssText='margin:18px 0;min-width:0';
+  panel.style.cssText='margin:24px 0;min-width:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:#243B53;font-size:14px;line-height:1.5';
 
   const heading=document.createElement('h3');
   heading.textContent=title;
+  heading.style.cssText='font:600 18px/1.4 Inter,system-ui,sans-serif;color:#243B53;margin:0 0 12px;letter-spacing:normal';
   panel.append(heading);
 
   const svg=document.createElementNS(ns,'svg');
@@ -208,7 +209,7 @@ function render(container,series,options){
   wrap.style.cssText='overflow-x:auto;margin-top:10px';
 
   const table=document.createElement('table');
-  table.style.cssText='width:100%;font-size:.9rem';
+  table.style.cssText='width:100%;font-size:14px;border-collapse:collapse;line-height:1.5;font-variant-numeric:tabular-nums';
 
   const head=table.createTHead().insertRow();
   for(const label of labels.slice(1)){
@@ -234,6 +235,12 @@ function render(container,series,options){
     }
   }
 
+  for(const row of table.rows){
+    for(const [i,cell] of Array.from(row.cells).entries()){
+      cell.style.cssText='padding:8px 10px;border-bottom:1px solid #D4E2DF;text-align:'+(i?'right':'left')+';vertical-align:middle;color:#243B53';
+      if(i)cell.style.whiteSpace='nowrap';
+    }
+  }
   wrap.append(table);
   panel.append(wrap);
 
