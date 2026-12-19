@@ -223,3 +223,12 @@ body > footer a {
     padding: 18px 16px;
   }
 }
+
+/* V2.4 Original Country Banner */
+header, body > header {
+  background: #101D32 !important;
+  color: #fff !important;
+}
+
+body > header small {color:#d1fae5;}
+body > header .brand span {color:#6ee7b7;}

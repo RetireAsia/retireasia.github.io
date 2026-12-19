@@ -9,7 +9,7 @@ for(const [k,en,fil] of [['bank','Bank savings','Ipon sa bangko'],['unitTrust','
 const choices={profile:[['private','Private sector','Pribadong sektor'],['government','Government','Pamahalaan'],['self','Self-employed','Sariling hanapbuhay'],['ofw','OFW','OFW']],option:[['1','60-month lump sum','60 buwang lump sum'],['2','18-month lump sum','18 buwang lump sum']]};
 const $=id=>document.getElementById(id);let values={...defaults};try{const saved=JSON.parse(localStorage.getItem("retireasia-ph32")||"null");if(saved)for(const k of Object.keys(defaults))if(typeof saved[k]===typeof defaults[k])values[k]=saved[k];}catch{} const save=()=>{try{localStorage.setItem("retireasia-ph32",JSON.stringify(values));}catch{}}; const money=new Set(["sssAMSC","pagOpening","mpOpening","mpMonthly","boostOpening","salary","expense","capital","monthly","pension","amc","statutory"]);for(const k of ['bank','unitTrust','shares'])for(const s of ['Balance','Monthly'])money.add(k+s);const tr=(a,b)=>$('lang').value==='fil'?b:a;const fmt=n=>n.toLocaleString('en-PH',{style:'currency',currency:'PHP'});
 const track=event=>{try{window.parent.RetireAnalytics?.track(event,'ph')}catch{}};
-let exportRows=null;function invalidate(){
+let exportRows=null;function invalidate(){document.querySelector('[data-v24-proportional]')?.remove();
   globalThis.RetirePHProjection=null;
   document.dispatchEvent(
     new CustomEvent('retireasia:ph-projection',{
@@ -68,7 +68,43 @@ globalThis.RetireFinancialChart.render(accumulation,[
   baseYear:new Date().getFullYear(),
   title:tr('Projected personal wealth','Tinatayang personal na yaman')
 });
-$('wealthValue').textContent=fmt(r.wealth);$('wealthHero').hidden=false;const table=document.createElement('table');exportRows=[[tr('Age','Edad'),tr('Income','Kita'),tr('Expenses','Gastusin'),tr('Shortfall','Kakulangan'),tr('Balance','Balanse')],...annual(r.rows)];for(const row of exportRows){const line=table.insertRow();for(const [i,v] of row.entries())line.insertCell().textContent=typeof v==='number'&&i>0?fmt(v):v;} $('forecast').replaceChildren(table);$('export').disabled=false;track('calculation_completed');$('out').textContent=[...(r.sss?[tr('SSS base pension','Batayang pensiyon ng SSS')+': '+fmt(r.sss.pension)]:[]),...(r.savings?Object.entries(r.savings).map(([k,v])=>({regular:'Pag-IBIG',mp2:'MP2',booster:'Pension Booster'}[k]||k)+': '+fmt(v)):[]),tr('Personal wealth','Personal na yaman')+': '+fmt(r.wealth),tr('First funding shortfall age','Edad sa unang kakulangan')+': '+(r.firstShortfall?.toFixed(2)??tr('None through 95','Wala hanggang 95')),tr('Balance at age 95','Balanse sa edad 95')+': '+fmt(r.balance),...(r.gsis?[tr('GSIS eligible','Kwalipikado sa GSIS')+': '+(r.gsis.eligible?tr('Yes','Oo'):tr('No','Hindi'))]:[])].join('\n');}catch{ $('out').textContent=tr('Check input values.','Suriin ang mga inilagay na halaga.');}};render();
+
+document.querySelector('[data-v24-proportional]')?.remove();
+
+if(r.rows.length){
+  const openingAssets=Object.fromEntries(
+    r.wealthProjection.assets.map(a=>[
+      a.id==='personal'?'otherLiquid':a.id,
+      a.value
+    ])
+  );
+
+  const retirementRows=[
+    {year:0,balance:r.rows[0].opening},
+    ...r.rows.map(x=>({
+      year:(x.month+1)/12,
+      balance:x.balance
+    }))
+  ];
+
+  const projection=globalThis.RetirePHProjection;
+  const baseYear=projection
+    &&Number.isFinite(projection.currentAge)
+    &&Number.isFinite(projection.retirementAge)
+    ?new Date().getFullYear()
+      +projection.retirementAge-projection.currentAge
+    :new Date().getFullYear()
+      +r.wealthProjection.assets[0].forecast.at(-1).month/12;
+
+  globalThis.RetireProportionalChart(
+    $('forecast'),retirementRows,openingAssets,{
+      currency:'PHP',
+      baseYear:Math.floor(baseYear),
+      lang:document.documentElement.lang
+    }
+  );
+}
+$('wealthValue').textContent=fmt(r.wealth);$('wealthHero').hidden=false;const table=document.createElement('table');exportRows=[[tr('Age','Edad'),tr('Income','Kita'),tr('Expenses','Gastusin'),tr('Shortfall','Kakulangan'),tr('Balance','Balanse')],...annual(r.rows)];for(const row of exportRows){const line=table.insertRow();for(const [i,v] of row.entries())line.insertCell().textContent=typeof v==='number'&&i>0?fmt(v):v;} $('forecast').replaceChildren(table);$('export').disabled=false;track('calculation_completed');$('out').textContent=[...(r.sss?[tr('SSS base pension','Batayang pensiyon ng SSS')+': '+fmt(r.sss.pension)]:[]),...(r.savings?Object.entries(r.savings).map(([k,v])=>({regular:'Pag-IBIG',mp2:'MP2',booster:'Pension Booster'}[k]||k)+': '+fmt(v)):[]),tr('Personal wealth','Personal na yaman')+': '+fmt(r.wealth),tr('First funding shortfall age','Edad sa unang kakulangan')+': '+(r.firstShortfall?.toFixed(2)??tr('None through 95','Wala hanggang 95')),tr('Balance at age 95','Balanse sa edad 95')+': '+fmt(r.balance),...(r.gsis?[tr('GSIS eligible','Kwalipikado sa GSIS')+': '+(r.gsis.eligible?tr('Yes','Oo'):tr('No','Hindi'))]:[])].join('\n');}catch{document.querySelector('[data-v24-proportional]')?.remove(); $('out').textContent=tr('Check input values.','Suriin ang mga inilagay na halaga.');}};render();
 
 $('reset').onclick=()=>{values={...defaults};try{localStorage.removeItem('retireasia-ph32')}catch{} $('forecast').replaceChildren();$('longevity').reset();$('longevity-out').textContent='';render();};
 

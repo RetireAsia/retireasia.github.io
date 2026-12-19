@@ -111,3 +111,9 @@ body {
     Arial, sans-serif;
   color: var(--omp-ink);
 }
+
+/* V2.4 Original Country Banner */
+header, body > header {
+  background: linear-gradient(110deg,#0047a0 65%,#cd2e3a 65%) !important;
+  color: #fff !important;
+}

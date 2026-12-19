@@ -110,3 +110,9 @@ body {
     Arial, sans-serif;
   color: var(--omp-ink);
 }
+
+/* V2.4 Original Country Banner */
+header, body > header {
+  background: #c8102e !important;
+  color: #fff !important;
+}

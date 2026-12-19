@@ -459,3 +459,96 @@ else root.RetireFinancialChart=api;
     });
   };
 })(globalThis);
+
+
+/* V2.4 B28 Proportional Drawdown */
+(function(root){
+  const keys=['bank','unitTrust','shares','otherLiquid'];
+
+  function allocate(rows,opening){
+    const amounts=keys.map(k=>Number(opening[k]??0));
+    if(amounts.some(n=>!Number.isFinite(n)||n<0))
+      throw Error('Invalid opening assets');
+
+    const initial=amounts.reduce((a,b)=>a+b,0);
+
+    return rows.map(r=>{
+      const total=Number(r.balance);
+      const locked=Number(r.locked??0);
+      const accessible=Number(r.accessible??total-locked);
+
+      if([total,locked,accessible].some(
+        n=>!Number.isFinite(n)||n<0))
+        throw Error('Invalid retirement balance');
+
+      if(Math.abs(total-locked-accessible)>
+        Math.max(0.000001,total*1e-9))
+        throw Error('Balance reconciliation failed');
+
+      const personal=Math.min(accessible,initial);
+      const balances=Object.fromEntries(keys.map(
+        (k,i)=>[k,initial?personal*amounts[i]/initial:0]
+      ));
+
+      return {
+        year:r.year??r.month/12,
+        total,locked,balances,
+        pooled:Math.max(0,accessible-personal)
+      };
+    });
+  }
+
+  root.RetireProportionalAllocation=allocate;
+
+  root.RetireProportionalChart=function(anchor,rows,opening,o){
+    const data=allocate(rows,opening);
+    const copy={
+      en:['Illustrative individual asset drawdown',
+        'Total wealth','Cash and deposits','Unit trusts',
+        'Stocks','Other liquid assets','Restricted funds',
+        'Additional pooled funds',
+        'Illustrative allocation using opening asset proportions. Additional pooled funds may include released statutory funds and growth. Actual withdrawals are not tracked by asset.'],
+      'zh-Hant':['個別資產提領示意',
+        '總資產','現金及存款','基金','股票',
+        '其他流動資產','受限制資金','額外合併資金',
+        '按退休初始資產比例作示意分配。額外合併資金可能包括已解鎖退休金及增值，並非實際逐項提領紀錄。'],
+      ko:['개별 자산 인출 예시',
+        '총자산','현금 및 예금','펀드','주식',
+        '기타 유동자산','인출 제한 자금','추가 통합 자금',
+        '은퇴 시 자산 비율을 이용한 예시입니다. 추가 통합 자금에는 인출 가능해진 퇴직금과 수익이 포함될 수 있습니다. 실제 자산별 인출 내역은 아닙니다.'],
+      vi:['Minh họa sử dụng từng tài sản',
+        'Tổng tài sản','Tiền mặt và tiền gửi',
+        'Quỹ đầu tư','Cổ phiếu','Tài sản thanh khoản khác',
+        'Tài sản bị hạn chế','Nguồn vốn gộp bổ sung',
+        'Phân bổ minh họa theo tỷ trọng tài sản ban đầu. Nguồn vốn bổ sung có thể gồm tiền hưu trí được giải ngân và tăng trưởng. Không phải lịch sử rút tiền thực tế.']
+    };
+
+    const c=copy[o.lang==='tl'?'fil':o.lang]||copy.en;
+    let panel=anchor.previousElementSibling;
+
+    if(!panel?.matches('[data-v24-proportional]')){
+      panel=document.createElement('div');
+      panel.dataset.v24Proportional='';
+      anchor.before(panel);
+    }
+
+    root.RetireFinancialChart.render(panel,[
+      {key:'total',label:c[1],
+       points:data.map(r=>[r.year,r.total])},
+      ...keys.map((k,i)=>({
+        key:k,label:c[i+2],
+        points:data.map(r=>[r.year,r.balances[k]])
+      })),
+      {key:'restricted',label:c[6],color:'#dc2626',
+       points:data.map(r=>[r.year,r.locked])},
+      {key:'pooled',label:c[7],color:'#ca8a04',
+       points:data.map(r=>[r.year,r.pooled])}
+    ],{currency:o.currency,baseYear:o.baseYear,
+       title:c[0],lang:o.lang});
+
+    const note=document.createElement('p');
+    note.textContent=c[8];
+    note.style.fontSize='0.85rem';
+    panel.append(note);
+  };
+})(globalThis);
