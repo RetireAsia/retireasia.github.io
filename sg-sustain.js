@@ -20,11 +20,20 @@ function statutoryTransferValid(){
 }
 function calculate(){rows=[];$('sgRetTable').textContent='';$('sgRetResult').textContent='';try{
 if(!statutoryTransferValid()){
+  /* V2.4 Remove invalid sustainability comparisons */
+  document.getElementById('sgCalculator')
+    ?.querySelectorAll('[data-return-graph]')
+    .forEach(panel=>panel.remove());
+
   panel.hidden=true;
   anchor.replaceChildren();
+  if(anchor.nextElementSibling?.matches('[data-return-graph]')){
+    anchor.nextElementSibling.remove();
+  }
+
   const result=$('sgRetResult');
-  result.previousElementSibling?.matches('[data-return-graph]')&&
-    result.previousElementSibling.remove();
+  result.nextElementSibling?.matches('[data-return-graph]')&&
+    result.nextElementSibling.remove();
 
   throw Error('Statutory benefits require reconfirmation.');
 }

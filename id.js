@@ -86,11 +86,20 @@ function statutoryTransferValid(){
 }
 $('idSustainCalculate').onclick=()=>{lastSustainability=null;$('idSustainTable').textContent='';try{
 if(!statutoryTransferValid()){
+  /* V2.4 Remove invalid sustainability comparisons */
+  document.getElementById('idCalculator')
+    ?.querySelectorAll('[data-return-graph]')
+    .forEach(panel=>panel.remove());
+
   carePanel.hidden=true;
   careAnchor.replaceChildren();
+  if(careAnchor.nextElementSibling?.matches('[data-return-graph]')){
+    careAnchor.nextElementSibling.remove();
+  }
+
   const result=$('idSustainResult');
-  result.previousElementSibling?.matches('[data-return-graph]')&&
-    result.previousElementSibling.remove();
+  result.nextElementSibling?.matches('[data-return-graph]')&&
+    result.nextElementSibling.remove();
 
   careBaseline=null;
   $('idSustainResult').textContent='';

@@ -12,6 +12,7 @@ function mount(country){
   if(!savings||!pension)return;
 
   const panel=document.createElement('section');
+  panel.id='v24-transfer-'+country+'-panel';
 
   panel.style.cssText=
     'grid-column:1/-1;padding:16px;margin:12px 0;'+
@@ -20,6 +21,7 @@ function mount(country){
 
 
   const personal=document.createElement('input');
+  personal.id='v24-transfer-'+country+'-personal';
   personal.type='number';
   personal.min='0';
   personal.step='any';
@@ -27,6 +29,7 @@ function mount(country){
   personal.required=true;
 
   const personalPension=document.createElement('input');
+  personalPension.id='v24-transfer-'+country+'-personal-pension';
   personalPension.type='number';
   personalPension.min='0';
   personalPension.step='any';
@@ -73,6 +76,7 @@ function mount(country){
   personalLabel.append(personalText,personal);
 
   const jpConfirm=document.createElement('input');
+  jpConfirm.id='v24-transfer-'+country+'-jp-confirm';
   jpConfirm.type='checkbox';
 
   const jpLabel=document.createElement('label');
@@ -84,8 +88,10 @@ function mount(country){
   const summary=document.createElement('p');
   const notice=document.createElement('p');
   const status=document.createElement('p');
+  status.id='v24-transfer-'+country+'-status';
 
   const confirm=document.createElement('input');
+  confirm.id='v24-transfer-'+country+'-confirm';
   confirm.type='checkbox';
 
   const label=document.createElement('label');
@@ -93,6 +99,7 @@ function mount(country){
   label.append(confirm,labelText);
 
   const amount=document.createElement('input');
+  amount.id='v24-transfer-'+country+'-amount';
   amount.type='number';
   amount.min='0';
   amount.step='any';
@@ -104,6 +111,7 @@ function mount(country){
   amountLabel.hidden=!sg;
 
   const apply=document.createElement('button');
+  apply.id='v24-transfer-'+country+'-apply';
   apply.type='button';
 
   panel.append(
@@ -120,6 +128,7 @@ function mount(country){
 
   /* V2.4 Statutory Transfer Guard */
   const personalOnly=document.createElement('button');
+  personalOnly.id='v24-transfer-'+country+'-personal-only';
   personalOnly.type='button';
   personalOnly.textContent='Use personal savings only';
   personalOnly.style.cssText=
@@ -333,6 +342,27 @@ function mount(country){
         'Unselected statutory benefits will be excluded.'
       ))return;
 
+      const nextTransfer={
+        projection:fingerprint(),
+        savings:combined.savings,
+        personalSavings:personal.valueAsNumber,
+        personalPension:sg?null:personalPension.valueAsNumber,
+        pension:sg?null:combined.pension
+      };
+
+      try{
+        localStorage.setItem(
+          transferKey,JSON.stringify(nextTransfer)
+        );
+      }catch{
+        throw Error(
+          'Unable to save benefit confirmation. '+
+          'No statutory benefits have been transferred.'
+        );
+      }
+
+      lastTransfer=nextTransfer;
+
       RetireNumbers.write(savings,combined.savings);
 
       if(!sg){
@@ -348,21 +378,6 @@ function mount(country){
           new Event('change',{bubbles:true})
         );
       }
-
-      lastTransfer={
-        projection:fingerprint(),
-        savings:combined.savings,
-        personalSavings:personal.valueAsNumber,
-        personalPension:sg?null:personalPension.valueAsNumber,
-
-        pension:sg?null:combined.pension
-      };
-
-      try{
-        localStorage.setItem(
-          transferKey,JSON.stringify(lastTransfer)
-        );
-      }catch{}
 
       recalculate();
       status.style.color='#285E61';
