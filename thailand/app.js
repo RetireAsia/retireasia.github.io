@@ -39,9 +39,9 @@ function render() {
     const data = RetireAsiaThailandEngine.projectPlan({
       currentAge: Number($('age').value), retirementAge: Number($('retire').value), inflation: Number($('infl').value),
       pillars: [
-        { name:'employment', openingBalance:$('b1').value, annualContribution:$('a1').value, annualReturn:$('r1').value, contributionGrowth:$('g1').value },
-        { name:'cash', openingBalance:$('b2').value, annualContribution:$('a2').value, annualReturn:$('r2').value, contributionGrowth:$('g2').value },
-        { name:'investments', openingBalance:$('b3').value, annualContribution:$('a3').value, annualReturn:$('r3').value, contributionGrowth:$('g3').value }
+        { name:'employment', openingBalance:RetireNumbers.read($('b1')), annualContribution:RetireNumbers.read($('a1')), annualReturn:$('r1').value, contributionGrowth:$('g1').value },
+        { name:'cash', openingBalance:RetireNumbers.read($('b2')), annualContribution:RetireNumbers.read($('a2')), annualReturn:$('r2').value, contributionGrowth:$('g2').value },
+        { name:'investments', openingBalance:RetireNumbers.read($('b3')), annualContribution:RetireNumbers.read($('a3')), annualReturn:$('r3').value, contributionGrowth:$('g3').value }
       ]
     });
     latestProjection = data;
@@ -102,6 +102,8 @@ applyStatutoryLanguage();
 $('calc').addEventListener('click',()=>{render();if(latestProjection){trackEvent('calculator_started');trackEvent('calculation_completed');}});
 $('thCsv').addEventListener('click',exportCSV);
 $('thExcel').addEventListener('click',exportExcel);
-document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
 document.querySelectorAll('.money').forEach(el=>RetireNumbers.attach(el));
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
 render();
+
+$('resetAll').addEventListener('click',()=>{location.reload();});
