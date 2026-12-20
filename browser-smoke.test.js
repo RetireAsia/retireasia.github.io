@@ -54,7 +54,7 @@ async function main(){
   await page.waitForSelector('#country',{state:'attached'});
 
   async function assertSinglePanel(value,expected){
-   await page.locator('[data-choice="'+value+'"]').click();
+   await page.locator('button[data-choice="'+value+'"]').click();
    const visible=await page.locator('#calculator,#sgCalculator,#idCalculator,#thCalculator,#phCalculator,#vnCalculator,#hkCalculator,#twCalculator,#krCalculator,#jpCalculator,#pending').evaluateAll(nodes=>nodes.filter(n=>!n.hidden).map(n=>n.id));
    assert.deepEqual(visible,[expected],`one correct panel for ${value}`);
   }
@@ -285,7 +285,7 @@ async function main(){
   assert.equal(await kr.locator('#calculate').textContent(),'계산');assert.equal(await kr.locator('#income').inputValue(),'4,000,000');
   await kr.locator('#reset').click();assert.equal(await kr.locator('#age').inputValue(),'40');
   await context.setOffline(false);
-  await page.locator('[data-choice="th"]').click();
+  await page.locator('button[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
   assert.ok(cacheNames.some(k=>/v2\.4-clean/.test(k)),'Versioned Thailand service-worker cache is installed');
@@ -293,7 +293,7 @@ async function main(){
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
   await mobile.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await mobile.locator('#welcomeDisclaimer button').click();
-  await mobile.locator('[data-choice="th"]').click();
+  await mobile.locator('button[data-choice="th"]').click();
   const mobileFrame=mobile.frameLocator('#thFrame');
   await mobileFrame.locator('#title').waitFor();
   const widths=await mobileFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
@@ -313,21 +313,21 @@ async function main(){
   await mobileFrame.locator('#lang').click();
   await checkThailandHeight();
 
-  for(const [country,id,ready] of [['ph','phFrame','#longevity'],['vn','vnFrame','#results'],['hk','hkFrame','#age'],['tw','twFrame','#age'],['kr','krFrame','#age'],['jp','jpFrame','#age']]){await mobile.locator('[data-choice="'+country+'"]').click();await mobile.frameLocator('#'+id).locator(ready).waitFor();await mobile.waitForFunction(id=>{const f=document.getElementById(id),b=f.contentDocument?.body;return b&&f.clientHeight>=b.getBoundingClientRect().height-2;},id);assert.ok(await mobile.locator('#'+id).evaluate(f=>f.clientHeight>0));}
+  for(const [country,id,ready] of [['ph','phFrame','#longevity'],['vn','vnFrame','#results'],['hk','hkFrame','#age'],['tw','twFrame','#age'],['kr','krFrame','#age'],['jp','jpFrame','#age']]){await mobile.locator('button[data-choice="'+country+'"]').click();await mobile.frameLocator('#'+id).locator(ready).waitFor();await mobile.waitForFunction(id=>{const f=document.getElementById(id),b=f.contentDocument?.body;return b&&f.clientHeight>=b.getBoundingClientRect().height-2;},id);assert.ok(await mobile.locator('#'+id).evaluate(f=>f.clientHeight>0));}
   for(const [country,id] of [['my','calculator'],['sg','sgCalculator'],['id','idCalculator']]){
-    await mobile.locator('[data-choice="'+country+'"]').click();
+    await mobile.locator('button[data-choice="'+country+'"]').click();
     await mobile.locator('#'+id).waitFor({state:'visible'});
     const w=await mobile.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
     assert.ok(w.scroll<=w.client+2,country+' shell has no mobile horizontal overflow');
   }
   for(const [country,id] of [['ph','phFrame'],['vn','vnFrame'],['hk','hkFrame'],['tw','twFrame'],['kr','krFrame'],['jp','jpFrame']]){
-    await mobile.locator('[data-choice="'+country+'"]').click();
+    await mobile.locator('button[data-choice="'+country+'"]').click();
     const w=await mobile.frameLocator('#'+id).locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
     assert.ok(w.scroll<=w.client+2,country+' calculator has no mobile horizontal overflow: '+JSON.stringify(w));
   }
   // Explicit opt-in scenarios in every newly integrated market; no public analytics in local CI.
   for(const [market,frameId,prefix,button] of [['hk','hkFrame','','#calculate'],['kr','krFrame','','#calculate'],['vn','vnFrame','','#calculate'],['jp','jpFrame','','#calculate'],['ph','phFrame','ph_longevity_','#longevity button'],['th','thFrame','th_main_','#drawcalc']]){
-    await page.locator('[data-choice="'+market+'"]').click();const f=page.frameLocator('#'+frameId);
+    await page.locator('button[data-choice="'+market+'"]').click();const f=page.frameLocator('#'+frameId);
     await f.locator('#'+prefix+'healthcareTitle').waitFor();await f.locator('#'+prefix+'healthcareTitle').click();
     await f.locator('#'+prefix+'healthcareEnabled').check();await f.locator('#'+prefix+'care_medical').fill('100');
     assert.equal(await f.locator('#'+prefix+'healthcareFields input').count(),11);
@@ -337,7 +337,7 @@ async function main(){
     await f.locator('#'+prefix+'healthcareEnabled').uncheck();
   }
   for(const [market,prefix,button] of [['sg','sg_main_','#sgRetForm button[type="submit"]'],['id','id_main_','#idSustainCalculate'],['my','my_',null]]){
-    await page.locator('[data-choice="'+market+'"]').click();await page.locator('#'+prefix+'healthcareTitle').click();await page.locator('#'+prefix+'healthcareEnabled').check();
+    await page.locator('button[data-choice="'+market+'"]').click();await page.locator('#'+prefix+'healthcareTitle').click();await page.locator('#'+prefix+'healthcareEnabled').check();
     await page.locator('#'+prefix+'care_medical').fill('100');
     assert.ok(await page.locator('#'+prefix+'healthcareFields input').count()>=11);
     await page.locator(market==='sg'?'#sgCareComparison':market==='id'?'#idCareComparison':'#myCareGraph').waitFor({state:'visible'});
@@ -349,7 +349,7 @@ async function main(){
   const androidErrors=[];
   androidPage.on('pageerror',e=>androidErrors.push(e.message));
   await androidPage.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await androidPage.locator('#welcomeDisclaimer button').click();
-  await androidPage.locator('[data-choice="th"]').click();
+  await androidPage.locator('button[data-choice="th"]').click();
   const androidFrame=androidPage.frameLocator('#thFrame');
   await androidFrame.locator('#title').waitFor();
   
@@ -364,7 +364,7 @@ async function main(){
   const hp=await hosted.newPage();
   const errors=[];hp.on('pageerror',e=>errors.push(e.message));
   await hp.goto('http://127.0.0.1:4173/beta/',{waitUntil:'domcontentloaded'});await hp.locator('#welcomeDisclaimer button').click();
-  await hp.locator('[data-choice="th"]').click();
+  await hp.locator('button[data-choice="th"]').click();
   const hf=hp.frameLocator('#thFrame');
   await hf.locator('#title').waitFor();
   
@@ -378,7 +378,7 @@ async function main(){
   assert.deepEqual(errors,[],'Hosted subpath has no uncaught page errors');
   await hosted.close();
   await mobile.close();
-  await page.locator('[data-choice="th"]').click();
+  await page.locator('button[data-choice="th"]').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('retireasia-country')),'th');
   await page.frameLocator('#thFrame').locator('#title').waitFor();
   await context.setOffline(true);
