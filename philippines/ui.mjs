@@ -1,3 +1,4 @@
+import '../number-format.js';
 import {workbook} from './xlsx.mjs';
 import {parseMoney,formatMoney,annual} from './features.mjs';
 import {dashboard} from './dashboard.mjs';

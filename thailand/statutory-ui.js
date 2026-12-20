@@ -1,5 +1,6 @@
 'use strict';
 const byId=id=>document.getElementById(id);
+byId('s40extra').dataset.optionalZero='true';
 for(const id of ["s33wage","s40extra","nsfdeposit","pvdbalance","pvdsalary","drawbalance","drawexpense","drawpension"])RetireNumbers.attach(byId(id));
 const baht=n=>'฿'+Math.round(n).toLocaleString('en-US');
 const isThai=()=>document.documentElement.lang==='th';
