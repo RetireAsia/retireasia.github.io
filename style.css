@@ -85,3 +85,5 @@ header.portal-header:after{margin-top:0;height:4px}
 
 /* Footer contrast: light country backgrounds require dark text. */
 :root:is([data-country="my"],[data-country="sg"],[data-country="id"],[data-country="th"],[data-country="ph"],[data-country="vn"]) footer,:root:is([data-country="my"],[data-country="sg"],[data-country="id"],[data-country="th"],[data-country="ph"],[data-country="vn"]) footer small,:root:is([data-country="my"],[data-country="sg"],[data-country="id"],[data-country="th"],[data-country="ph"],[data-country="vn"]) footer a:not(nav a){color:#18243b!important}
+
+#siteFooter{display:block!important;visibility:visible!important}#footerTagline{display:block;margin-bottom:8px}#siteFooter #privacySettings{display:inline-block;margin-top:10px;margin-bottom:12px}
