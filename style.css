@@ -87,3 +87,5 @@ header.portal-header:after{margin-top:0;height:4px}
 :root:is([data-country="my"],[data-country="sg"],[data-country="id"],[data-country="th"],[data-country="ph"],[data-country="vn"]) footer,:root:is([data-country="my"],[data-country="sg"],[data-country="id"],[data-country="th"],[data-country="ph"],[data-country="vn"]) footer small,:root:is([data-country="my"],[data-country="sg"],[data-country="id"],[data-country="th"],[data-country="ph"],[data-country="vn"]) footer a:not(nav a){color:#18243b!important}
 
 #siteFooter{display:block!important;visibility:visible!important}#footerTagline{display:block;margin-bottom:8px}#siteFooter #privacySettings{display:inline-block;margin-top:10px;margin-bottom:12px}
+
+#installGuide{display:none;background:#edf2fa;color:#101d32;border-radius:12px;padding:16px;margin:12px 0}#installGuide h2{margin:8px 0}#installGuide p{margin:8px 0}#installGuide summary{cursor:pointer;font-weight:600}#installGuide small{text-transform:uppercase;letter-spacing:.08em}#installGuide [hidden]{display:none!important}@media(max-width:1000px){#installGuide:not([hidden]){display:block}}@media(display-mode:standalone){#installGuide{display:none!important}}
