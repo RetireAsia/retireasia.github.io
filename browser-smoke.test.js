@@ -301,7 +301,7 @@ async function main(){
   
   await mobileFrame.locator('main.wrap').evaluate(el=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   const checkThailandHeight=async()=>{
-    const contentHeight=await mobileFrame.locator('main.wrap').evaluate(el=>Math.ceil(el.getBoundingClientRect().height));
+    const contentHeight=await mobileFrame.locator('main.wrap').evaluate(el=>Math.ceil(Math.max(el.getBoundingClientRect().height,el.scrollHeight)));
     await mobile.waitForFunction(h=>Math.abs(document.getElementById('thFrame').clientHeight-h)<=6,contentHeight);
     const child=await mobileFrame.locator('html').evaluate(el=>({overflow:getComputedStyle(el).overflowY,scroll:el.scrollHeight,client:el.clientHeight}));
     assert.equal(child.overflow,'hidden','Thailand vertical scrolling belongs to parent');
