@@ -52,3 +52,6 @@ body,body *{font-size:16px!important}body h1,body h2,body h3,body h4,body .brand
 
 /* Compact print-friendly projection charts */
 body svg[viewBox]:not(.flag-frame svg){max-width:440px!important;width:100%!important;height:auto!important;max-height:270px!important;display:block!important;margin:12px auto!important}body svg[viewBox] text{font-size:10px!important}body .legend{line-height:1.4} @media print{body svg[viewBox]:not(.flag-frame svg){max-width:110mm!important;max-height:65mm!important;break-inside:avoid}body .legend{break-inside:avoid}}
+
+/* Welcome dialog: compact readable typography */
+body #welcomeDisclaimer,body #welcomeDisclaimer *{font-size:14px!important;line-height:1.55}body #welcomeDisclaimer h2{font-size:18px!important}body #welcomeDisclaimer p{margin:0 0 12px}
