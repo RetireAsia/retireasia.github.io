@@ -393,6 +393,16 @@ async function main(){
    await intro.waitFor({state:'visible'});
    assert.ok(await intro.evaluate(el=>{const b=el.querySelector('button').getBoundingClientRect(),p=el.firstElementChild.getBoundingClientRect();return b.left>=p.right-1&&Math.abs(b.top-p.top)<20;}),'Intro and RESET alignment '+market);
   }
+  for(const market of ['vn','hk','tw','kr','jp','ph']){
+   await page.locator('button[data-choice="'+market+'"]').click();
+   const f=page.frameLocator('#'+market+'Frame');
+   const guide=f.locator('.required-input-guide').first();
+   await guide.waitFor({state:'visible'});
+   const buttons=f.locator('.market-banner .language-choices button, .market-banner button[data-lang]');
+   await buttons.first().click();
+   await buttons.last().click();
+   await guide.evaluate(el=>{if(el.textContent.startsWith('Red-bordered'))throw Error('Untranslated mandatory guidance');});
+  }
   console.log('V2.5 desktop layout and shared footer: ten markets passed');
   await page.locator('button[data-choice="th"]').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('retireasia-country')),'th');
