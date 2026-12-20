@@ -76,3 +76,6 @@ body .portal-message small{font-size:12px!important;color:#52665f}
 header.portal-header:after{margin-top:0;height:4px}
 @media(max-width:640px){header.portal-header{gap:8px;padding:10px 12px}.portal-brandbar .parent-site img{width:180px}.portal-hero{grid-template-columns:1fr;gap:0}.portal-message{padding:9px 12px;gap:10px}.retire-logo{width:66px}.portal-lifestyle{height:96px;min-height:0}.portal-lifestyle img{min-height:0}.portal-message small{line-height:1.1}.portal-contact{font-size:13px!important}}
 @media print{.portal-lifestyle{display:none}.portal-hero{grid-template-columns:1fr}}
+
+/* Preserve full lifestyle artwork at every viewport. */
+.portal-lifestyle{height:auto!important;min-height:0!important;align-items:center;justify-content:center}.portal-lifestyle img{position:static!important;width:100%;height:auto!important;min-height:0!important;object-fit:contain!important}
