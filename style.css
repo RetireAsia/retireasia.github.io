@@ -49,3 +49,6 @@ header:after{content:"";height:7px;margin-top:12px;border-radius:3px;background:
 
 /* V2.4 typography correction */
 body,body *{font-size:16px!important}body h1,body h2,body h3,body h4,body .brand,body .hero strong{font-size:20px!important}body svg[role="img"]:not(.flag-frame svg),body svg#accChart,body #growthchart svg,body #retchart svg,body #myAssetGraph svg,body #myAssetRetGraph svg{width:100%!important;max-width:480px!important;height:auto!important;display:block;margin:12px auto!important}body svg text{font-size:10px!important}body .legend{font-size:16px!important;line-height:1.5}
+
+/* Compact print-friendly projection charts */
+body svg[viewBox]:not(.flag-frame svg){max-width:440px!important;width:100%!important;height:auto!important;max-height:270px!important;display:block!important;margin:12px auto!important}body svg[viewBox] text{font-size:10px!important}body .legend{line-height:1.4} @media print{body svg[viewBox]:not(.flag-frame svg){max-width:110mm!important;max-height:65mm!important;break-inside:avoid}body .legend{break-inside:avoid}}
