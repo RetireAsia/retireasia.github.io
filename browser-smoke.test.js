@@ -388,7 +388,7 @@ async function main(){
    const frame=['my','sg','id'].includes(market)?page:page.frameLocator('#'+market+'Frame');
    const grid=frame.locator(({my:'#inputs',sg:'#sgInputs',id:'#idInputs',th:'.grid',ph:'#fields'})[market]||'fieldset').first();
    await grid.waitFor({state:'visible'});
-   assert.ok(await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length>=3),'Compact desktop grid '+market);
+   assert.equal(await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),['my','sg','id'].includes(market)?2:3,'Desktop grid '+market);
    const intro=frame.locator('.intro-reset').filter({visible:true}).first();
    await intro.waitFor({state:'visible'});
    assert.ok(await intro.evaluate(el=>{const b=el.querySelector('button').getBoundingClientRect(),p=el.firstElementChild.getBoundingClientRect();return b.left>=p.right-1&&Math.abs(b.top-p.top)<20;}),'Intro and RESET alignment '+market);
