@@ -6,3 +6,6 @@
 
 /* Match the parent portal's available content width without double gutters. */
 body{margin:0;padding:0}main{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:0}fieldset,section,label{min-width:0}input,select{box-sizing:border-box;max-width:100%}.market-banner .language-choices{display:flex;flex-wrap:wrap;align-items:center}.market-banner button{margin:0;min-height:36px}@media(max-width:480px){fieldset{grid-template-columns:minmax(0,1fr)}.market-banner{padding:10px!important}legend{max-width:100%;overflow-wrap:anywhere}}
+
+/* Align introductory copy with fieldset input padding. */
+#notice,.required-input-guide{padding-inline:12px;box-sizing:border-box;overflow-wrap:anywhere}
