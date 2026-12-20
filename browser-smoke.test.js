@@ -50,7 +50,7 @@ async function main(){
   const page=await context.newPage();
   const pageErrors=[];
   page.on('pageerror',e=>pageErrors.push(e.message));
-  await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await page.locator('#welcomeDisclaimer button').click();
+  await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('#welcomeDisclaimer #analyticsConsent').isChecked(),false);await page.locator('#welcomeDisclaimer button').click();await page.locator('#privacySettings').click();await page.locator('#analyticsConsent').check();await page.locator('#welcomeDisclaimer button').click();await page.locator('#privacySettings').click();assert.equal(await page.locator('#analyticsConsent').isChecked(),true);await page.locator('#analyticsConsent').uncheck();await page.locator('#welcomeDisclaimer button').click();
   await page.waitForSelector('#country',{state:'attached'});
 
   async function assertSinglePanel(value,expected){
