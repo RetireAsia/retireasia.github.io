@@ -8,7 +8,10 @@
 /* Keep horizontal forecast scrolling native; vertical movement belongs to the host. */
 .scroll{overscroll-behavior-x:contain;touch-action:pan-x pan-y}
 input:required{border:2px solid #dc2626!important}.required-input-guide{font-size:.9rem;margin:0 0 12px}</style>
-</head>
+<style>
+/* V2.4: two typography sizes; chart labels remain readable without scaling up on desktop. */
+body,body *{font-size:16px!important}h1,h2,h3,h4,.brand,.hero strong{font-size:20px!important}svg text{font-size:12px!important}svg:has(text){max-width:640px;display:block;margin-inline:auto;height:auto} @media(min-width:1000px){svg:has(text){max-width:520px}}
+</style></head>
 <body><main class="wrap">
 <header><div class="toolbar"><button id="lang" type="button" class="secondary">ภาษาไทย</button></div><h1 id="title">RetireAsia Thailand</h1><p id="subtitle">Three-pillar retirement wealth planner</p><p id="warning" class="muted">Separate Section 33/39, Section 40, NSF and Provident Fund scenarios are included. CARE is an illustrative estimate based on an SSO draft technical specification and requires official RE data; it is not a confirmed entitlement. Results are not official benefit quotations. Independent Thai statutory and native-language reviews are pending. Financial inputs remain in your browser. Optional usage analytics on the main website require consent and do not include financial inputs.</p></header>
 <section class="panel"><h2 id="profile">Retirement profile</h2><p class="required-input-guide" data-en="Red-bordered fields are mandatory. Other fields are optional." data-th="ช่องกรอบสีแดงจำเป็นต้องกรอก ช่องอื่นไม่บังคับ">Red-bordered fields are mandatory. Other fields are optional.</p><div class="grid">
