@@ -103,8 +103,5 @@ $('calc').addEventListener('click',()=>{render();if(latestProjection){trackEvent
 $('thCsv').addEventListener('click',exportCSV);
 $('thExcel').addEventListener('click',exportExcel);
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',render));
-document.querySelectorAll('.money').forEach(el=>el.addEventListener('blur',()=>{
-  const n=Number(String(el.value).replace(/,/g,'').trim());
-  if (el.value.trim()!=='' && Number.isFinite(n) && n>=0) el.value=n.toLocaleString('en-US',{maximumFractionDigits:2});
-}));
+document.querySelectorAll('.money').forEach(el=>RetireNumbers.attach(el));
 render();
