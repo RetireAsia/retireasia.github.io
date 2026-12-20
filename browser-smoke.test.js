@@ -50,7 +50,7 @@ async function main(){
   const page=await context.newPage();
   const pageErrors=[];
   page.on('pageerror',e=>pageErrors.push(e.message));
-  await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await page.locator('#welcomeDisclaimer button').click();
   await page.waitForSelector('#country',{state:'attached'});
 
   async function assertSinglePanel(value,expected){
@@ -65,7 +65,7 @@ async function main(){
   await page.locator('#myAsset_bank_balance').fill('100000');
   assert.notEqual(await page.locator('#myAssetTotal').textContent(),baseline);
   await page.locator('#myAsset_shares_annualReturn').fill('-5');
-  await page.locator('#myAssetDelay').fill('5');
+  await page.locator('#age').fill('40');await page.locator('#years').fill('10');assert.equal(await page.locator('#myAssetDelay').inputValue(),'5');
   assert.equal(await page.locator('#myAssetRetGraph polyline').count(),2);
   const mx=page.waitForEvent('download');await page.locator('#myAssetExcel').click();fs.copyFileSync(await (await mx).path(),'/tmp/retireasia-my-combined.xlsx');
   const mc=page.waitForEvent('download');await page.locator('#myAssetCSV').click();assert.ok(fs.statSync(await (await mc).path()).size>100);
@@ -80,10 +80,10 @@ async function main(){
   await context.setOffline(false);
   await assertSinglePanel('sg','sgCalculator');
   await page.locator('#sgMultiAssets [data-asset=bank][data-prop=balance]').fill('10000');
-  await page.locator('#sgMultiAssets [data-calc]').click();
+  
   await page.locator('#sgMultiAssets [data-return-graph] svg polyline').first().waitFor();
   await page.locator('#sgRetResult + [data-return-graph] svg polyline').first().waitFor();
-  await assertSinglePanel('id','idCalculator');await page.locator('#idMultiAssets [data-calc]').click();await page.locator('#idMultiAssets [data-return-graph] svg').waitFor();assert.equal(await page.locator('#idMultiAssets [data-return-graph] svg polyline').count(),2);await page.locator('#idMultiAssets [data-asset=bank][data-prop=balance]').fill('100000000');await page.locator('#idMultiAssets [data-calc]').click();assert.match(await page.locator('#idMultiAssets [data-total]').textContent(),/100[.,]000[.,]000/);await page.locator('#idSustainCalculate').click();await page.locator('#idSustainResult + [data-return-graph] svg polyline').first().waitFor();
+  await assertSinglePanel('id','idCalculator');await page.locator('#idMultiAssets [data-return-graph] svg').waitFor();assert.equal(await page.locator('#idMultiAssets [data-return-graph] svg polyline').count(),2);await page.locator('#idMultiAssets [data-asset=bank][data-prop=balance]').fill('100000000');assert.match(await page.locator('#idMultiAssets [data-total]').textContent(),/100[.,]000[.,]000/);await page.locator('#idSustainResult + [data-return-graph] svg polyline').first().waitFor();
   await page.locator('#idLanguageToggle').click();await page.locator('#contact h2').filter({hasText:'Hubungi Kami'}).waitFor();await page.locator('#idMultiAssets h3').filter({hasText:'Aset likuid tambahan'}).waitFor();await page.locator('#idLanguageToggle').click();await page.locator('#idMultiAssets h3').filter({hasText:'Additional liquid assets'}).waitFor();
   await assertSinglePanel('th','thCalculator');
 
@@ -102,12 +102,12 @@ async function main(){
   assert.ok(frameState.srcdoc>1000,'Thailand iframe is assembled as cached srcdoc');
   assert.equal(frameState.sandbox,'allow-scripts allow-downloads allow-forms','opaque-origin sandbox remains enforced');
   assert.equal(await th.locator('script[src]').count(),0,'Thailand scripts are inlined, no iframe network script requests');
-  await th.locator('#calc').click();
+  
   const total=await th.locator('#total').textContent();
   assert.match(total,/฿[\d,]+/,'Thailand three-pillar calculator renders a total');
 
   await th.locator('#s33ended').check();
-  await th.locator('#s33calc').click();
+  
   const s33en=await th.locator('#s33out').textContent();
   assert.match(s33en,/Estimated legacy-rule pension|Age 55 has not been reached/,'Section 33 output is available');
   await th.locator('#lang').click();
@@ -127,15 +127,15 @@ async function main(){
   assert.match(s33th,/ประมาณการบำนาญ|ยังมีอายุไม่ถึง/,'Existing statutory results are refreshed into Thai');
 
   await th.locator('#s40option').selectOption('3');
-  await th.locator('#s40calc').click();
+  
   const s40=await th.locator('#s40out').textContent();
   assert.match(s40,/ยังไม่คำนวณจำนวนเงินทางเลือก 3|No Option 3 amount is calculated pending written SSO clarification/,'Option 3 does not invent an old-age benefit amount');
 
-  await th.locator('#nsfcalc').click();
+  
   assert.match(await th.locator('#nsfout').textContent(),/มูลค่าบัญชีที่คาดการณ์|projected account value/,'NSF scenario calculates');
-  await th.locator('#pvdcalc').click();
+  
   assert.match(await th.locator('#pvdout').textContent(),/ยอดสะสมกองทุน|gross fund accumulation/,'Provident fund scenario calculates');
-  await th.locator('#drawcalc').click();
+  
   await th.locator('#drawout + [data-return-graph] svg polyline').first().waitFor();
   assert.ok((await th.locator('#drawout').textContent()).length>0,'drawdown scenario calculates');
 
@@ -164,17 +164,17 @@ async function main(){
   await assertSinglePanel('ph','phCalculator');
   const ph=page.frameLocator('#phFrame');
   await ph.locator('[name=salary]').waitFor();
-  await ph.locator('#calc').click();
+  
   assert.match(await ph.locator('#out').textContent(),/Personal wealth/);
-  await ph.locator('#lang').selectOption('fil');await page.locator('#contact h2').filter({hasText:'Makipag-ugnayan sa amin'}).waitFor();
-  await ph.locator('#calc').click();
+  await ph.locator('#lang').selectOption('fil',{force:true});await page.locator('#contact h2').filter({hasText:'Makipag-ugnayan sa amin'}).waitFor();
+  
   assert.match(await ph.locator('#out').textContent(),/Personal na yaman/);
-  assert.ok(await ph.locator('#fields').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=2));await ph.locator('[name=years]').fill('25');await ph.locator('#longevity button').click();
+  assert.ok(await ph.locator('#fields').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=2));await ph.locator('[name=years]').fill('25');
   assert.ok((await ph.locator('#longevity-out').textContent()).length>0);await ph.locator('#longevity-out + [data-return-graph] svg polyline').first().waitFor();
   const phDownload=page.waitForEvent('download');
   await ph.locator('#export').click();
   fs.copyFileSync(await (await phDownload).path(),'/tmp/retireasia-ph-forecast.xlsx');
-  await ph.locator('#lang').selectOption('en');
+  await ph.locator('#lang').selectOption('en',{force:true});
   await ph.locator('[name=salary]').fill('45000');
   await ph.locator('[name=salary]').blur();
   await page.reload({waitUntil:'domcontentloaded'});
@@ -182,22 +182,22 @@ async function main(){
   assert.equal(await ph.locator('[name=salary]').inputValue(),'45,000');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});
-  await ph.locator('#calc').click();
+  
   assert.match(await ph.locator('#out').textContent(),/Personal wealth/);
   await context.setOffline(false);
   await assertSinglePanel('vn','vnCalculator');
   const vn=page.frameLocator('#vnFrame');
   await vn.locator('#earnings').waitFor();
-  await vn.locator('#language').click();
-  if(await vn.locator('#calculate').textContent()!=='Calculate')await vn.locator('#language').click();
-  await page.locator('#contact h2').filter({hasText:'Contact Us'}).waitFor();await vn.locator('#language').click();await page.locator('#contact h2').filter({hasText:'Liên hệ với chúng tôi'}).waitFor();await vn.locator('#language').click();await vn.locator('#earnings').fill('20000000');
-  await vn.locator('#calculate').click();
+  await vn.locator('.language-choices button:visible').evaluateAll(bs=>bs.find(b=>b.getAttribute('aria-pressed')!=='true')?.click());
+  if(await vn.locator('#calculate').textContent()!=='Calculate')await vn.locator('.language-choices button:visible').evaluateAll(bs=>bs.find(b=>b.getAttribute('aria-pressed')!=='true')?.click());
+  await page.locator('#contact h2').filter({hasText:'Contact Us'}).waitFor();await vn.locator('.language-choices button:visible').evaluateAll(bs=>bs.find(b=>b.getAttribute('aria-pressed')!=='true')?.click());await page.locator('#contact h2').filter({hasText:'Liên hệ với chúng tôi'}).waitFor();await vn.locator('.language-choices button:visible').evaluateAll(bs=>bs.find(b=>b.getAttribute('aria-pressed')!=='true')?.click());await vn.locator('#earnings').fill('20000000');
+  
   assert.match(await vn.locator('#results').textContent(),/Monthly pension: 11,000,000/);
   await vn.locator('#results + [data-return-graph] svg polyline').first().waitFor();assert.ok(await vn.locator('[data-return-graph]').evaluate(e=>e.nextElementSibling?.matches('details[data-vn-forecast]')&&!e.nextElementSibling.open));
   const vd=page.waitForEvent('download');await vn.locator('#xlsx').click();fs.copyFileSync(await (await vd).path(),'/tmp/retireasia-vn.xlsx');
   const vc=page.waitForEvent('download');await vn.locator('#csv').click();assert.ok(fs.statSync(await (await vc).path()).size>100);
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
-  await vn.locator('#calculate').click();assert.equal(await vn.locator('#earnings').inputValue(),'20,000,000');
+  assert.equal(await vn.locator('#earnings').inputValue(),'20,000,000');
   assert.match(await vn.locator('#results').textContent(),/Monthly pension: 11,000,000/);
   await context.setOffline(false);
 
@@ -205,19 +205,19 @@ async function main(){
   const hk=page.frameLocator('#hkFrame');
   await hk.locator('#age').waitFor();
   await hk.locator('#age').fill('60');await hk.locator('#retire').fill('60');
-  await hk.locator('#calculate').click();
+  
   assert.match(await hk.locator('#bridge').textContent(),/Assumed MPF access age: 65/);
   await hk.locator('[data-return-graph] svg polyline').first().waitFor();
   assert.equal(await hk.locator('[data-return-graph] svg polyline').count(),2);
   assert.ok(await hk.locator('fieldset').first().evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=2));
   assert.equal(await hk.locator('#accChart polyline').count(),2);
-  await hk.locator('#early').selectOption('eligible');await hk.locator('#calculate').click();assert.match(await hk.locator('#bridge').textContent(),/access age: 60/);
-  await hk.locator('#early').selectOption('standard');await hk.locator('#calculate').click();
-  await hk.locator('#language').click();await page.locator('#contact h2').filter({hasText:'聯絡我們'}).waitFor();assert.equal(await hk.locator('#calculate').textContent(),'計算');
+  await hk.locator('#early').selectOption('eligible');assert.match(await hk.locator('#bridge').textContent(),/access age: 60/);
+  await hk.locator('#early').selectOption('standard');
+  await hk.locator('.language-choices button:visible').evaluateAll(bs=>bs.find(b=>b.getAttribute('aria-pressed')!=='true')?.click());await page.locator('#contact h2').filter({hasText:'聯絡我們'}).waitFor();assert.equal(await hk.locator('#calculate').textContent(),'計算');
   const hx=page.waitForEvent('download');await hk.locator('#excel').click();fs.copyFileSync(await (await hx).path(),'/tmp/retireasia-hk.xlsx');
   const hc=page.waitForEvent('download');await hk.locator('#csv').click();assert.ok(fs.statSync(await (await hc).path()).size>100);
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
-  await hk.locator('#calculate').click();assert.equal(await hk.locator('#age').inputValue(),'60');assert.equal(await hk.locator('#calculate').textContent(),'計算');
+  assert.equal(await hk.locator('#age').inputValue(),'60');assert.equal(await hk.locator('#calculate').textContent(),'計算');
   await hk.locator('#reset').click();assert.equal(await hk.locator('#age').inputValue(),'40');
   await context.setOffline(false);
   await assertSinglePanel('tw','twCalculator');
@@ -225,44 +225,44 @@ async function main(){
   await tw.locator('#age').waitFor();
   await tw.locator('#age').fill('40');await tw.locator('#retire').fill('60');
   await tw.locator('#salary').fill('40,000');await tw.locator('#coverage').fill('360');
-  await tw.locator('#calculate').click();
+  
   assert.match(await tw.locator('#contributions').textContent(),/NT\$18,600/);
   assert.equal(await tw.locator('#accChart polyline').count(),2);
   assert.equal(await tw.locator('[data-return-graph] svg polyline').count(),2);
   assert.ok(await tw.locator('fieldset').first().evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=2));
-  await tw.locator('#language').click();await page.locator('#contact h2').filter({hasText:'聯絡我們'}).waitFor();assert.match(await page.locator('.analytics-strip label').textContent(),/允許選用/);assert.equal(await page.locator('.subscribe-link').textContent(),'訂閱');assert.equal(await page.locator('#analyticsConsent').isChecked(),false);assert.equal(await tw.locator('#calculate').textContent(),'試算');
+  await tw.locator('.language-choices button:visible').evaluateAll(bs=>bs.find(b=>b.getAttribute('aria-pressed')!=='true')?.click());await page.locator('#contact h2').filter({hasText:'聯絡我們'}).waitFor();assert.match(await page.locator('.analytics-strip label').textContent(),/允許選用/);assert.equal(await page.locator('.subscribe-link').textContent(),'訂閱');assert.equal(await page.locator('#analyticsConsent').isChecked(),false);assert.equal(await tw.locator('#calculate').textContent(),'試算');
   const tx=page.waitForEvent('download');await tw.locator('#excel').click();fs.copyFileSync(await (await tx).path(),'/tmp/retireasia-tw.xlsx');
   const tc=page.waitForEvent('download');await tw.locator('#csv').click();assert.ok(fs.statSync(await (await tc).path()).size>100);
   assert.equal(await tw.locator('#healthcareEnabled').isChecked(),false);
   await tw.locator('#healthcareTitle').click();await tw.locator('#healthcareEnabled').check();
   await tw.locator('#medical').fill('2,000');await tw.locator('#medicalPremium').fill('3,000');
   await tw.locator('#careCost').fill('30,000');await tw.locator('#careBenefit').fill('10,000');
-  await tw.locator('#calculate').click();
+  
   assert.ok(await tw.locator('#careComparison').isVisible());
   assert.equal(await tw.locator('#careComparison [data-return-graph] svg polyline').count(),2);
   assert.match(await tw.locator('#careSummary').textContent(),/累計醫療及保費/);
   const careCsv=page.waitForEvent('download');await tw.locator('#csv').click();
   assert.match(fs.readFileSync(await (await careCsv).path(),'utf8'),/累計長照給付/);
-  await tw.locator('#healthcareEnabled').uncheck();await tw.locator('#calculate').click();
+  await tw.locator('#healthcareEnabled').uncheck();
   assert.equal(await tw.locator('#careComparison').isVisible(),false);
 
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
-  await tw.locator('#calculate').click();assert.equal(await tw.locator('#salary').inputValue(),'40,000');assert.equal(await tw.locator('#calculate').textContent(),'試算');
+  assert.equal(await tw.locator('#salary').inputValue(),'40,000');assert.equal(await tw.locator('#calculate').textContent(),'試算');
   await tw.locator('#reset').click();assert.equal(await tw.locator('#age').inputValue(),'40');
   await context.setOffline(false);
   await assertSinglePanel('jp','jpCalculator');
   const jp=page.frameLocator('#jpFrame');
   await jp.locator('#age').waitFor();
   await jp.locator('#bankBalance').fill('10000000');
-  await jp.locator('#calculate').click();
+  
   assert.ok(await jp.locator('#results').isVisible());
   assert.equal(await jp.locator('[data-return-graph] svg polyline').count(),2);
-  await jp.locator('#language').click();await page.locator('#contact h2').filter({hasText:'お問い合わせ'}).waitFor();
+  await jp.locator('.language-choices button:visible').evaluateAll(bs=>bs.find(b=>b.getAttribute('aria-pressed')!=='true')?.click());await page.locator('#contact h2').filter({hasText:'お問い合わせ'}).waitFor();
   assert.equal(await jp.locator('#calculate').textContent(),'計算');
   const jx=page.waitForEvent('download');await jp.locator('#excel').click();assert.ok(fs.statSync(await (await jx).path()).size>100);
   const jc=page.waitForEvent('download');await jp.locator('#csv').click();assert.ok(fs.statSync(await (await jc).path()).size>100,'Japan CSV nonempty');
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
-  await jp.locator('#calculate').click();
+  
   assert.equal(await jp.locator('#calculate').textContent(),'計算');
   assert.equal(Number((await jp.locator('#bankBalance').inputValue()).replaceAll(',','')),10000000);
   assert.ok(await jp.locator('#results').isVisible(),'Japan calculates offline');
@@ -272,33 +272,33 @@ async function main(){
   await kr.locator('#age').waitFor();
   await kr.locator('#age').fill('40');
   await kr.locator('#retire').fill('60');
-  await kr.locator('#calculate').click();
+  
   assert.match(await kr.locator('#contributions').textContent(),/₩190,000/);
   assert.equal(await kr.locator('#accChart polyline').count(),2);
   assert.equal(await kr.locator('[data-return-graph] svg polyline').count(),2);
-  assert.equal(await kr.locator('header svg').count(),1);
+  assert.equal(await kr.locator('header svg').count(),0);
   assert.ok(await kr.locator('fieldset').first().evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length>=2));
-  await kr.locator('#language').click();await page.locator('#contact h2').filter({hasText:'문의하기'}).waitFor();assert.equal(await kr.locator('#calculate').textContent(),'계산');
+  await kr.locator('.language-choices button:visible').evaluateAll(bs=>bs.find(b=>b.getAttribute('aria-pressed')!=='true')?.click());await page.locator('#contact h2').filter({hasText:'문의하기'}).waitFor();assert.equal(await kr.locator('#calculate').textContent(),'계산');
   const kx=page.waitForEvent('download');await kr.locator('#excel').click();fs.copyFileSync(await (await kx).path(),'/tmp/retireasia-kr.xlsx');
   const kc=page.waitForEvent('download');await kr.locator('#csv').click();assert.ok(fs.statSync(await (await kc).path()).size>100);
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
-  await kr.locator('#calculate').click();assert.equal(await kr.locator('#calculate').textContent(),'계산');assert.equal(await kr.locator('#income').inputValue(),'4,000,000');
+  assert.equal(await kr.locator('#calculate').textContent(),'계산');assert.equal(await kr.locator('#income').inputValue(),'4,000,000');
   await kr.locator('#reset').click();assert.equal(await kr.locator('#age').inputValue(),'40');
   await context.setOffline(false);
   await page.locator('[data-choice="th"]').click();
   await page.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   const cacheNames=await page.evaluate(()=>caches.keys());
-  assert.ok(cacheNames.some(k=>/v2\.3\.0/.test(k)),'Versioned Thailand service-worker cache is installed');
+  assert.ok(cacheNames.some(k=>/v2\.4-clean/.test(k)),'Versioned Thailand service-worker cache is installed');
 
   const mobile=await context.newPage();
   await mobile.setViewportSize({width:390,height:844});
-  await mobile.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+  await mobile.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await mobile.locator('#welcomeDisclaimer button').click();
   await mobile.locator('[data-choice="th"]').click();
   const mobileFrame=mobile.frameLocator('#thFrame');
   await mobileFrame.locator('#title').waitFor();
   const widths=await mobileFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(widths.scroll<=widths.client+2,'Thailand page has no horizontal overflow at mobile width');
-  await mobileFrame.locator('#calc').click();
+  
   await mobileFrame.locator('main.wrap').evaluate(el=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   const checkThailandHeight=async()=>{
     const contentHeight=await mobileFrame.locator('main.wrap').evaluate(el=>Math.ceil(el.getBoundingClientRect().height));
@@ -331,28 +331,28 @@ async function main(){
     await f.locator('#'+prefix+'healthcareTitle').waitFor();await f.locator('#'+prefix+'healthcareTitle').click();
     await f.locator('#'+prefix+'healthcareEnabled').check();await f.locator('#'+prefix+'care_medical').fill('100');
     assert.equal(await f.locator('#'+prefix+'healthcareFields input').count(),11);
-    await f.locator(button).click();
+    
     const comparison=market==='ph'?'#phCareComparison':market==='th'?'#thCareComparison': '#careComparison';
     await f.locator(comparison).waitFor({state:'visible'});
-    await f.locator('#'+prefix+'healthcareEnabled').uncheck();await f.locator(button).click();
+    await f.locator('#'+prefix+'healthcareEnabled').uncheck();
   }
   for(const [market,prefix,button] of [['sg','sg_main_','#sgRetForm button[type="submit"]'],['id','id_main_','#idSustainCalculate'],['my','my_',null]]){
     await page.locator('[data-choice="'+market+'"]').click();await page.locator('#'+prefix+'healthcareTitle').click();await page.locator('#'+prefix+'healthcareEnabled').check();
     await page.locator('#'+prefix+'care_medical').fill('100');
     assert.ok(await page.locator('#'+prefix+'healthcareFields input').count()>=11);
-    if(button)await page.locator(button).click();await page.locator(market==='sg'?'#sgCareComparison':market==='id'?'#idCareComparison':'#myCareGraph').waitFor({state:'visible'});
-    await page.locator('#'+prefix+'healthcareEnabled').uncheck();if(button)await page.locator(button).click();
+    await page.locator(market==='sg'?'#sgCareComparison':market==='id'?'#idCareComparison':'#myCareGraph').waitFor({state:'visible'});
+    await page.locator('#'+prefix+'healthcareEnabled').uncheck();
   }
   // Android Chrome-style device emulation. This is a CI simulation, not a physical handset sign-off.
   const androidContext=await browser.newContext({...devices['Pixel 7'],acceptDownloads:true});
   const androidPage=await androidContext.newPage();
   const androidErrors=[];
   androidPage.on('pageerror',e=>androidErrors.push(e.message));
-  await androidPage.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});
+  await androidPage.goto('http://127.0.0.1:4173/',{waitUntil:'domcontentloaded'});await androidPage.locator('#welcomeDisclaimer button').click();
   await androidPage.locator('[data-choice="th"]').click();
   const androidFrame=androidPage.frameLocator('#thFrame');
   await androidFrame.locator('#title').waitFor();
-  await androidFrame.locator('#calc').click();
+  
   assert.match(await androidFrame.locator('#total').textContent(),/฿[0-9,]+/,'Thailand calculator renders in Pixel 7 emulation');
   const androidWidths=await androidFrame.locator('body').evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
   assert.ok(androidWidths.scroll<=androidWidths.client+2,'Thailand page has no horizontal overflow in Android device emulation');
@@ -363,17 +363,17 @@ async function main(){
   const hosted=await browser.newContext({viewport:{width:390,height:844}});
   const hp=await hosted.newPage();
   const errors=[];hp.on('pageerror',e=>errors.push(e.message));
-  await hp.goto('http://127.0.0.1:4173/beta/',{waitUntil:'domcontentloaded'});
+  await hp.goto('http://127.0.0.1:4173/beta/',{waitUntil:'domcontentloaded'});await hp.locator('#welcomeDisclaimer button').click();
   await hp.locator('[data-choice="th"]').click();
   const hf=hp.frameLocator('#thFrame');
   await hf.locator('#title').waitFor();
-  await hf.locator('#calc').click();
+  
   assert.match(await hf.locator('#total').textContent(),/฿[0-9,]+/,'Hosted subpath calculation');
   await hp.waitForFunction(()=>navigator.serviceWorker&&navigator.serviceWorker.controller);
   await hosted.setOffline(true);
   await hp.reload({waitUntil:'domcontentloaded'});
   await hf.locator('#title').waitFor();
-  await hf.locator('#calc').click();
+  
   assert.match(await hf.locator('#total').textContent(),/฿[0-9,]+/,'Hosted subpath offline calculation');
   assert.deepEqual(errors,[],'Hosted subpath has no uncaught page errors');
   await hosted.close();
