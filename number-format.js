@@ -26,8 +26,7 @@ labels.forEach((label,i)=>{
   note.append(row);
 });
 for(const el of document.querySelectorAll('[data-grouped="1"]'))if(el.validity.customError)el.setCustomValidity(copy()[1]);};
-const target=document.getElementById('calculator')||
-  document.querySelector('main')||document.body;
+const target=document.querySelector('main')||document.body;
 
 function placeGuide(){
   const first=[...target.querySelectorAll(
@@ -44,6 +43,7 @@ function placeGuide(){
 placeGuide();
 document.addEventListener('change',placeGuide);
 window.addEventListener('load',placeGuide,{once:true});
+new MutationObserver(placeGuide).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden']});
 refresh();new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();}
 
 /* V2.4 Export Controls */
