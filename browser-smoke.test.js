@@ -388,7 +388,7 @@ async function main(){
    const frame=['my','sg','id'].includes(market)?page:page.frameLocator('#'+market+'Frame');
    const grid=frame.locator(({my:'#inputs',sg:'#sgInputs',id:'#idInputs',th:'.grid',ph:'#fields'})[market]||'fieldset').first();
    await grid.waitFor({state:'visible'});
-   const columns=await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);if(market==='th')assert.ok(columns>=3,'Adaptive Thailand desktop grid');else assert.equal(columns,['my','sg','id'].includes(market)?2:3,'Desktop grid '+market);
+   const columns=await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);assert.equal(columns,3,'Exactly three desktop input columns '+market);
    const intro=frame.locator('.intro-reset').filter({visible:true}).first();
    await intro.waitFor({state:'visible'});
    assert.ok(await intro.evaluate(el=>{const b=el.querySelector('button').getBoundingClientRect(),p=el.firstElementChild.getBoundingClientRect();return b.left>=p.right-1&&Math.abs(b.top-p.top)<20;}),'Intro and RESET alignment '+market);
