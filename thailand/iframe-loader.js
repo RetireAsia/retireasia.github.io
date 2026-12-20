@@ -33,8 +33,9 @@
         const filename=url.pathname.split('/').pop();
         const allowedLocal=ALLOWED_SCRIPTS.has(filename)&&url.pathname===new URL(filename,pageUrl).pathname;
         const allowedHealthcare=url.pathname===new URL('../shared/healthcare-classic.js',pageUrl).pathname;
+        const allowedChart=url.pathname===new URL('../shared/financial-chart.js',pageUrl).pathname;
         const allowedNumbers=url.pathname===new URL('../number-format.js',pageUrl).pathname;
-        if(url.origin!==host.location.origin||url.search||url.hash||!(allowedLocal||allowedHealthcare||allowedNumbers)){
+        if(url.origin!==host.location.origin||url.search||url.hash||!(allowedLocal||allowedHealthcare||allowedNumbers||allowedChart)){
           throw new Error('Thailand page requested a non-allowlisted script');
         }
         const asset=await host.fetch(url.href,{cache:'no-cache'});
