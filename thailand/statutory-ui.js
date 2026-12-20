@@ -32,7 +32,7 @@ const translations={
 };
 const localize=x=>isThai()?(translations[x]||x):x;
 const localizeList=xs=>xs.map(localize).join(' ');
-function run(id,fn){byId(id).addEventListener('click',()=>{try{fn()}catch(error){byId(id.replace('calc','out')).textContent=localize(error.message)}});}
+function run(id,fn){const update=()=>{try{fn()}catch(error){byId(id.replace('calc','out')).textContent=localize(error.message)}};const button=byId(id);button.addEventListener('click',update);const panel=button.closest('.panel');if(panel){panel.addEventListener('input',update);panel.addEventListener('change',update);}queueMicrotask(update);}
 run('s33calc',()=>{
  const r=RetireAsiaThailandStatutory.section33Pension({contributionMonths:byId('s33months').value,averageLast60MonthWage:byId('s33wage').value,age:byId('s33age').value,insuredStatusEnded:byId('s33ended').checked});
  byId('s33out').textContent=r.eligible?msg('Estimated legacy-rule pension: ','ประมาณการบำนาญตามหลักเกณฑ์เดิม: ')+baht(r.monthlyPensionTHB)+msg(' / month ('+r.ratePercent+'% of average insured wage). ',' ต่อเดือน ('+r.ratePercent+'% ของค่าจ้างผู้ประกันตนเฉลี่ย) ')+localize(r.reason):localize(r.reason);
