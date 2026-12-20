@@ -37,7 +37,7 @@ function calendarYear(offset=0){
 
 function scaleFor(values,currency){
   const max=Math.max(0,...values.map(Math.abs));
-  const divisor=max>=1e9?1e6:1000;
+  const divisor=1000;
   return {
     divisor,
     label:(currencies[currency]||currency)+
