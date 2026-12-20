@@ -41,3 +41,5 @@ header:after{content:"";height:7px;margin-top:12px;border-radius:3px;background:
 :root[data-country="kr"]{--bg:#0047a0;--accent:#cd2e3a;--hero:#eff6ff}
 
 :root[data-country="jp"]{--bg:#bc002d;--accent:#a00026;--hero:#fff1f3}
+
+@media(min-width:1000px){.country-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
