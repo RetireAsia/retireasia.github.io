@@ -180,6 +180,24 @@ async function main(){
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#welcomeDisclaimer button').click();
   await ph.locator('[name=salary]').waitFor();
   assert.equal(await ph.locator('[name=salary]').inputValue(),'45,000');
+  // V2.5 shared footer and responsive input layout acceptance.
+  for(const market of ['my','sg','id','th','ph','vn','hk','tw','kr','jp']){
+   await page.locator('button[data-choice="'+market+'"]').click();
+   await page.locator('#footerTagline').waitFor({state:'visible'});
+   await page.locator('#privacySettings').waitFor({state:'visible'});
+   assert.equal(await page.locator('#siteFooter a[href^="mailto:"]').count(),0,'No duplicate footer contact '+market);
+   assert.equal(await page.locator('#siteFooter nav a').count(),10);
+   const frame=['my','sg','id'].includes(market)?page:page.frameLocator('#'+market+'Frame');
+   const grid=frame.locator(({my:'#inputs',sg:'#sgInputs',id:'#idInputs',th:'.grid',ph:'#fields'})[market]||'fieldset').first();
+   await grid.waitFor({state:'visible'});
+   assert.ok(await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length>=3),'Compact desktop grid '+market);
+   const intro=frame.locator('.intro-reset').filter({visible:true}).first();
+   await intro.waitFor({state:'visible'});
+   assert.ok(await intro.evaluate(el=>{const b=el.querySelector('button').getBoundingClientRect(),p=el.firstElementChild.getBoundingClientRect();return b.left>=p.right-1&&Math.abs(b.top-p.top)<20;}),'Intro and RESET alignment '+market);
+  }
+  await page.locator('button[data-choice="th"]').click();
+  await page.frameLocator('#thFrame').locator('#title').waitFor();
+  console.log('V2.5 desktop layout and shared footer: ten markets passed');
   await context.setOffline(true);
   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#welcomeDisclaimer button').click();
   
