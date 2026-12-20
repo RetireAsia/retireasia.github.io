@@ -11,7 +11,7 @@
     pending = true;
     requestAnimationFrame(() => {
       pending = false;
-      const height = Math.ceil(content.getBoundingClientRect().height) + 4;
+      const height = Math.ceil(Math.max(content.getBoundingClientRect().height, content.scrollHeight)) + 4;
       if (height <= 4 || Math.abs(height - last) <= 2) return;
       last = height;
       parent.postMessage({ type: 'retireasia:thailand-frame-height', height }, '*');
