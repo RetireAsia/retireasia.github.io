@@ -45,3 +45,6 @@ header:after{content:"";height:7px;margin-top:12px;border-radius:3px;background:
 @media(min-width:1000px){.country-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 @media(min-width:1000px){header,main,footer{max-width:1200px;padding-left:24px;padding-right:24px}}.parent-site{color:inherit;font-size:.9rem}
+
+/* V2.4: two typography sizes; chart labels remain readable without scaling up on desktop. */
+body,body *{font-size:16px!important}h1,h2,h3,h4,.brand,.hero strong{font-size:20px!important}svg text{font-size:12px!important}svg:has(text){max-width:640px;display:block;margin-inline:auto;height:auto} @media(min-width:1000px){svg:has(text){max-width:520px}}
