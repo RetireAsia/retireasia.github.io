@@ -43,3 +43,5 @@ header:after{content:"";height:7px;margin-top:12px;border-radius:3px;background:
 :root[data-country="jp"]{--bg:#bc002d;--accent:#a00026;--hero:#fff1f3}
 
 @media(min-width:1000px){.country-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+@media(min-width:1000px){header,main,footer{max-width:1200px;padding-left:24px;padding-right:24px}}.parent-site{color:inherit;font-size:.9rem}
