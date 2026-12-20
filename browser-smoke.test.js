@@ -72,10 +72,10 @@ async function main(){
   await page.waitForFunction(()=>navigator.serviceWorker?.controller);
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
   await page.locator('#myAssetGraph svg').waitFor();
-  assert.equal(await page.locator('#myAsset_bank_balance').inputValue(),'100000');
+  assert.equal(await page.locator('#myAsset_bank_balance').inputValue(),'100,000');
   assert.equal(await page.locator('#myAssetDelay').inputValue(),'5');
   await page.locator('#myAssetReset').click();
-  assert.equal(await page.locator('#myAsset_bank_balance').inputValue(),'0');
+  assert.equal(await page.locator('#myAsset_bank_balance').inputValue(),'');
   assert.equal(await page.locator('#myAssetTotal').textContent(),baseline);
   await context.setOffline(false);
   await assertSinglePanel('sg','sgCalculator');
@@ -197,7 +197,7 @@ async function main(){
   const vd=page.waitForEvent('download');await vn.locator('#xlsx').click();fs.copyFileSync(await (await vd).path(),'/tmp/retireasia-vn.xlsx');
   const vc=page.waitForEvent('download');await vn.locator('#csv').click();assert.ok(fs.statSync(await (await vc).path()).size>100);
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
-  await vn.locator('#calculate').click();assert.equal(await vn.locator('#earnings').inputValue(),'20000000');
+  await vn.locator('#calculate').click();assert.equal(await vn.locator('#earnings').inputValue(),'20,000,000');
   assert.match(await vn.locator('#results').textContent(),/Monthly pension: 11,000,000/);
   await context.setOffline(false);
 
