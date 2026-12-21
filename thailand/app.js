@@ -107,3 +107,19 @@ document.querySelectorAll('input').forEach(el=>el.addEventListener('input',rende
 render();
 
 $('resetAll').addEventListener('click',()=>{location.reload();});
+
+// Only fixed signals cross the sandbox. No user values or field names.
+(function(){
+  function signal(action) {
+    if(window.parent!==window) window.parent.postMessage({type:'retireasia:usage',action},'*');
+  }
+  document.addEventListener('input',e=>{
+    if(!e.isTrusted || !e.target.matches('input,select'))return;
+    const i=['age','retire','infl'].indexOf(e.target.id);
+    signal(i<0?'edit':'required'+i);
+  },true);
+  document.addEventListener('scroll',()=>signal('scroll'),true);
+  document.addEventListener('click',e=>{
+    if(e.isTrusted && e.target.closest('#resetAll'))signal('reset');
+  },true);
+})();
