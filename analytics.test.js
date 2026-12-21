@@ -45,3 +45,11 @@ const direct=browserAudit({consent:'yes',market:'jp'});assert.equal(direct.calls
 const delayed=browserAudit({market:'sg'});assert.equal(delayed.calls.length,0);delayed.toggle.checked=true;delayed.toggle.onchange();assert.equal(delayed.calls.length,2);assert.equal(JSON.parse(delayed.calls[1].opts.body).payload.data.country,'sg');delayed.toggle.checked=false;delayed.toggle.onchange();delayed.toggle.checked=true;delayed.toggle.onchange();assert.equal(delayed.calls.length,2);delayed.cleanup();
 const blocked=browserAudit({consent:'yes',market:'kr',gpc:true});assert.equal(blocked.calls.length,0);blocked.cleanup();
 console.log('Initial and restored market selection consent tests passed');
+
+{
+ const collectorSource=require('node:fs').readFileSync('analytics.js','utf8');
+ require('node:assert/strict').ok(collectorSource.includes('sendCounter(event,country);if(!configured)return;'));
+ require('node:assert/strict').ok(collectorSource.includes('!visitSent&&allowed'));
+ require('node:assert/strict').ok(!collectorSource.includes('!selector || !configured'));
+ console.log('Independent collector source checks passed');
+}

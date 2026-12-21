@@ -19,18 +19,17 @@ function sendCounter(event,market){
     fetch(counterEndpoint+'/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
   }catch{}
 }
-function track(event,country='none',seconds){try{if(!allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)||!configured||location.hostname!=='retireasia.ownmypace.com'||!['/','/index.html'].includes(location.pathname))return;const data=payload(id,event,country,matchMedia('(pointer:coarse)').matches?'mobile':'desktop',source(document.referrer));if(!data)return;
-sendCounter(event,country);
+function track(event,country='none',seconds){try{if(!allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)||location.hostname!=='retireasia.ownmypace.com'||!['/','/index.html'].includes(location.pathname))return;sendCounter(event,country);if(!configured)return;const data=payload(id,event,country,matchMedia('(pointer:coarse)').matches?'mobile':'desktop',source(document.referrer));if(!data)return;
 if(event==='active_screen_time'){
   if(!Number.isSafeInteger(seconds)||seconds<1)return;
   data.payload.data.seconds=seconds;
 }
 if(location.search)Object.assign(data.payload.data,campaign(location.search));fetch('https://gateway.umami.is/api/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});}catch{}}
-function visit(){if(!visitSent&&configured&&allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)){visitSent=true;track('visit');}if(!initialMarketSent&&allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)){const market=document.getElementById('country')?.value;if(countries.has(market)&&market!=='none'){initialMarketSent=true;track('country_selected',market);}}}
+function visit(){if(!visitSent&&allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)){visitSent=true;track('visit');}if(!initialMarketSent&&allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)){const market=document.getElementById('country')?.value;if(countries.has(market)&&market!=='none'){initialMarketSent=true;track('country_selected',market);}}}
 
 function installUsage(){
   const selector=document.getElementById('country');
-  if(!root.RetireUsageSession || !selector || !configured)return {};
+  if(!root.RetireUsageSession || !selector)return {};
   let market,session,start,flushed;
   const enabled=()=>allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine);
   function flush(t){
@@ -117,6 +116,6 @@ function installUsage(){
 }
 const usage=installUsage();
 root.RetireAnalytics=Object.freeze({track,resetUsage:usage.resetUsage});
-const toggle=document.getElementById('analyticsConsent'),status=document.getElementById('analyticsStatus');const bannerToggle=document.getElementById('bannerAnalyticsConsent');if(bannerToggle)bannerToggle.onchange=()=>{toggle.checked=bannerToggle.checked;toggle.onchange();};function show(){toggle.checked=consent==='yes';toggle.disabled=!configured;if(bannerToggle){bannerToggle.checked=toggle.checked;bannerToggle.disabled=toggle.disabled;}status.dataset.state=!configured?'unconfigured':consent==='yes'?'enabled':'disabled';status.textContent=!configured?'Usage analytics is not connected yet. No events are sent.':consent==='yes'?'Optional usage analytics enabled.':'Optional usage analytics disabled.';}toggle.onchange=()=>{consent=toggle.checked?'yes':'no';try{localStorage.setItem(key,consent)}catch{}show();visit();usage.sync?.();};show();visit();
+const toggle=document.getElementById('analyticsConsent'),status=document.getElementById('analyticsStatus');const bannerToggle=document.getElementById('bannerAnalyticsConsent');if(bannerToggle)bannerToggle.onchange=()=>{toggle.checked=bannerToggle.checked;toggle.onchange();};function show(){toggle.checked=consent==='yes';toggle.disabled=false;if(bannerToggle){bannerToggle.checked=toggle.checked;bannerToggle.disabled=toggle.disabled;}status.dataset.state=consent==='yes'?'enabled':'disabled';status.textContent=consent==='yes'?'Optional usage analytics enabled.':'Optional usage analytics disabled.';}toggle.onchange=()=>{consent=toggle.checked?'yes':'no';try{localStorage.setItem(key,consent)}catch{}show();visit();usage.sync?.();};show();visit();
 document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>track('country_selected',b.dataset.choice)));
 })(globalThis);
