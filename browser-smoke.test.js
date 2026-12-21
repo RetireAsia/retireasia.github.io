@@ -378,6 +378,16 @@ async function main(){
   assert.deepEqual(errors,[],'Hosted subpath has no uncaught page errors');
   await hosted.close();
   await mobile.close();
+  for(const width of [390,1280]){
+   await page.setViewportSize({width,height:900});
+   assert.equal(await page.locator('#bannerAnalyticsConsent').count(),0);
+   assert.equal(await page.locator('.purpose-questions span').count(),3);
+   for(const q of await page.locator('.purpose-questions span').all()){
+    assert.ok(await q.isVisible());
+    assert.equal(await q.evaluate(el=>getComputedStyle(el).color),'rgb(16, 29, 50)');
+    assert.equal(await q.evaluate(el=>getComputedStyle(el).opacity),'1');
+   }
+  }
   // V2.5 shared footer and responsive input layout acceptance.
   for(const market of ['my','sg','id','th','ph','vn','hk','tw','kr','jp']){
    await page.locator('button[data-choice="'+market+'"]').click();
