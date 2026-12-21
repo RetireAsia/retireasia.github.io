@@ -1,0 +1,20 @@
+name = "retireasia-analytics"
+main = "worker.mjs"
+compatibility_date = "2026-12-21"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "retireasia-analytics"
+database_id = "ed96007c-cfe2-4491-b817-ceca8f12ff22"
+
+[[ratelimits]]
+name = "COLLECT_LIMIT"
+namespace_id = "26001"
+simple = { limit = 30, period = 60 }
+
+[triggers]
+crons = ["0 0 * * *"]
+
+[observability]
+enabled = false
