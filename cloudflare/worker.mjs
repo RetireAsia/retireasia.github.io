@@ -2,7 +2,7 @@ const origin='https://retireasia.ownmypace.com';
 const markets=new Set(['my','sg','id','th','ph','vn','hk','tw','kr','jp']);
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin','Cache-Control':'no-store'};
-const json=(body,status=200)=>Response.json(body,{status,headers});
+const json=(body,status=200,publicRead=false)=>Response.json(body,{status,headers:publicRead?{...headers,'Access-Control-Allow-Origin':'*'}:headers});
 async function refresh(db){
  await db.prepare(`INSERT INTO public_stats(id,visitors,uses,countries,updated_at)
  SELECT 1,(SELECT COUNT(*) FROM visitors)+COALESCE((SELECT visitors FROM historical_baseline WHERE id=1),0),
@@ -17,7 +17,7 @@ export default {
   try{
    if(req.method==='GET'&&(path==='/'||path==='/stats')){
     const row=await env.DB.prepare('SELECT visitors,uses,countries,updated_at FROM public_stats WHERE id=1').first();
-    return row?json({status:'ok',visitors:row.visitors,uses:row.uses,countries:row.countries,markets:10,updatedAt:row.updated_at}):json({status:'unavailable'},503);
+    return row?json({status:'ok',visitors:row.visitors,uses:row.uses,countries:row.countries,markets:10,updatedAt:row.updated_at},200,true):json({status:'unavailable'},503,true);
    }
    if(path!=='/collect'||req.method!=='POST')return json({status:'not_found'},404);
    if(req.headers.get('Origin')!==origin||req.headers.get('Sec-GPC')==='1'||req.headers.get('DNT')==='1')return json({status:'forbidden'},403);
