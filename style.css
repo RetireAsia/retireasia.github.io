@@ -102,3 +102,7 @@ button:is(#export,[id$="Export"],[id$="Excel"]){box-sizing:border-box;display:in
 .purpose-subscribe{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:16px;margin-bottom:12px}.purpose-questions{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;padding:16px 20px;background:#f0fdfa;border-left:4px solid #047857;border-radius:10px;font-family:Georgia,'Noto Serif',serif;font-size:clamp(1.1rem,1.65vw,1.55rem);font-weight:700;line-height:1.35;counter-reset:purpose}.purpose-questions span{animation:none;opacity:1;transform:none;display:flex;gap:10px;align-items:baseline}.purpose-questions span::before{counter-increment:purpose;content:'0' counter(purpose);font:700 .75em system-ui,sans-serif;color:#047857}.purpose-subscribe .subscribe-strip{margin:0;align-content:center;justify-content:space-between}@media(max-width:700px){.purpose-subscribe{grid-template-columns:1fr;gap:10px}.purpose-questions{font-size:1.15rem;padding:14px}}
 
 .banner-consent{flex-basis:100%;border-top:1px solid var(--border);padding-top:10px;font-size:13px}.banner-consent label{display:flex;align-items:flex-start;gap:8px;line-height:1.5}.banner-consent input{flex:none;width:18px;height:18px;margin:2px 0 0}
+
+/* V2.5.4 contrast correction */
+.purpose-questions,.purpose-questions span{color:#101d32!important}
+.banner-consent{display:none!important}
