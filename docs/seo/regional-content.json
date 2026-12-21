@@ -1,0 +1,72 @@
+{
+  "my": {
+    "title": "<title>EPF &amp; KWSP Retirement Calculator Malaysia | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"Estimate your EPF savings, investment growth and retirement income with a free retirement planning calculator.\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/my/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — EPF & KWSP Retirement Calculator Malaysia\", \"url\": \"https://retireasia.ownmypace.com/markets/my/\", \"description\": \"Estimate your EPF savings, investment growth and retirement income with a free retirement planning calculator.\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>How much money do you need to retire in Malaysia?</h2><p>Explore your EPF (KWSP) savings, other assets and expected retirement expenses. Compare different savings and growth assumptions to estimate how long your retirement funds may last.</p></section>"
+  },
+  "sg": {
+    "title": "<title>CPF Retirement Calculator Singapore | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"Explore CPF savings, retirement income and financial planning scenarios with a free independent calculator.\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/sg/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — CPF Retirement Calculator Singapore\", \"url\": \"https://retireasia.ownmypace.com/markets/sg/\", \"description\": \"Explore CPF savings, retirement income and financial planning scenarios with a free independent calculator.\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>How long will your retirement savings last in Singapore?</h2><p>Compare CPF savings, other retirement assets and expected expenses to explore your retirement income and financial planning needs.</p></section>"
+  },
+  "id": {
+    "title": "<title>Kalkulator Dana Pensiun BPJS dan Perencanaan Keuangan | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"Simulasikan dana pensiun, tabungan BPJS dan aset investasi secara gratis.\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/id/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — Kalkulator Dana Pensiun BPJS dan Perencanaan Keuangan\", \"url\": \"https://retireasia.ownmypace.com/markets/id/\", \"description\": \"Simulasikan dana pensiun, tabungan BPJS dan aset investasi secara gratis.\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>Berapa dana pensiun yang Anda perlukan?</h2><p>Gunakan kalkulator pensiun untuk memperkirakan tabungan BPJS, aset lainnya dan kebutuhan pengeluaran selama masa pensiun.</p></section>"
+  },
+  "th": {
+    "title": "<title>คำนวณเงินบำนาญและวางแผนเงินเกษียณ | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"เครื่องมือฟรีสำหรับวางแผนการเงินและประมาณการเงินเกษียณ\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/th/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — คำนวณเงินบำนาญและวางแผนเงินเกษียณ\", \"url\": \"https://retireasia.ownmypace.com/markets/th/\", \"description\": \"เครื่องมือฟรีสำหรับวางแผนการเงินและประมาณการเงินเกษียณ\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>เงินเกษียณของคุณจะเพียงพอหรือไม่?</h2><p>ประมาณการเงินออม เงินบำนาญ และค่าใช้จ่ายหลังเกษียณ เพื่อวางแผนการเงินในอนาคต</p></section>"
+  },
+  "ph": {
+    "title": "<title>SSS &amp; GSIS Pension and Retirement Calculator Philippines | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"Explore SSS, GSIS, retirement savings and financial planning scenarios for free.\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/ph/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — SSS & GSIS Pension and Retirement Calculator Philippines\", \"url\": \"https://retireasia.ownmypace.com/markets/ph/\", \"description\": \"Explore SSS, GSIS, retirement savings and financial planning scenarios for free.\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>How much do you need for retirement in the Philippines?</h2><p>Explore pension income, personal savings and retirement expenses using different financial planning assumptions.</p></section>"
+  },
+  "vn": {
+    "title": "<title>Tính lương hưu BHXH và kế hoạch tài chính | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"Công cụ miễn phí giúp ước tính lương hưu, tài sản và chi phí khi nghỉ hưu.\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/vn/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — Tính lương hưu BHXH và kế hoạch tài chính\", \"url\": \"https://retireasia.ownmypace.com/markets/vn/\", \"description\": \"Công cụ miễn phí giúp ước tính lương hưu, tài sản và chi phí khi nghỉ hưu.\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>Bạn cần bao nhiêu tiền khi nghỉ hưu?</h2><p>Lập kế hoạch tài chính dựa trên bảo hiểm xã hội, tài sản tích lũy và chi phí sinh hoạt dự kiến khi nghỉ hưu.</p></section>"
+  },
+  "hk": {
+    "title": "<title>退休金計算及強積金 MPF 計算機 | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"免費估算強積金、退休資產及退休生活開支。\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/hk/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — 退休金計算及強積金 MPF 計算機\", \"url\": \"https://retireasia.ownmypace.com/markets/hk/\", \"description\": \"免費估算強積金、退休資產及退休生活開支。\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>你的退休金足夠嗎？</h2><p>透過強積金及其他退休資產的估算，了解退休後的生活開支及資金可維持的時間。</p></section>"
+  },
+  "tw": {
+    "title": "<title>勞保退休金及勞退試算工具 | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"免費試算勞保、勞退及其他退休資產，協助退休規劃。\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/tw/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — 勞保退休金及勞退試算工具\", \"url\": \"https://retireasia.ownmypace.com/markets/tw/\", \"description\": \"免費試算勞保、勞退及其他退休資產，協助退休規劃。\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>退休金可以使用多久？</h2><p>比較勞保退休金、勞退及其他資產與預期生活開支，了解退休資金需求。</p></section>"
+  },
+  "kr": {
+    "title": "<title>국민연금 계산기 및 은퇴자금 시뮬레이션 | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"국민연금과 은퇴자금을 무료로 추정하고 노후 재무설계를 준비하세요.\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/kr/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — 국민연금 계산기 및 은퇴자금 시뮬레이션\", \"url\": \"https://retireasia.ownmypace.com/markets/kr/\", \"description\": \"국민연금과 은퇴자금을 무료로 추정하고 노후 재무설계를 준비하세요.\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>노후자금은 얼마나 필요할까요?</h2><p>국민연금, 개인 자산 및 예상 생활비를 바탕으로 은퇴 후 자금 계획을 세워 보세요.</p></section>"
+  },
+  "jp": {
+    "title": "<title>老後資金・資産形成・年金シミュレーション | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"年金、資産形成、老後資金を無料でシミュレーションできます。\">",
+    "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/jp/\">",
+    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — 老後資金・資産形成・年金シミュレーション\", \"url\": \"https://retireasia.ownmypace.com/markets/jp/\", \"description\": \"年金、資産形成、老後資金を無料でシミュレーションできます。\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>老後資金はいくら必要ですか？</h2><p>年金やその他の資産、退職後の生活費をもとに、老後資金がどのくらい持つかを試算できます。</p></section>"
+  }
+}

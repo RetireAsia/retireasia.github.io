@@ -53,3 +53,88 @@ console.log('Initial and restored market selection consent tests passed');
  require('node:assert/strict').ok(!collectorSource.includes('!selector || !configured'));
  console.log('Independent collector source checks passed');
 }
+
+
+// V2.7 regional entry: intercepted network, both collectors.
+{
+ const codes=['my','sg','id','th','ph','vn','hk','tw','kr','jp'];
+
+ function regionalAudit(code,consent='yes',dnt='0',gpc=false,online=true,configured=true,route){
+   const calls=[],toggle={},status={dataset:{}};
+   const saved=new Map([['retireasia-analytics-consent-v1',consent]]);
+   const host={
+     URL,URLSearchParams,
+     crypto:require('node:crypto').webcrypto,
+     RetireAnalyticsConfig:{websiteId:configured?id:''},
+     navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,onLine:online},
+     location:{
+       hostname:'retireasia.ownmypace.com',
+       pathname:route||'/markets/'+code+'/',
+       search:''
+     },
+     localStorage:{
+       getItem:k=>saved.get(k),
+       setItem:(k,v)=>saved.set(k,v)
+     },
+     document:{
+       referrer:'https://www.google.com/search?q=private',
+       getElementById:k=>k==='analyticsConsent'?toggle:
+         k==='country'?{value:code}:status,
+       querySelectorAll:()=>[]
+     },
+     matchMedia:()=>({matches:true}),
+     fetch:(url,opts)=>{
+       calls.push({url,body:JSON.parse(opts.body)});
+       return Promise.resolve();
+     }
+   };
+   vm.runInNewContext(analyticsSource,host);
+   host.RetireAnalytics.track('qualified_usage',code);
+   return {calls,toggle,host};
+ }
+
+ for(const code of codes){
+   const b=regionalAudit(code);
+   const umami=b.calls.filter(x=>x.url.includes('umami.is'));
+   const cf=b.calls.filter(x=>x.url.endsWith('/collect'));
+
+   assert.equal(umami.length,3);
+   assert.equal(cf.length,2);
+   assert.ok(umami.every(x=>x.body.payload.url==='/markets/'+code+'/'));
+   assert.equal(umami[2].body.payload.data.country,code);
+   assert.equal(cf[0].body.event,'visit');
+   assert.equal(cf[1].body.event,'qualified_usage');
+   assert.equal(cf[1].body.market,code);
+   assert.equal(cf[0].body.visitor,cf[1].body.visitor);
+   assert.notEqual(cf[0].body.eventId,cf[1].body.eventId);
+   assert.deepEqual(Object.keys(cf[1].body).sort(),
+     ['event','eventId','market','visitor']);
+
+   b.toggle.checked=false;
+   b.toggle.onchange();
+   b.host.RetireAnalytics.track('qualified_usage',code);
+   assert.equal(b.calls.length,5);
+
+   for(const args of [
+     ['no','0',false,true],
+     ['yes','1',false,true],
+     ['yes','0',true,true],
+     ['yes','0',false,false]
+   ]){
+     assert.equal(regionalAudit(code,...args).calls.length,0);
+   }
+
+   const independent=regionalAudit(code,'yes','0',false,true,false);
+   assert.equal(independent.calls.length,2);
+   assert.ok(independent.calls.every(x=>x.url.endsWith('/collect')));
+
+   console.log('PASS: Regional analytics, both collectors and privacy:',code);
+ }
+
+ assert.equal(
+   regionalAudit('my','yes','0',false,true,true,'/markets/invalid/').calls.length,
+   0
+ );
+ console.log('PASS: All ten regional analytics routes verified');
+ console.log('PASS: No telemetry sent to production');
+}

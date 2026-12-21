@@ -19,7 +19,7 @@ function sendCounter(event,market){
     fetch(counterEndpoint+'/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
   }catch{}
 }
-function track(event,country='none',seconds){try{if(!allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)||location.hostname!=='retireasia.ownmypace.com'||!['/','/index.html'].includes(location.pathname))return;sendCounter(event,country);if(!configured)return;const data=payload(id,event,country,matchMedia('(pointer:coarse)').matches?'mobile':'desktop',source(document.referrer));if(!data)return;
+function track(event,country='none',seconds){try{if(!allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)||location.hostname!=='retireasia.ownmypace.com'||(!['/','/index.html'].includes(location.pathname)&&!/^\/markets\/(my|sg|id|th|ph|vn|hk|tw|kr|jp)(?:\/|\/index\.html)?$/.test(location.pathname)))return;sendCounter(event,country);if(!configured)return;const data=payload(id,event,country,matchMedia('(pointer:coarse)').matches?'mobile':'desktop',source(document.referrer));if(!data)return;const entry=location.pathname.match(/^\/markets\/(my|sg|id|th|ph|vn|hk|tw|kr|jp)(?:\/|\/index\.html)?$/);if(entry)data.payload.url='/markets/'+entry[1]+'/';
 if(event==='active_screen_time'){
   if(!Number.isSafeInteger(seconds)||seconds<1)return;
   data.payload.data.seconds=seconds;

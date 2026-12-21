@@ -22,7 +22,7 @@
     let loading=null;
 
     async function buildSrcdoc(){
-      const pageUrl=new URL('./thailand/index.html',host.location.href);
+      const pageUrl=new URL('./thailand/index.html',host.document?.baseURI||host.location.href);
       const response=await host.fetch(pageUrl.href,{cache:'no-cache'});
       if(!response.ok)throw new Error('Thailand page could not be loaded ('+response.status+')');
       const source=await response.text();
