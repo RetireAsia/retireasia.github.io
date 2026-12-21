@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import worker,{refresh} from './worker.mjs';
+const origin='https://retireasia.ownmypace.com';
+const visitor='12345678-1234-4123-8123-123456789abc';
+const eventId='12345678-1234-4123-8123-123456789def';
+const batches=[];
+const db={prepare(sql){return {bind(...args){return {sql,args,run:async()=>{batches.push([{sql,args}]);}}},first:async()=>({visitors:99,uses:50,countries:3,updated_at:'2026-12-21T00:00:00Z'})}},batch:async x=>batches.push(x)};
+const env={DB:db,COLLECT_LIMIT:{limit:async()=>({success:true})}};
+function request(body,extra={}){return new Request('https://example.com/collect',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...extra},body:JSON.stringify(body)});}
+const body={event:'qualified_usage',visitor,eventId,market:'my'};
+assert.equal((await worker.fetch(request(body),env)).status,200);
+assert.match(batches[0][0].sql,/ON CONFLICT\(visitor_id\)/);
+assert.match(batches[0].at(-1).sql,/INSERT OR IGNORE INTO qualified_uses/);
+assert.equal((await worker.fetch(request({...body,salary:123}),env)).status,400);
+assert.equal((await worker.fetch(request(body,{Origin:'https://other.example'}),env)).status,403);
+assert.equal((await worker.fetch(request(body,{'Sec-GPC':'1'}),env)).status,403);
+assert.equal((await worker.fetch(request(body),{DB:db})).status,503);
+assert.equal((await worker.fetch(request(body),{...env,COLLECT_LIMIT:{limit:async()=>({success:false})}})).status,429);
+const stats=await (await worker.fetch(new Request('https://example.com/stats'),env)).json();
+assert.equal(stats.visitors,99);assert.equal(stats.uses,50);assert.equal(stats.countries,3);
+await refresh(db);assert.match(batches.at(-1)[0].sql,/UNION SELECT country_code FROM historical_countries/);
+console.log('Worker contract tests passed');
