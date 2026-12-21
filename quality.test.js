@@ -7,7 +7,7 @@ const css=fs.readFileSync(__dirname+'/style.css','utf8');
 const required=['idLanguageToggle','idInputs','idForm','idReset','idExport','idSustainExport','idSustainTable','jhtClaimBalance','jhtMembershipMonths','jhtClaimType','jhtPreviouslyClaimed','idRetSavings','idRetExpense','idRetPension','idRetInflation','idRetReturn','idRetYears'];
 for(const id of required) assert.match(html,new RegExp('id="'+id+'"'),`Missing HTML control: ${id}`);
 for(const file of ['model.js','app.js','cpf.js','sg.js','bpjs.js','id.js','countries.js']) assert.ok(fs.existsSync(__dirname+'/'+file),`Missing script ${file}`);
-assert.match(sw,/v2\.5\.3-development3/,'Thailand cache version not bumped');
+assert.match(sw,/v2\.5\.4-hotfix1/,'Thailand cache version not bumped');
 for(const file of ['index.html','style.css','model.js','app.js','cpf.js','sg.js','bpjs.js','id.js','countries.js','manifest.webmanifest','icon-192.png','icon-512.png','thailand/index.html','thailand/engine.js','thailand/eligibility.js','thailand/statutory.js','thailand/app.js','thailand/statutory-ui.js','thailand/excel-export.js','thailand/frame-height.js','thailand/parent-frame-bridge.js']) assert.ok(sw.includes(file),`Offline cache missing ${file}`);
 assert.match(css,/@media\(max-width:480px\)/,'Mobile breakpoint missing');
 assert.match(css,/\.scroll\{overflow-x:auto\}/,'Forecast table horizontal scrolling missing');
@@ -33,3 +33,5 @@ assert.ok(html.includes('thailand/parent-frame-bridge.js'),'Parent frame bridge 
 assert.ok(html.indexOf('thailand/parent-frame-bridge.js')<html.indexOf('countries.js'),'Bridge must load before country routing');
 assert.ok(html.indexOf('thailand/iframe-loader.js')<html.indexOf('countries.js'),'Offline iframe loader must load before country routing');
 console.log('Thailand shell, sandbox and bridge order checks passed.');
+assert.doesNotMatch(html,/bannerAnalyticsConsent|class="banner-consent"/);
+assert.match(css,/\.purpose-questions,\.purpose-questions span\{color:#101d32!important\}/);
