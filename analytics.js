@@ -7,7 +7,20 @@ function campaign(query){const p=new URLSearchParams(query);const source=p.get('
 function allowed(consent,dnt,gpc,online){return consent==='yes'&&dnt!=='1'&&gpc!==true&&online!==false;}
 if(typeof module!=='undefined'){module.exports={source,payload,allowed,campaign};return;}
 const key='retireasia-analytics-consent-v1';let consent='no',visitSent=false,initialMarketSent=false;try{consent=localStorage.getItem(key)||'no'}catch{}const id=root.RetireAnalyticsConfig?.websiteId||'';const configured=!!payload(id,'visit');
+const counterEndpoint='https://retireasia-analytics.purple-hall-fa52.workers.dev';
+function sendCounter(event,market){
+  if(!['visit','qualified_usage'].includes(event))return;
+  try{
+    if(!allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)||location.hostname!=='retireasia.ownmypace.com')return;
+    const key='retireasia-counter-visitor-v1';
+    let visitor=localStorage.getItem(key);
+    if(!visitor){visitor=crypto.randomUUID();localStorage.setItem(key,visitor);}
+    const body={event,visitor,market,eventId:crypto.randomUUID()};
+    fetch(counterEndpoint+'/collect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+  }catch{}
+}
 function track(event,country='none',seconds){try{if(!allowed(consent,navigator.doNotTrack,navigator.globalPrivacyControl,navigator.onLine)||!configured||location.hostname!=='retireasia.ownmypace.com'||!['/','/index.html'].includes(location.pathname))return;const data=payload(id,event,country,matchMedia('(pointer:coarse)').matches?'mobile':'desktop',source(document.referrer));if(!data)return;
+sendCounter(event,country);
 if(event==='active_screen_time'){
   if(!Number.isSafeInteger(seconds)||seconds<1)return;
   data.payload.data.seconds=seconds;
