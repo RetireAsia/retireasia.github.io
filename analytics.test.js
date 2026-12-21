@@ -18,7 +18,7 @@ const {installThailandFrameHeightBridge}=require('./thailand/parent-frame-bridge
 const analyticsSource=fs.readFileSync(path.join(__dirname,'analytics.js'),'utf8');
 function browserAudit({consent='no',pathname='/',dnt='0',gpc=false,online=true,market}={}){
  const calls=[],toggle={},status={dataset:{}},saved=new Map([['retireasia-analytics-consent-v1',consent]]);
- const host={URL,URLSearchParams,RetireAnalyticsConfig:{websiteId:id},navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,onLine:online},location:{hostname:'retireasia.github.io',pathname},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{referrer:'https://www.google.com/search?q=private-financial-input',getElementById:k=>k==='analyticsConsent'?toggle:k==='country'?{value:market}:status,querySelectorAll:()=>[]},matchMedia:()=>({matches:true}),fetch:(url,opts)=>{calls.push({url,opts});return Promise.resolve();}};
+ const host={URL,URLSearchParams,RetireAnalyticsConfig:{websiteId:id},navigator:{doNotTrack:dnt,globalPrivacyControl:gpc,onLine:online},location:{hostname:'retireasia.ownmypace.com',pathname},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{referrer:'https://www.google.com/search?q=private-financial-input',getElementById:k=>k==='analyticsConsent'?toggle:k==='country'?{value:market}:status,querySelectorAll:()=>[]},matchMedia:()=>({matches:true}),fetch:(url,opts)=>{calls.push({url,opts});return Promise.resolve();}};
  vm.runInNewContext(analyticsSource,host);
  const trusted={},foreign={};let listener;
  host.addEventListener=(type,fn)=>{listener=fn;};host.removeEventListener=()=>{listener=null;};
@@ -34,7 +34,7 @@ b.send(b.foreign);b.send(b.trusted,'salary_123456789');assert.equal(b.calls.leng
 b.send();assert.equal(b.calls.length,2,'consented approved event');
 const request=b.calls[1];assert.equal(request.url,'https://gateway.umami.is/api/send');assert.equal(request.opts.credentials,'omit');assert.equal(request.opts.referrerPolicy,'no-referrer');
 const posted=JSON.parse(request.opts.body);assert.equal(posted.payload.name,'calculation_completed');assert.deepEqual(posted.payload.data,{country:'th',device:'mobile',source:'search'});
-assert.deepEqual(posted,{type:'event',payload:{website:id,hostname:'retireasia.github.io',url:'/',title:'RetireAsia',name:'calculation_completed',data:{country:'th',device:'mobile',source:'search'}}},'exact permitted telemetry schema only');
+assert.deepEqual(posted,{type:'event',payload:{website:id,hostname:'retireasia.ownmypace.com',url:'/',title:'RetireAsia',name:'calculation_completed',data:{country:'th',device:'mobile',source:'search'}}},'exact permitted telemetry schema only');
 assert.ok(!/987654321|private@example|private-financial-input/.test(request.opts.body),'financial input, identity and referrer query never forwarded');
 // The fixture website UUID itself contains 123456789; inspect payload excluding that fixed identifier.
 const {website,...eventPayload}=posted.payload;assert.ok(!JSON.stringify(eventPayload).includes('123456789'),'salary not forwarded');
