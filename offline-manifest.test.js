@@ -13,12 +13,12 @@ for(const asset of assets){
   assert.ok(fs.existsSync(local),`Precached asset exists: ${asset}`);
 }
 for(const required of [
-  './index.html','./retirement-lifestyle.png','./number-format.js','./return-graph.js','./thailand/return-graph.js','./manifest.webmanifest','./thailand/index.html',
+  './usage-session.js','./index.html','./retirement-lifestyle.png','./number-format.js','./return-graph.js','./thailand/return-graph.js','./manifest.webmanifest','./thailand/index.html',
   './thailand/engine.js','./thailand/eligibility.js','./thailand/statutory.js',
   './thailand/app.js','./thailand/statutory-ui.js','./thailand/excel-export.js',
   './thailand/frame-height.js','./thailand/parent-frame-bridge.js','./thailand/iframe-loader.js','./philippines/index.html','./philippines/ui.mjs','./philippines/longevity-ui.mjs','./philippines/ph-retirement.mjs','./philippines/xlsx.mjs','./vietnam/index.html','./vietnam/style.css','./vietnam/ui.mjs','./vietnam/pension.mjs','./vietnam/wealth.mjs','./vietnam/longevity.mjs','./hong-kong/index.html','./hong-kong/style.css','./hong-kong/ui.mjs','./hong-kong/mpf.mjs','./hong-kong/wealth.mjs','./hong-kong/longevity.mjs','./taiwan/index.html','./taiwan/style.css','./taiwan/ui.mjs','./taiwan/pension.mjs','./taiwan/wealth.mjs','./taiwan/longevity.mjs'
 ]) assert.ok(assets.includes(required),`Required offline asset: ${required}`);
-assert.match(sw,/v2\.5\.4-hotfix1/,'Cache namespace must be versioned for the integrated candidate');
+assert.match(sw,/v2\.6-analytics1/,'Cache namespace must be versioned for the integrated candidate');
 console.log(`TH34 offline manifest: ${assets.length} unique precache assets exist and are listed`);
 
 async function lifecycle(){
