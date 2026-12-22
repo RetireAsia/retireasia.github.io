@@ -37,7 +37,6 @@ for market,d in data.items():
 
     s=re.sub(r'(<head[^>]*>)',r'\1<base href="/">',s,count=1)
     s=s.replace("</head>",d["schema"]+"\n</head>",1)
-    s=s.replace("</body>",d["guide"]+"\n</body>",1)
     s=re.sub(
         r'href="#([^"]*)"',
         lambda m:f'href="/markets/{market}/#{m.group(1)}"',
