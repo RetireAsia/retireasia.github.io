@@ -1,9 +1,9 @@
 {
   "my": {
-    "title": "<title>EPF &amp; KWSP Retirement Calculator Malaysia | RetireAsia</title>",
-    "description": "<meta name=\"description\" content=\"Estimate your EPF savings, investment growth and retirement income with a free retirement planning calculator.\">",
+    "title": "<title>EPF, KWSP &amp; PRS Retirement Calculator Malaysia | RetireAsia</title>",
+    "description": "<meta name=\"description\" content=\"Estimate EPF (KWSP), Private Retirement Scheme (PRS), investment growth and retirement income with a free retirement planning calculator.\">",
     "canonical": "<link rel=\"canonical\" href=\"https://retireasia.ownmypace.com/markets/my/\">",
-    "schema": "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"WebApplication\", \"name\": \"RetireAsia — EPF & KWSP Retirement Calculator Malaysia\", \"url\": \"https://retireasia.ownmypace.com/markets/my/\", \"description\": \"Estimate your EPF savings, investment growth and retirement income with a free retirement planning calculator.\", \"applicationCategory\": \"FinanceApplication\", \"operatingSystem\": \"Any\", \"isAccessibleForFree\": true, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+    "schema": "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"WebApplication\",\"name\":\"RetireAsia — EPF, KWSP & PRS Retirement Calculator Malaysia\",\"url\":\"https://retireasia.ownmypace.com/markets/my/\",\"description\":\"Estimate EPF (KWSP), Private Retirement Scheme (PRS), investment growth and retirement income with a free retirement planning calculator.\",\"applicationCategory\":\"FinanceApplication\",\"operatingSystem\":\"Any\",\"isAccessibleForFree\":true,\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\"}}</script>",
     "guide": "<section id=\"seo-retirement-guide\" style=\"max-width:760px;margin:24px auto;padding:16px;line-height:1.7\"><h2>How much money do you need to retire in Malaysia?</h2><p>Explore your EPF (KWSP) savings, other assets and expected retirement expenses. Compare different savings and growth assumptions to estimate how long your retirement funds may last.</p></section>"
   },
   "sg": {
