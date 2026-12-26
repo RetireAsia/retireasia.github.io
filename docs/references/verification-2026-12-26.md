@@ -10,3 +10,11 @@ Newly retrieved supporting evidence, not original development provenance. This r
 - VN-01 VSS: https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-xa-hoi.aspx?CateID=0&ItemID=24536 — effective 2025-07-01; female 45% at 15 years, male 40% at 15 and 45% at 20; maximum 75%. Matches pension tests. Age schedule pending.
 
 MY, SG, HK, TW, KR, JP: implementation evidence compiled; official claims in earlier documents remain provisional until independently retrieved and reconciled. Original source provenance not established. No calculator changes or production deployment.
+
+## Additional evidence retrieved 2026-12-26 (supersedes pending labels for these specific claims)
+- MY: https://www.kwsp.gov.my/en/member/life-stages/age-55-60-withdrawal and https://www.kwsp.gov.my/en/others/resource-centre/references/epf-act-1991 — age 55 access; post-55 contributions locked until 60 under section 55B. Model limitation: aggregate access at 55 may overstate liquidity. PRS production source pending (UAT page retrieved only).
+- HK: https://www.mpfa.org.hk/en/MPF-system/mandatory-contributions/employees — 5% each, HKD7100–30000 thresholds, maximum 1500 each; below minimum employer still contributes.
+- TW: https://www.bli.gov.tw/en/0015537.html — higher of salary × years × 0.775% + 3000 or salary × years × 1.55%; highest 60 months salary; age 65 for 1962 onward; 4% annual adjustment capped at 20%.
+- KR: https://www.nps.or.kr/eng/ntnlpnsplan/cntb/getOHAI0013M0.do — 9.5% total, 4.75% each; KRW410000–6590000 July 2026–June 2027.
+- JP: https://www.nenkin.go.jp/international/english/japanese-system/benefit/oldage_basic.html — FY2026 full basic pension JPY847300 annually, age 65, ten-year qualifying period, full amount for 40 years paid.
+These are verified source claims, not complete model reconciliation. SG and production PRS source still pending. Earlier ID/TH/PH/VN entries retained as prior records, not independently rechecked in this pass.
