@@ -1,0 +1,8 @@
+# Official evidence — 2026-12-26
+Newly retrieved supporting sources, not original development provenance. Earlier verification claims without retrievable evidence remain provisional.
+- ID-01 BPJS: https://www.bpjsketenagakerjaan.go.id/artikel/17422/artikel-beda-jht-dan-jp%2C-cari- — JHT 5.7%, JP 3%, matches bpjs.test.js contribution examples. Effective date not established.
+- ID-02 BPJS: https://www.bpjsketenagakerjaan.go.id/download/Brosur-PU.pdf — partial claims 10% retirement preparation or 30% housing after ten years. https://www.bpjsketenagakerjaan.go.id/cara-klaim.html confirms prior-claim restriction for housing. JP ceiling and age schedule pending.
+- TH-01 SSO: https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/526ce0d9f515ab2dd95986396852dd5f.pdf — 180 months, 20% of last 60 months average wage, 1.5 percentage points per additional full year. Consistent with base pension example in thailand/integration-smoke.test.js. CARE effective date and supplementary schemes pending.
+- VN-01 Vietnam Social Security: https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-xa-hoi.aspx?CateID=168&itemID=24536 — Law 41/2024/QH15 effective 2025-07-01. Minimum 15 years; male 40% at 15 years, 45% at 20; female 45% at 15; cap 75%. Matches vietnam/pension.test.mjs. Retirement age schedule separately pending.
+- KR-01 NPS: https://www.nps.or.kr/eng/ntnlpnsplan/cntb/getOHAI0013M0.do — 9.5% contribution, equal employer/employee shares; standard income KRW410000–6590000 July 2026–June 2027. Implementation reconciliation pending.
+No calculator changes. Remaining six markets' earlier verification labels require independent evidence; do not treat this file as full regulatory sign-off.
