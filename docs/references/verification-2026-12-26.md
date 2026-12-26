@@ -1,8 +1,12 @@
 # Official evidence — 2026-12-26
-Newly retrieved supporting sources, not original development provenance. Earlier verification claims without retrievable evidence remain provisional.
-- ID-01 BPJS: https://www.bpjsketenagakerjaan.go.id/artikel/17422/artikel-beda-jht-dan-jp%2C-cari- — JHT 5.7%, JP 3%, matches bpjs.test.js contribution examples. Effective date not established.
-- ID-02 BPJS: https://www.bpjsketenagakerjaan.go.id/download/Brosur-PU.pdf — partial claims 10% retirement preparation or 30% housing after ten years. https://www.bpjsketenagakerjaan.go.id/cara-klaim.html confirms prior-claim restriction for housing. JP ceiling and age schedule pending.
-- TH-01 SSO: https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/526ce0d9f515ab2dd95986396852dd5f.pdf — 180 months, 20% of last 60 months average wage, 1.5 percentage points per additional full year. Consistent with base pension example in thailand/integration-smoke.test.js. CARE effective date and supplementary schemes pending.
-- VN-01 Vietnam Social Security: https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-xa-hoi.aspx?CateID=168&itemID=24536 — Law 41/2024/QH15 effective 2025-07-01. Minimum 15 years; male 40% at 15 years, 45% at 20; female 45% at 15; cap 75%. Matches vietnam/pension.test.mjs. Retirement age schedule separately pending.
-- KR-01 NPS: https://www.nps.or.kr/eng/ntnlpnsplan/cntb/getOHAI0013M0.do — 9.5% contribution, equal employer/employee shares; standard income KRW410000–6590000 July 2026–June 2027. Implementation reconciliation pending.
-No calculator changes. Remaining six markets' earlier verification labels require independent evidence; do not treat this file as full regulatory sign-off.
+Newly retrieved supporting evidence, not original development provenance. This record supersedes unsupported earlier verification labels across the reference library. Verification applies only to the specific claims below.
+
+- ID-01 BPJS: https://www.bpjsketenagakerjaan.go.id/search.html/ — employee/employer JHT 2%/3.7%, JP 1%/2%; consistent with contribution tests.
+- ID-02 BPJS: https://www.bpjsketenagakerjaan.go.id/penerima-upah.html — JHT partial claims 10% retirement preparation or 30% housing after ten years, once only.
+- ID-03 BPJS: https://www.bpjsketenagakerjaan.go.id/artikel/18913/artikel-berapa-besaran-iuran-jht-jkk-jkm-dan-jp — published ceiling IDR10,547,000 differs from test parameter IDR10,547,400; effective year and exact ceiling require reconciliation.
+- TH-01 SSO: https://www.sso.go.th/wpr/roiet/service/%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1_detail_detail_15_125_695/235_235 — age 55, insured status ended, 180 contribution months, 20% of final 60-month average wage.
+- TH-02 SSO: https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/6bb69f381b9f6b70e6503a55a711adae.pdf#page=19 — CARE formula described; effective date not established. Do not assume existing calculator reflects CARE.
+- PH-01 GSIS: https://www.gsis.gov.ph/downloads/forms/2023/20230425-Application-for-Retirement-Separation-Life-Insurance-Benefits.pdf#page=3 — RA8291 retirement age 60 and 15 years service, subject to other eligibility conditions. Other benefit formulas and SSS/Pag-IBIG pending.
+- VN-01 VSS: https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-xa-hoi.aspx?CateID=0&ItemID=24536 — effective 2025-07-01; female 45% at 15 years, male 40% at 15 and 45% at 20; maximum 75%. Matches pension tests. Age schedule pending.
+
+MY, SG, HK, TW, KR, JP: implementation evidence compiled; official claims in earlier documents remain provisional until independently retrieved and reconciled. Original source provenance not established. No calculator changes or production deployment.
