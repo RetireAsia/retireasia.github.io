@@ -14,4 +14,4 @@ $('lang').onchange=()=>{document.documentElement.lang=$('lang').value;for(const 
 
 $('reset').onclick=()=>{values={...defaults};try{localStorage.removeItem('retireasia-ph32')}catch{} $('forecast').replaceChildren();$('longevity').reset();$('longevity-out').textContent='';render();$('form').requestSubmit();$('longevity').requestSubmit();};
 
-$('export').onclick=()=>{if(!exportRows)return;track('xlsx_download');const url=URL.createObjectURL(new Blob([workbook(exportRows)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download='RetirePH-forecast.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('export').onclick=()=>{if(!exportRows)return;track('xlsx_download');const url=URL.createObjectURL(new Blob([workbook(exportRows)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download='RetireAsia-PH-forecast.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
